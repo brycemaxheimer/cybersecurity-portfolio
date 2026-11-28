@@ -1,0 +1,1295 @@
+{
+ "schema": 1,
+ "date": "2026-11-28",
+ "generated_at": "2026-11-28T18:09:13Z",
+ "generator": "intel-brief 0.1.0",
+ "models": {
+  "triage": "claude-haiku-5-5",
+  "writeup": "claude-opus-5-5",
+  "triage_method": "model"
+ },
+ "window": {
+  "since": "2026-11-27T05:00:00+00:00",
+  "until": "2026-11-28T05:00:00+00:00"
+ },
+ "stories": [
+  {
+   "id": "story-1",
+   "rank": 1,
+   "score": 75,
+   "factors": {
+    "exploitation": 40,
+    "prevalence": 18,
+    "platform": 0,
+    "new_kev": 10,
+    "epss": 0,
+    "cvss": 0,
+    "sources": 3,
+    "chatter": 4,
+    "in_kev": true,
+    "epss_max": 0.0546,
+    "cvss_max": 0
+   },
+   "title": "Exploited Drupal core installer flaw CVE-2026-136716 allows unauthenticated site takeover",
+   "labels": {
+    "category": "vulnerability",
+    "exploitation": "confirmed_in_wild",
+    "prevalence": "widespread",
+    "platform": "web_app",
+    "vendor": "Drupal",
+    "product": "Drupal Core"
+   },
+   "cves": [
+    {
+     "id": "CVE-2026-136716",
+     "cvss": 9.8,
+     "severity": "CRITICAL",
+     "products": [
+      "drupal drupal"
+     ],
+     "epss": 0.05461,
+     "percentile": 0.93526,
+     "in_kev": true,
+     "kev_due": "2026-11-30",
+     "poc": [
+      {
+       "url": "https://github.com/googlesky/CVE-2026-136716",
+       "name": "googlesky/CVE-2026-136716",
+       "stars": 0,
+       "created": "2026-11-26"
+      }
+     ],
+     "sigmahq_rules": 0
+    }
+   ],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "CISA added CVE-2026-136716, a critical Drupal core flaw (CVSS 9.8), to its Known Exploited Vulnerabilities catalog on 27 November 2026. According to CISA, an unauthenticated remote attacker can take over a site through the exposed Drupal installer when the site is in certain unusual or incomplete installation states. BleepingComputer reports that the Drupal security team says attackers are actively exploiting this flaw, the second critical site-takeover bug exploited in attacks. The sources do not list affected or fixed version numbers.",
+    "why_it_matters": "Any internet-facing Drupal site whose installer is still reachable, whether a corporate site, a marketing microsite or a forgotten staging instance, can be hijacked without credentials. Exploitation is confirmed, public proof-of-concept code exists, EPSS is 5.5%, and the CISA KEV due date is 30 November 2026, which leaves very little time to act.",
+    "affected_versions": [],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "Inventory every Drupal site, including staging and abandoned instances, and apply the fix or mitigation from the Drupal security advisory immediately.",
+     "Block external access to the Drupal installer path (core/install.php) at the web server, reverse proxy or WAF on all production sites.",
+     "Confirm that each site is fully installed and not in an incomplete installation state, and take offline any instance that cannot be verified.",
+     "Review web server logs for requests to the installer and check sites for unexpected administrator accounts, changes to settings.php and new PHP files under sites directories.",
+     "If you find signs of compromise, follow CISA forensics triage guidance: preserve logs, rebuild the site from a known-good state and rotate the database credentials and secrets stored in settings.php."
+    ],
+    "confidence": "medium",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "Drupal warns of new site takeover flaw exploited in attacks",
+     "url": "https://www.bleepingcomputer.com/news/security/drupal-warns-of-new-access-bypass-flaw-exploited-in-attacks/",
+     "source": "BleepingComputer",
+     "kind": "news",
+     "published": "2026-11-27T10:10:15Z"
+    },
+    {
+     "title": "CVE-2026-136716: Drupal Core Improper Check for Unusual or Exceptional Conditions Vulnerability",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136716",
+     "source": "CISA KEV",
+     "kind": "kev",
+     "published": "2026-11-27T00:00:00Z"
+    }
+   ],
+   "detection": {
+    "type": "behavioral",
+    "sigma": null,
+    "hunting_steps": [
+     "Use Defender Vulnerability Management to find devices that report CVE-2026-136716, and cross-check against your external attack surface inventory of Drupal sites.",
+     "Search web server and WAF logs for requests to core/install.php, with special attention to POST requests and to successful responses from external IPs.",
+     "On Drupal hosts, look for web server or PHP processes spawning shells or reconnaissance tools.",
+     "Check for recent creation or modification of settings.php and of PHP files under sites directories.",
+     "In the Drupal database or admin UI, review recently created administrator accounts and changes to site configuration."
+    ],
+    "hunting_queries": [
+     {
+      "title": "Devices with CVE-2026-136716 reported by Defender TVM",
+      "kql": "DeviceTvmSoftwareVulnerabilities | where CveId == \"CVE-2026-136716\" | project DeviceName, OSPlatform, SoftwareVendor, SoftwareName, SoftwareVersion, VulnerabilitySeverityLevel",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 0,
+        "hits": 0,
+        "tables": [
+         "DeviceTvmSoftwareVulnerabilities"
+        ]
+       }
+      }
+     },
+     {
+      "title": "Web server or PHP processes spawning shells or recon tools",
+      "kql": "DeviceProcessEvents | where Timestamp > ago(30d) | where InitiatingProcessFileName startswith \"php\" or InitiatingProcessFileName in~ (\"httpd\", \"apache2\", \"nginx\", \"w3wp.exe\") | where FileName in~ (\"sh\", \"bash\", \"dash\", \"cmd.exe\", \"powershell.exe\", \"curl\", \"wget\", \"whoami\", \"id\", \"uname\") | project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessCommandLine, FileName, ProcessCommandLine, AccountName",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 500,
+        "hits": 0,
+        "tables": [
+         "DeviceProcessEvents"
+        ]
+       }
+      }
+     },
+     {
+      "title": "Drupal settings.php or PHP files created or modified under sites",
+      "kql": "DeviceFileEvents | where Timestamp > ago(30d) | where ActionType in (\"FileCreated\", \"FileModified\") | where FolderPath has \"sites\" and (FileName in~ (\"settings.php\", \"settings.local.php\") or FileName endswith \".php\") | project Timestamp, DeviceName, ActionType, FolderPath, FileName, InitiatingProcessFileName, InitiatingProcessCommandLine",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 150,
+        "hits": 0,
+        "tables": [
+         "DeviceFileEvents"
+        ]
+       }
+      }
+     }
+    ],
+    "notes": [
+     "An AI-drafted Sigma rule failed validation and was dropped."
+    ],
+    "rejected_sigma": {
+     "messages": [
+      "draft rejected: bad field name 'cs-uri-query'"
+     ]
+    }
+   }
+  },
+  {
+   "id": "story-2",
+   "rank": 2,
+   "score": 67,
+   "factors": {
+    "exploitation": 40,
+    "prevalence": 18,
+    "platform": 0,
+    "new_kev": 0,
+    "epss": 0,
+    "cvss": 0,
+    "sources": 9,
+    "chatter": 0,
+    "in_kev": false,
+    "epss_max": 0.0,
+    "cvss_max": 0
+   },
+   "title": "SAP confirms security incident; reports say stolen tokens used to copy and alter code on GitHub",
+   "labels": {
+    "category": "breach",
+    "exploitation": "confirmed_in_wild",
+    "prevalence": "widespread",
+    "platform": "other",
+    "vendor": "SAP",
+    "product": ""
+   },
+   "cves": [],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "SAP confirmed to BleepingComputer and The Record that it detected suspicious activity in its IT environment and took urgent action to protect customers; the reports appeared on 27 November 2026. SecurityWeek reports that attackers allegedly used stolen employee tokens to access SAP's GitHub presence, copying and modifying source code. The Record says the intrusion reportedly reached SAP's software development infrastructure. SAP has not publicly confirmed which repositories or products were involved, whether altered code reached any release, or how the tokens were obtained.",
+    "why_it_matters": "If attackers altered source code that feeds SAP builds or public repositories, organizations running SAP software or SAP-published libraries could face a supply-chain risk. The sources give no affected products, versions or indicators, so there is nothing concrete to hunt for yet. The reported method, stolen developer tokens used against GitHub, is a common route into any organization's code pipeline.",
+    "affected_versions": [],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "Watch for SAP security notes or customer communications about this incident, and act on any guidance about affected components or versions.",
+     "Until SAP clarifies scope, pin SAP-published packages, SDKs and open-source dependencies to known-good versions and verify checksums or signatures before applying new releases.",
+     "Review your own GitHub organization for long-lived personal access tokens, enforce fine-grained tokens with expiry, and require SSO and MFA for developer accounts.",
+     "Enable GitHub audit log streaming into Sentinel so token use from unfamiliar IP addresses and unexpected repository cloning or pushes can be reviewed."
+    ],
+    "confidence": "medium",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "SAP Confirms Cyberattack, Source Code Reportedly Compromised",
+     "url": "https://www.securityweek.com/sap-confirms-cyberattack-source-code-reportedly-compromised/",
+     "source": "SecurityWeek",
+     "kind": "news",
+     "published": "2026-11-27T07:36:14Z"
+    },
+    {
+     "title": "SAP confirms security incident after suspicious GitHub activity",
+     "url": "https://www.bleepingcomputer.com/news/security/sap-confirms-security-incident-after-suspicious-github-activity/",
+     "source": "BleepingComputer",
+     "kind": "news",
+     "published": "2026-11-27T09:56:36Z"
+    },
+    {
+     "title": "Software giant SAP confirms cyber incident amid reports of source code breach",
+     "url": "https://therecord.media/sap-germany-cyberattack-github",
+     "source": "The Record",
+     "kind": "news",
+     "published": "2026-11-27T13:15:00Z"
+    }
+   ],
+   "detection": {
+    "type": "none",
+    "sigma": null,
+    "hunting_steps": [],
+    "hunting_queries": [],
+    "notes": []
+   }
+  },
+  {
+   "id": "story-3",
+   "rank": 3,
+   "score": 61,
+   "factors": {
+    "exploitation": 40,
+    "prevalence": 4,
+    "platform": 0,
+    "new_kev": 10,
+    "epss": 0,
+    "cvss": 0,
+    "sources": 3,
+    "chatter": 4,
+    "in_kev": true,
+    "epss_max": 0.0546,
+    "cvss_max": 0
+   },
+   "title": "CISA adds two exploited OSGeo GeoServer flaws to KEV, part of an unauthenticated RCE chain",
+   "labels": {
+    "category": "vulnerability",
+    "exploitation": "confirmed_in_wild",
+    "prevalence": "niche",
+    "platform": "web_app",
+    "vendor": "OSGeo",
+    "product": "GeoServer"
+   },
+   "cves": [
+    {
+     "id": "CVE-2026-120705",
+     "cvss": null,
+     "severity": "",
+     "products": [],
+     "epss": null,
+     "percentile": null,
+     "in_kev": true,
+     "kev_due": "2026-11-30",
+     "poc": [],
+     "sigmahq_rules": 0
+    },
+    {
+     "id": "CVE-2026-129243",
+     "cvss": null,
+     "severity": "",
+     "products": [],
+     "epss": null,
+     "percentile": null,
+     "in_kev": true,
+     "kev_due": "2026-11-30",
+     "poc": [],
+     "sigmahq_rules": 0
+    },
+    {
+     "id": "CVE-2026-136716",
+     "cvss": 9.8,
+     "severity": "CRITICAL",
+     "products": [
+      "drupal drupal"
+     ],
+     "epss": 0.05461,
+     "percentile": 0.93526,
+     "in_kev": true,
+     "kev_due": "2026-11-30",
+     "poc": [
+      {
+       "url": "https://github.com/googlesky/CVE-2026-136716",
+       "name": "googlesky/CVE-2026-136716",
+       "stars": 0,
+       "created": "2026-11-26"
+      }
+     ],
+     "sigmahq_rules": 0
+    }
+   ],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "On 27 November 2026 CISA added CVE-2026-120705 and CVE-2026-129243 in OSGeo GeoServer to its Known Exploited Vulnerabilities catalog, citing evidence of active exploitation. CISA describes CVE-2026-120705 as an XML injection in the WFS 2.0 GetFeatureById stored query that lets an unauthenticated attacker make the server read local text files or fetch attacker-chosen HTTP(S) URLs. It describes CVE-2026-129243 as an authorization flaw that lets unauthenticated requests bypass service-level role checks. CISA says both can be chained with CVE-2026-129242, CVE-2026-129244 and CVE-2026-129245 to reach unauthenticated remote code execution, and it added a Drupal core flaw (CVE-2026-136716, CVSS 9.8) in the same batch.",
+    "why_it_matters": "Internet-facing GeoServer instances, often run by GIS, utilities and public-sector teams outside central IT, can be hit without credentials. The chain allows local file reads, server-side requests to internal URLs and finally code execution under the GeoServer service account. CISA has confirmed exploitation and set a federal remediation due date of 30 November 2026, so the patch window is very short. The sources give no affected or fixed version numbers.",
+    "affected_versions": [],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "Inventory all GeoServer instances, especially internet-exposed ones, and apply the OSGeo-recommended updates or mitigations for CVE-2026-120705 and CVE-2026-129243 before 30 November 2026. Patch the related chained CVEs at the same time.",
+     "If you cannot patch at once, remove GeoServer from direct internet exposure or restrict access to WFS and other OGC service endpoints to trusted networks.",
+     "Because exploitation is confirmed, run compromise checks on exposed instances, following CISA's forensics triage expectations. Look for shells or tools spawned by the GeoServer Java process and for unexpected outbound connections from the server.",
+     "Review GeoServer access logs for unauthenticated WFS GetFeatureById requests and for requests with unusual or prefixed service parameters.",
+     "Rotate credentials and secrets readable by the GeoServer process, such as data store passwords and configuration files, on any instance that shows suspicious activity."
+    ],
+    "confidence": "medium",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/11/27/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+     "source": "CISA Advisories",
+     "kind": "advisory",
+     "published": "2026-11-27T12:00:00Z"
+    },
+    {
+     "title": "CVE-2026-120705: OSGeo GeoServer XML Injection Vulnerability",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120705",
+     "source": "CISA KEV",
+     "kind": "kev",
+     "published": "2026-11-27T00:00:00Z"
+    },
+    {
+     "title": "CVE-2026-129243: OSGeo GeoServer Incorrect Authorization Vulnerability",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129243",
+     "source": "CISA KEV",
+     "kind": "kev",
+     "published": "2026-11-27T00:00:00Z"
+    }
+   ],
+   "detection": {
+    "type": "behavioral",
+    "sigma": {
+     "origin": "ai",
+     "title": "Suspicious Child Process Spawned by GeoServer Java Process",
+     "url": null,
+     "yaml": "title: Suspicious Child Process Spawned by GeoServer Java Process\nid: 060431c8-3612-568f-8285-2d6e80f42656\nstatus: experimental\ndescription: Detects command shells, script interpreters or download utilities started by a Java process running GeoServer. This is typical of remote code execution through exploited GeoServer flaws, such as the chain CISA added to KEV in November 2026. AI-generated, untested.\nreferences:\n- https://www.cisa.gov/news-events/alerts/2026/11/27/cisa-adds-three-known-exploited-vulnerabilities-catalog\n- https://nvd.nist.gov/vuln/detail/CVE-2026-120705\n- https://nvd.nist.gov/vuln/detail/CVE-2026-129243\nauthor: intel-brief (AI-generated, untested)\ndate: '2026-11-28'\ntags:\n- attack.t1190\n- attack.execution\n- attack.t1059\n- cve.2026-120705\n- cve.2026-129243\n- cve.2026-136716\nlogsource:\n  product: windows\n  category: process_creation\ndetection:\n  selection_parent:\n    ParentImage|endswith:\n    - \\java.exe\n    - \\javaw.exe\n    ParentCommandLine|contains: geoserver\n  selection_child:\n    Image|endswith:\n    - \\cmd.exe\n    - \\powershell.exe\n    - \\pwsh.exe\n    - \\wscript.exe\n    - \\cscript.exe\n    - \\mshta.exe\n    - \\certutil.exe\n    - \\bitsadmin.exe\n    - \\curl.exe\n    - \\rundll32.exe\n    - \\regsvr32.exe\n    - \\whoami.exe\n  condition: selection_parent and selection_child\nfalsepositives:\n- Administrative startup or maintenance scripts launched by the GeoServer service wrapper\n- Custom GeoServer extensions that call external tools\nlevel: high\n",
+     "check": {
+      "status": "pass",
+      "messages": [
+       "No rule errors found.",
+       "No condition errors found.",
+       "No validation issues found.",
+       "Parsing Sigma rules",
+       "Checking Sigma rules"
+      ]
+     },
+     "conversions": {
+      "kql": {
+       "label": "Defender XDR / Sentinel KQL",
+       "query": "DeviceProcessEvents\n| where ((InitiatingProcessFolderPath endswith \"\\\\java.exe\" or InitiatingProcessFolderPath endswith \"\\\\javaw.exe\") and InitiatingProcessCommandLine contains \"geoserver\") and (FolderPath endswith \"\\\\cmd.exe\" or FolderPath endswith \"\\\\powershell.exe\" or FolderPath endswith \"\\\\pwsh.exe\" or FolderPath endswith \"\\\\wscript.exe\" or FolderPath endswith \"\\\\cscript.exe\" or FolderPath endswith \"\\\\mshta.exe\" or FolderPath endswith \"\\\\certutil.exe\" or FolderPath endswith \"\\\\bitsadmin.exe\" or FolderPath endswith \"\\\\curl.exe\" or FolderPath endswith \"\\\\rundll32.exe\" or FolderPath endswith \"\\\\regsvr32.exe\" or FolderPath endswith \"\\\\whoami.exe\")",
+       "error": null,
+       "validation": {
+        "status": "pass",
+        "messages": []
+       },
+       "receipt": {
+        "engine": "ran",
+        "baseline": {
+         "events": 500,
+         "hits": 0,
+         "tables": [
+          "DeviceProcessEvents"
+         ]
+        },
+        "cases": {
+         "status": "pass",
+         "positive": 27,
+         "positive_fired": 27,
+         "negative": 5,
+         "negative_fired": 0,
+         "disagreements": [],
+         "skipped": 0
+        }
+       }
+      },
+      "spl": {
+       "label": "Splunk SPL",
+       "query": "ParentImage IN (\"*\\\\java.exe\", \"*\\\\javaw.exe\") ParentCommandLine=\"*geoserver*\" Image IN (\"*\\\\cmd.exe\", \"*\\\\powershell.exe\", \"*\\\\pwsh.exe\", \"*\\\\wscript.exe\", \"*\\\\cscript.exe\", \"*\\\\mshta.exe\", \"*\\\\certutil.exe\", \"*\\\\bitsadmin.exe\", \"*\\\\curl.exe\", \"*\\\\rundll32.exe\", \"*\\\\regsvr32.exe\", \"*\\\\whoami.exe\")",
+       "error": null
+      },
+      "elastic": {
+       "label": "Elastic (Lucene, ECS)",
+       "query": "((process.parent.executable.caseless:(*\\\\java.exe OR *\\\\javaw.exe)) AND process.parent.command_line:*geoserver*) AND (process.executable.caseless:(*\\\\cmd.exe OR *\\\\powershell.exe OR *\\\\pwsh.exe OR *\\\\wscript.exe OR *\\\\cscript.exe OR *\\\\mshta.exe OR *\\\\certutil.exe OR *\\\\bitsadmin.exe OR *\\\\curl.exe OR *\\\\rundll32.exe OR *\\\\regsvr32.exe OR *\\\\whoami.exe))",
+       "error": null
+      }
+     }
+    },
+    "hunting_steps": [
+     "Identify devices running GeoServer and check for the listed CVEs in vulnerability management data.",
+     "On those hosts, look for shells, script interpreters or download tools whose parent is a Java process with geoserver in its command line.",
+     "Review outbound network connections from GeoServer Java processes to unusual external hosts, which may indicate the server-side URL fetch or follow-on payload retrieval.",
+     "Check for new files such as scripts, JSP files or binaries written by the GeoServer Java process into web or temp directories.",
+     "Correlate any hits with GeoServer access logs for unauthenticated WFS GetFeatureById or service-parameter anomalies around the same time."
+    ],
+    "hunting_queries": [
+     {
+      "title": "Shells and LOLBins spawned by GeoServer Java process",
+      "kql": "DeviceProcessEvents | where Timestamp > ago(30d) | where InitiatingProcessFileName in~ ('java.exe','javaw.exe','java') | where InitiatingProcessCommandLine has 'geoserver' | where FileName in~ ('cmd.exe','powershell.exe','pwsh.exe','wscript.exe','cscript.exe','mshta.exe','certutil.exe','bitsadmin.exe','curl.exe','rundll32.exe','regsvr32.exe','whoami.exe','sh','bash','dash','wget','curl') | project Timestamp, DeviceName, AccountName, InitiatingProcessCommandLine, FileName, ProcessCommandLine | order by Timestamp desc",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 500,
+        "hits": 0,
+        "tables": [
+         "DeviceProcessEvents"
+        ]
+       }
+      }
+     },
+     {
+      "title": "Outbound connections from GeoServer Java process to public IPs",
+      "kql": "DeviceNetworkEvents | where Timestamp > ago(14d) | where InitiatingProcessFileName in~ ('java.exe','javaw.exe','java') | where InitiatingProcessCommandLine has 'geoserver' | where RemoteIPType == 'Public' | summarize Connections = count(), FirstSeen = min(Timestamp), LastSeen = max(Timestamp) by DeviceName, RemoteIP, RemoteUrl, RemotePort | order by Connections asc",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 300,
+        "hits": 0,
+        "tables": [
+         "DeviceNetworkEvents"
+        ]
+       }
+      }
+     },
+     {
+      "title": "Devices exposed to the KEV-listed GeoServer CVEs",
+      "kql": "DeviceTvmSoftwareVulnerabilities | where CveId in ('CVE-2026-120705','CVE-2026-129243') | project DeviceName, OSPlatform, SoftwareVendor, SoftwareName, SoftwareVersion, CveId, VulnerabilitySeverityLevel",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 0,
+        "hits": 0,
+        "tables": [
+         "DeviceTvmSoftwareVulnerabilities"
+        ]
+       }
+      }
+     }
+    ],
+    "notes": []
+   }
+  },
+  {
+   "id": "story-4",
+   "rank": 4,
+   "score": 55,
+   "factors": {
+    "exploitation": 40,
+    "prevalence": 4,
+    "platform": 8,
+    "new_kev": 0,
+    "epss": 0,
+    "cvss": 0,
+    "sources": 3,
+    "chatter": 0,
+    "in_kev": false,
+    "epss_max": 0.0,
+    "cvss_max": 0
+   },
+   "title": "pCloud confirms breach of pCloud Pass password manager after users report unknown device logins",
+   "labels": {
+    "category": "breach",
+    "exploitation": "confirmed_in_wild",
+    "prevalence": "niche",
+    "platform": "cloud_saas",
+    "vendor": "pCloud",
+    "product": "Pass password manager"
+   },
+   "cves": [],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "BleepingComputer reported on 27 November 2026 that pCloud has confirmed a cyberattack affecting its pCloud Pass password manager. According to the report, users noticed unknown devices connecting to their accounts even though two-factor authentication was enabled. The sources do not describe how attackers gained access, how many accounts were affected, or whether stored vault data was decrypted or exfiltrated.",
+    "why_it_matters": "If any staff use pCloud Pass for work credentials, those passwords, including M365, VPN and admin accounts, should be treated as potentially exposed, and the reported 2FA bypass means MFA on the vault alone may not have prevented access. Exploitation is confirmed, but the scope and attack method are still unclear, so act on exposure now instead of waiting for vendor details.",
+    "affected_versions": [],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "Identify users and devices running pCloud Pass or other pCloud software and determine whether corporate credentials were stored in it.",
+     "Rotate any corporate passwords, API keys and secrets stored in pCloud Pass, prioritising privileged, VPN and Entra ID accounts, and revoke active sessions and refresh tokens for those accounts.",
+     "Ask affected users to review the devices connected to their pCloud accounts, remove unknown ones and reset their pCloud master password and 2FA.",
+     "Review Entra ID and VPN sign-in logs for affected users for unfamiliar locations, devices or impossible travel since the reported intrusion.",
+     "Follow pCloud's official communications for confirmed scope and indicators, and reassess whether a sanctioned enterprise password manager should replace it."
+    ],
+    "confidence": "medium",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "pCloud confirms password manager hack after suspicious login alerts",
+     "url": "https://www.bleepingcomputer.com/news/security/pcloud-confirms-password-manager-hack-after-suspicious-login-alerts/",
+     "source": "BleepingComputer",
+     "kind": "news",
+     "published": "2026-11-27T19:26:04Z"
+    }
+   ],
+   "detection": {
+    "type": "hunting_only",
+    "sigma": null,
+    "hunting_steps": [
+     "Inventory endpoints with pCloud software installed using Defender vulnerability management software inventory.",
+     "Find users who have executed pCloud processes recently to build a list of potentially exposed accounts.",
+     "For those users, review recent sign-ins to corporate services for unusual IP addresses, countries or new devices.",
+     "Rotate credentials and revoke sessions for exposed users, then monitor for continued anomalous sign-ins."
+    ],
+    "hunting_queries": [
+     {
+      "title": "Devices with pCloud software installed",
+      "kql": "DeviceTvmSoftwareInventory\n| where SoftwareVendor has \"pcloud\" or SoftwareName has \"pcloud\"\n| summarize Devices = dcount(DeviceId), DeviceNames = make_set(DeviceName, 100) by SoftwareVendor, SoftwareName, SoftwareVersion",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 48,
+        "hits": 0,
+        "tables": [
+         "DeviceTvmSoftwareInventory"
+        ]
+       }
+      }
+     },
+     {
+      "title": "Users running pCloud processes in the last 30 days",
+      "kql": "DeviceProcessEvents\n| where Timestamp > ago(30d)\n| where FileName contains \"pcloud\" or FolderPath contains \"pcloud\" or ProcessVersionInfoCompanyName contains \"pcloud\"\n| summarize FirstSeen = min(Timestamp), LastSeen = max(Timestamp), Devices = make_set(DeviceName, 50) by AccountName, AccountDomain, FileName",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 500,
+        "hits": 0,
+        "tables": [
+         "DeviceProcessEvents"
+        ]
+       }
+      }
+     },
+     {
+      "title": "Recent sign-ins from many locations for pCloud users",
+      "kql": "let pcloudUsers = DeviceProcessEvents\n| where Timestamp > ago(30d)\n| where FileName contains \"pcloud\" or FolderPath contains \"pcloud\"\n| distinct AccountName;\nIdentityLogonEvents\n| where Timestamp > ago(14d)\n| where AccountName in~ (pcloudUsers)\n| summarize Logons = count(), IPs = make_set(IPAddress, 50), Locations = make_set(Location, 20), Failures = countif(ActionType == \"LogonFailed\") by AccountName, AccountUpn\n| where array_length(Locations) > 1 or Failures > 5",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 500,
+        "hits": 0,
+        "tables": [
+         "DeviceProcessEvents",
+         "IdentityLogonEvents"
+        ]
+       }
+      }
+     }
+    ],
+    "notes": []
+   }
+  },
+  {
+   "id": "story-5",
+   "rank": 5,
+   "score": 51,
+   "factors": {
+    "exploitation": 40,
+    "prevalence": 8,
+    "platform": 0,
+    "new_kev": 0,
+    "epss": 0,
+    "cvss": 0,
+    "sources": 3,
+    "chatter": 0,
+    "in_kev": false,
+    "epss_max": 0.0,
+    "cvss_max": 0
+   },
+   "title": "Boston Scientific notifies individuals of breach exposing personal and medical data",
+   "labels": {
+    "category": "breach",
+    "exploitation": "confirmed_in_wild",
+    "prevalence": "unknown",
+    "platform": "other",
+    "vendor": "Boston Scientific",
+    "product": ""
+   },
+   "cves": [],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "According to BleepingComputer, medical technology company Boston Scientific is sending data breach notices to individuals affected by a cyberattack on the company. The report says personal and medical information was exposed. The available reporting does not describe the attack vector, the threat actor, the number of people affected, or the date of the intrusion.",
+    "why_it_matters": "Without technical details, defenders cannot map this incident to a specific vulnerability or technique in their own Windows, Microsoft 365 or edge environments. The main near-term risk for most organisations is follow-on phishing or fraud that uses the stolen personal and medical data, especially for those with Boston Scientific as a supplier or partner.",
+    "affected_versions": [],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "If Boston Scientific is a supplier or partner, ask for incident details and confirm whether any data you shared with them was involved.",
+     "Warn users and help desk staff about likely phishing or social engineering that references Boston Scientific or medical device care.",
+     "Watch for vendor or regulatory disclosures that name the intrusion method or indicators, and reassess exposure once they are published."
+    ],
+    "confidence": "low",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "New Boston Scientific data breach exposes personal, medical info",
+     "url": "https://www.bleepingcomputer.com/news/security/new-boston-scientific-data-breach-exposes-personal-medical-info/",
+     "source": "BleepingComputer",
+     "kind": "news",
+     "published": "2026-11-27T18:57:42Z"
+    }
+   ],
+   "detection": {
+    "type": "none",
+    "sigma": null,
+    "hunting_steps": [],
+    "hunting_queries": [],
+    "notes": []
+   }
+  },
+  {
+   "id": "story-6",
+   "rank": 6,
+   "score": 51,
+   "factors": {
+    "exploitation": 40,
+    "prevalence": 8,
+    "platform": 0,
+    "new_kev": 0,
+    "epss": 0,
+    "cvss": 0,
+    "sources": 3,
+    "chatter": 0,
+    "in_kev": false,
+    "epss_max": 0.0,
+    "cvss_max": 0
+   },
+   "title": "Japan's education ministry reports breach of its government procurement system",
+   "labels": {
+    "category": "breach",
+    "exploitation": "confirmed_in_wild",
+    "prevalence": "unknown",
+    "platform": "other",
+    "vendor": "",
+    "product": "government procurement system"
+   },
+   "cves": [],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "According to The Record, Japan's education ministry disclosed in the week of 27 November 2026 that attackers had breached its government procurement system. The ministry said records containing business information and email addresses may have been exposed. The sources do not say how the attackers got in, which software or vendor was involved, when the intrusion started, or who was behind it.",
+    "why_it_matters": "No vulnerability, product or technique has been identified, so there is nothing specific to patch or detect in Windows, M365 or edge environments. Organizations that do business with the Japanese education ministry through this procurement system could see their contact details used for targeted phishing or business email compromise.",
+    "affected_versions": [],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "If your organization is registered as a supplier with the Japanese education ministry's procurement system, assume the business contact data and email addresses on file may be exposed.",
+     "Warn staff who handle procurement and invoicing to expect phishing or payment-change requests that appear to come from Japanese government procurement contacts, and to verify them out of band.",
+     "Watch for follow-up disclosures from the ministry about the intrusion method or indicators, and reassess detection options if any are published."
+    ],
+    "confidence": "medium",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "Japan’s education ministry discloses breach of government procurement system",
+     "url": "https://therecord.media/japan-education-ministry-cyberattack",
+     "source": "The Record",
+     "kind": "news",
+     "published": "2026-11-27T14:15:00Z"
+    }
+   ],
+   "detection": {
+    "type": "none",
+    "sigma": null,
+    "hunting_steps": [],
+    "hunting_queries": [],
+    "notes": []
+   }
+  },
+  {
+   "id": "story-7",
+   "rank": 7,
+   "score": 48,
+   "factors": {
+    "exploitation": 0,
+    "prevalence": 25,
+    "platform": 20,
+    "new_kev": 0,
+    "epss": 0,
+    "cvss": 0,
+    "sources": 3,
+    "chatter": 0,
+    "in_kev": false,
+    "epss_max": 0.0,
+    "cvss_max": 0
+   },
+   "title": "Microsoft releases emergency hotpatch for Windows Server 2025 crashes caused by KB5131077",
+   "labels": {
+    "category": "other",
+    "exploitation": "none_known",
+    "prevalence": "ubiquitous",
+    "platform": "windows",
+    "vendor": "Microsoft",
+    "product": "Windows Server 2025"
+   },
+   "cves": [],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "According to BleepingComputer, Microsoft has shipped an emergency out-of-band hotpatch for Windows Server 2025 systems that began crashing after the November security hotpatch update KB5131077 was installed. The sources do not name the new update's KB number, the root cause, or which server roles or configurations are affected.",
+    "why_it_matters": "This is a stability problem, not a security vulnerability, and no exploitation is involved. Servers that crash after KB5131077 can take down domain controllers, file servers or application hosts, and admins may be tempted to roll back the monthly security fixes. Installing the emergency hotpatch should keep those security fixes in place while restoring stability.",
+    "affected_versions": [
+     "Windows Server 2025 with the November hotpatch security update KB5131077 installed"
+    ],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "Find Windows Server 2025 hosts enrolled in hotpatching that have KB5131077 installed and confirm whether any have recorded unexpected crashes or reboots.",
+     "Get the emergency hotpatch from Microsoft's release health and update channels, confirm its KB number there, and deploy it to affected servers, critical roles first.",
+     "Do not uninstall KB5131077 to work around the crashes, because that removes this month's security fixes. Apply the fix instead.",
+     "Watch affected servers for further bugchecks after deployment and report any recurrence to Microsoft."
+    ],
+    "confidence": "medium",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "Microsoft pushes emergency hotpatch to fix Windows Server crashes",
+     "url": "https://www.bleepingcomputer.com/news/microsoft/new-out-of-band-oob-emergency-hotpatch-fixes-windows-server-2025-crashes/",
+     "source": "BleepingComputer",
+     "kind": "news",
+     "published": "2026-11-27T09:08:16Z"
+    }
+   ],
+   "detection": {
+    "type": "none",
+    "sigma": null,
+    "hunting_steps": [],
+    "hunting_queries": [],
+    "notes": []
+   }
+  },
+  {
+   "id": "story-8",
+   "rank": 8,
+   "score": 47,
+   "factors": {
+    "exploitation": 18,
+    "prevalence": 4,
+    "platform": 20,
+    "new_kev": 0,
+    "epss": 0,
+    "cvss": 5,
+    "sources": 0,
+    "chatter": 0,
+    "in_kev": false,
+    "epss_max": 0.0214,
+    "cvss_max": 9.3
+   },
+   "title": "TRENDnet TEW-751DR and TEW-733GR routers hit by critical UPnP flaws with reportedly public exploits",
+   "labels": {
+    "category": "vulnerability",
+    "exploitation": "public_poc",
+    "prevalence": "niche",
+    "platform": "edge_device",
+    "vendor": "TRENDnet",
+    "product": "TEW-751DR"
+   },
+   "cves": [
+    {
+     "id": "CVE-2026-138003",
+     "cvss": 9.0,
+     "severity": "CRITICAL",
+     "products": [],
+     "epss": 0.00661,
+     "percentile": 0.46575,
+     "in_kev": false,
+     "kev_due": null,
+     "poc": [],
+     "sigmahq_rules": 0
+    },
+    {
+     "id": "CVE-2026-138004",
+     "cvss": 9.3,
+     "severity": "CRITICAL",
+     "products": [],
+     "epss": 0.02142,
+     "percentile": 0.82754,
+     "in_kev": false,
+     "kev_due": null,
+     "poc": [],
+     "sigmahq_rules": 0
+    }
+   ],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "NVD published two critical vulnerabilities on 27 November 2026 affecting TRENDnet routers running firmware 1.03B01. According to NVD, CVE-2026-138003 (CVSS 9.0) is a stack-based buffer overflow in the UPnP/WFA wfadev.cgi handler, triggered through the SOAPAction header. NVD rates it remotely reachable but difficult to exploit. CVE-2026-138004 (CVSS 9.3) is an OS command injection in the UPnP IGD control endpoint soap.cgi, triggered through the service argument, and affects both the TEW-751DR and the TEW-733GR. NVD says exploits for both flaws have been disclosed publicly, but separate proof-of-concept tracking did not confirm public code, and neither CVE is in CISA KEV.",
+    "why_it_matters": "These are consumer and small-office routers, so they are unlikely to sit in a managed enterprise perimeter, but they may be present in branch offices or used by remote workers whose traffic reaches corporate resources. A command injection in a UPnP endpoint could give an attacker full control of the router, which can then be used to intercept traffic or pivot into the network. EPSS is low for both flaws (0.7% for CVE-2026-138003 and 2.1% for CVE-2026-138004), and the sources do not mention a firmware fix.",
+    "affected_versions": [
+     "TRENDnet TEW-751DR 1.03B01 (CVE-2026-138003, CVE-2026-138004)",
+     "TRENDnet TEW-733GR 1.03B01 (CVE-2026-138004)"
+    ],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "Inventory TRENDnet TEW-751DR and TEW-733GR devices in offices and branch sites, and in remote-worker setups where policy allows.",
+     "Disable UPnP on affected routers and make sure UPnP and the web management interfaces are not reachable from the WAN side.",
+     "Check TRENDnet for a firmware update. The sources name no fix, so plan to replace affected units with supported hardware if none exists.",
+     "Treat networks behind affected routers as untrusted. Require VPN with device posture checks before granting access to corporate resources."
+    ],
+    "confidence": "medium",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "CVE-2026-138003 (CRITICAL 9.0)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138003",
+     "source": "NVD",
+     "kind": "nvd",
+     "published": "2026-11-27T22:17:54.837Z"
+    },
+    {
+     "title": "CVE-2026-138004 (CRITICAL 9.3)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138004",
+     "source": "NVD",
+     "kind": "nvd",
+     "published": "2026-11-27T23:16:36.390Z"
+    }
+   ],
+   "detection": {
+    "type": "hunting_only",
+    "sigma": null,
+    "hunting_steps": [
+     "Use Defender for Endpoint device discovery to find network devices whose vendor is TRENDnet or whose model is TEW-751DR or TEW-733GR.",
+     "Review firewall and asset-management records for the same models at branch and small-office sites.",
+     "For any device you find, check whether UPnP or remote management is exposed on the WAN interface and confirm the firmware version.",
+     "Look for unusual outbound connections from managed endpoints to router management ports (80, 8080, 1900, 49152), which may indicate probing of the device."
+    ],
+    "hunting_queries": [
+     {
+      "title": "Discovered TRENDnet TEW-751DR or TEW-733GR network devices",
+      "kql": "DeviceInfo | where Timestamp > ago(30d) | where Vendor has \"TRENDnet\" or Model has_any (\"TEW-751DR\", \"TEW-733GR\") | summarize arg_max(Timestamp, *) by DeviceId | project Timestamp, DeviceId, DeviceName, DeviceType, Vendor, Model, OSPlatform, PublicIP",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 60,
+        "hits": 0,
+        "tables": [
+         "DeviceInfo"
+        ]
+       }
+      }
+     },
+     {
+      "title": "Endpoint connections to UPnP and SSDP ports on internal hosts",
+      "kql": "DeviceNetworkEvents | where Timestamp > ago(7d) | where RemotePort in (1900, 49152, 5431) | where ipv4_is_private(RemoteIP) | summarize Connections = count(), Processes = make_set(InitiatingProcessFileName, 10) by DeviceName, RemoteIP, RemotePort | order by Connections desc",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 300,
+        "hits": 0,
+        "tables": [
+         "DeviceNetworkEvents"
+        ]
+       }
+      }
+     }
+    ],
+    "notes": []
+   }
+  },
+  {
+   "id": "story-9",
+   "rank": 9,
+   "score": 47,
+   "factors": {
+    "exploitation": 28,
+    "prevalence": 8,
+    "platform": 8,
+    "new_kev": 0,
+    "epss": 0,
+    "cvss": 0,
+    "sources": 3,
+    "chatter": 0,
+    "in_kev": false,
+    "epss_max": 0.0,
+    "cvss_max": 0
+   },
+   "title": "US Air Force Cloud One platform reportedly breached amid wave of federal intrusions",
+   "labels": {
+    "category": "breach",
+    "exploitation": "reported",
+    "prevalence": "unknown",
+    "platform": "cloud_saas",
+    "vendor": "US Air Force",
+    "product": "Cloud One"
+   },
+   "cves": [],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "BleepingComputer reports that attackers have reportedly breached Cloud One, the US Air Force's cloud computing platform. The outlet places the incident within a recent series of cyberattacks on US government bodies, naming the FBI, CIA and Treasury Department. The available reporting does not name the attackers, the initial access method, the data or systems affected, or any confirmation from the Air Force.",
+    "why_it_matters": "Nothing in the reporting so far ties the breach to a specific vulnerability, product or technique, so there is nothing yet to patch or detect. If you support US federal or defense cloud tenants, or connect to them, it is relevant as a possible supply-chain and credential exposure risk. Treat it as a situational-awareness item until there are technical details.",
+    "affected_versions": [],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "Track official Air Force, CISA and vendor statements for confirmed scope, access vectors and indicators before acting on the reporting.",
+     "If your organization has trust relationships, federated identities or shared service accounts with Air Force Cloud One environments, review them and be ready to rotate shared credentials if compromise is confirmed.",
+     "Brief stakeholders that this is an unconfirmed report with no technical details yet, to avoid premature response actions."
+    ],
+    "confidence": "low",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "US Air Force cloud platform reportedly hacked in latest federal breach",
+     "url": "https://www.bleepingcomputer.com/news/security/us-air-force-cloud-platform-reportedly-hacked-in-latest-federal-breach/",
+     "source": "BleepingComputer",
+     "kind": "news",
+     "published": "2026-11-27T15:09:40Z"
+    }
+   ],
+   "detection": {
+    "type": "none",
+    "sigma": null,
+    "hunting_steps": [],
+    "hunting_queries": [],
+    "notes": []
+   }
+  },
+  {
+   "id": "story-10",
+   "rank": 10,
+   "score": 47,
+   "factors": {
+    "exploitation": 40,
+    "prevalence": 4,
+    "platform": 0,
+    "new_kev": 0,
+    "epss": 0,
+    "cvss": 0,
+    "sources": 3,
+    "chatter": 0,
+    "in_kev": false,
+    "epss_max": 0.0,
+    "cvss_max": 0
+   },
+   "title": "myColorado digital ID app breached; about 100,000 users potentially affected",
+   "labels": {
+    "category": "breach",
+    "exploitation": "confirmed_in_wild",
+    "prevalence": "niche",
+    "platform": "other",
+    "vendor": "",
+    "product": "myColorado"
+   },
+   "cves": [],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "SecurityWeek reports that attackers breached myColorado, Colorado's state digital identification and document storage application, and accessed data uploaded by users. Around 100,000 people are potentially affected, according to the report. The sources do not describe how the attackers got in, when the intrusion happened, or which document types were exposed.",
+    "why_it_matters": "This is a government consumer app breach, not a flaw in Windows, Microsoft 365 or edge devices, so it creates no direct exposure in most enterprise environments. The real risk is secondary: stolen identity documents can feed targeted phishing, account recovery fraud and helpdesk social engineering against employees who live in Colorado.",
+    "affected_versions": [],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "Warn helpdesk staff that stolen identity documents may be used to impersonate employees during password resets or MFA re-enrollment, and require strong identity verification for those requests.",
+     "Watch for phishing that uses myColorado or Colorado state government breach notification themes, and alert users if such messages appear.",
+     "Track official notifications from the State of Colorado for confirmed details on scope and data types before taking further action."
+    ],
+    "confidence": "medium",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "100,000 Potentially Impacted by Colorado Data Breach",
+     "url": "https://www.securityweek.com/100000-potentially-impacted-by-colorado-data-breach/",
+     "source": "SecurityWeek",
+     "kind": "news",
+     "published": "2026-11-27T09:30:54Z"
+    }
+   ],
+   "detection": {
+    "type": "none",
+    "sigma": null,
+    "hunting_steps": [],
+    "hunting_queries": [],
+    "notes": []
+   }
+  }
+ ],
+ "more_stories": [
+  {
+   "title": "Microsoft removes WSUS server role in Windows Server 2028",
+   "score": 41,
+   "cves": [],
+   "sources": [
+    {
+     "title": "Microsoft removes WSUS server role in Windows Server 2028",
+     "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-removes-wsus-server-role-in-windows-server-2028/",
+     "source": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "NFS2ROOT flaw in Linux kernel NFS server allows remote root, CVE-2026-99362",
+   "score": 36,
+   "cves": [
+    "CVE-2026-99362"
+   ],
+   "sources": [
+    {
+     "title": "New NFS2ROOT Linux flaw can let attackers gain root privileges",
+     "url": "https://www.bleepingcomputer.com/news/security/new-nfs2root-linux-flaw-can-let-attackers-gain-root-privileges/",
+     "source": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "MSRC lists Linux kernel elevation of privilege vulnerability CVE-2026-62840",
+   "score": 36,
+   "cves": [
+    "CVE-2026-62840"
+   ],
+   "sources": [
+    {
+     "title": "CVE-2026-62840 Linux Kernel Elevation of Privilege Vulnerability",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-62840",
+     "source": "MSRC Security Update Guide"
+    }
+   ]
+  },
+  {
+   "title": "Hex package manager vulnerability let hackers run commands on web servers",
+   "score": 35,
+   "cves": [],
+   "sources": [
+    {
+     "title": "Hex Package Manager Warns of Potential Data Breach",
+     "url": "https://www.securityweek.com/hex-package-manager-warns-of-potential-data-breach/",
+     "source": "SecurityWeek"
+    }
+   ]
+  },
+  {
+   "title": "Unpatched Cacti zero-day with public proof of concept allows unauthenticated RCE",
+   "score": 33,
+   "cves": [],
+   "sources": [
+    {
+     "title": "Unpatched Cacti zero-day with public PoC gives remote code execution",
+     "url": "https://www.bleepingcomputer.com/news/security/unpatched-cacti-zero-day-with-public-poc-gives-remote-code-execution/",
+     "source": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "pam_econf search path flaw enables local privilege escalation via planted configuration",
+   "score": 26,
+   "cves": [
+    "CVE-2026-137898"
+   ],
+   "sources": [
+    {
+     "title": "CVE-2026-137898 (HIGH 7.3)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137898",
+     "source": "NVD"
+    }
+   ]
+  },
+  {
+   "title": "ToolJet GitHub Actions command injection lets pull request titles run commands with repo token",
+   "score": 17,
+   "cves": [
+    "CVE-2026-137964"
+   ],
+   "sources": [
+    {
+     "title": "CVE-2026-137964 (CRITICAL 9.3)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137964",
+     "source": "NVD"
+    }
+   ]
+  },
+  {
+   "title": "Flatpak flaws allow sandbox escape and setuid persistence on Linux hosts",
+   "score": 12,
+   "cves": [
+    "CVE-2026-133842",
+    "CVE-2026-133845"
+   ],
+   "sources": [
+    {
+     "title": "CVE-2026-133842 (HIGH 8.2)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133842",
+     "source": "NVD"
+    },
+    {
+     "title": "CVE-2026-133845 (HIGH 7.3)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133845",
+     "source": "NVD"
+    }
+   ]
+  },
+  {
+   "title": "tuned spindown-disk script flaw allows local root code execution via crafted mount entry",
+   "score": 12,
+   "cves": [
+    "CVE-2026-137974"
+   ],
+   "sources": [
+    {
+     "title": "CVE-2026-137974 (HIGH 7.0)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137974",
+     "source": "NVD"
+    }
+   ]
+  }
+ ],
+ "kev_new": [
+  {
+   "cve": "CVE-2026-120705",
+   "vendor": "OSGeo",
+   "product": "GeoServer",
+   "name": "OSGeo GeoServer XML Injection Vulnerability",
+   "date_added": "2026-11-27",
+   "due_date": "2026-11-30",
+   "ransomware": "Unknown",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120705"
+  },
+  {
+   "cve": "CVE-2026-129243",
+   "vendor": "OSGeo",
+   "product": "GeoServer",
+   "name": "OSGeo GeoServer Incorrect Authorization Vulnerability",
+   "date_added": "2026-11-27",
+   "due_date": "2026-11-30",
+   "ransomware": "Unknown",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129243"
+  },
+  {
+   "cve": "CVE-2026-136716",
+   "vendor": "Drupal",
+   "product": "Core",
+   "name": "Drupal Core Improper Check for Unusual or Exceptional Conditions Vulnerability",
+   "date_added": "2026-11-27",
+   "due_date": "2026-11-30",
+   "ransomware": "Unknown",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136716"
+  }
+ ],
+ "early_signals": [],
+ "explainer": {
+  "concept": "Stolen developer tokens: how a GitHub access token becomes source code access",
+  "dek": "Personal access tokens and similar credentials let scripts and tools act on a developer's behalf against GitHub, so a stolen token can read, clone and change code without ever touching a password or MFA prompt.",
+  "why_today": "Reports on the SAP incident say attackers used stolen employee tokens to copy and modify source code on GitHub, which is exactly the path these credentials open when they leak.",
+  "related_story_ids": [
+   "story-2"
+  ],
+  "parts": [
+   {
+    "heading": "What these tokens are",
+    "paragraphs": [
+     "GitHub lets users and automation authenticate to its API and to Git over HTTPS with bearer credentials instead of an interactive login. The common types are personal access tokens (classic and fine-grained), OAuth app tokens, GitHub App installation tokens, and SSH keys. Whoever holds the token is treated as the user or app it belongs to, within the token's scopes.",
+     "Classic personal access tokens are broad: a single repo scope grants read and write access to every repository the user can reach, and they can be created without an expiry. Fine-grained tokens can be limited to specific repositories and permissions and must carry an expiration date. GitHub App installation tokens are short-lived by design, which is why GitHub recommends Apps over long-lived personal tokens for automation."
+    ]
+   },
+   {
+    "heading": "How tokens leak and what an attacker gains",
+    "paragraphs": [
+     "Tokens end up in places attackers can reach: developer laptops hit by infostealers, configuration files and environment variables, CI/CD logs and secrets, committed code, and third-party tools that were granted OAuth access. Because the token is used directly, MFA on the user's account does not stand in the way once it has been stolen.",
+     "With a write-scoped token an attacker can clone private repositories in bulk, mine them for further secrets, push commits, alter workflow files to run code in CI, or open and merge changes if branch protections allow it. The worst case is tampering that flows into a build and a release, which turns an intrusion into a supply chain compromise for customers."
+    ]
+   },
+   {
+    "heading": "What it looks like in telemetry",
+    "paragraphs": [
+     "The GitHub organization or enterprise audit log records token-authenticated activity, and on GitHub Enterprise Cloud entries include fields that identify the access type and a hashed form of the token, which lets you trace everything a specific leaked token did. Git events such as clones and pushes are recorded for enterprise accounts but are kept for a much shorter period than other audit events and are exposed through the API or streaming rather than the web interface, so stream them before you need them.",
+     "Useful signals include a burst of clones across many repositories from one identity, token use from IP ranges or autonomous systems the developer never uses, pushes to repositories the account rarely touches, edits to workflow files, and new deploy keys, webhooks or OAuth authorizations. Streaming the audit log into Microsoft Sentinel lets you correlate these events with Entra ID sign-ins and Defender for Endpoint alerts on the developer's device, such as infostealer detections."
+    ]
+   },
+   {
+    "heading": "How to reduce the risk",
+    "paragraphs": [
+     "At the organization level you can require approval for fine-grained tokens, restrict or block classic tokens, and, with SAML single sign-on, require that tokens be explicitly authorized for the organization, which also lets admins see and revoke them. Branch protection rules or rulesets that require pull request reviews and status checks mean a stolen token alone cannot put code onto protected branches.",
+     "Secret scanning and push protection catch tokens committed to repositories, and GitHub revokes some leaked tokens automatically when it finds them in public code. In CI, replacing stored cloud credentials with OIDC federation removes a whole class of long-lived secrets that a repository compromise would otherwise expose."
+    ]
+   }
+  ],
+  "takeaways": [
+   "Stream your GitHub organization or enterprise audit log, including Git events, into Microsoft Sentinel now, and alert on mass cloning, token use from unfamiliar IP ranges, and changes to workflow files.",
+   "Restrict classic personal access tokens, require approval and maximum lifetimes for fine-grained tokens, and move automation to GitHub Apps or OIDC federation.",
+   "Enforce branch protection or rulesets with required reviews and status checks on default and release branches so a single stolen credential cannot change shipped code.",
+   "Enable secret scanning and push protection across all repositories, and review which third-party OAuth apps and deploy keys have access to your organizations.",
+   "When Defender flags an infostealer on a developer machine, revoke that user's GitHub tokens, SSH keys and OAuth grants as part of the response, not just their Entra ID sessions."
+  ],
+  "unsupported_cves": [],
+  "model": "claude-opus-5-5"
+ },
+ "good_news": [],
+ "explainer_status": "ok",
+ "sources_status": {
+  "CISA KEV": "ok 3",
+  "NVD": "ok 36",
+  "BleepingComputer": "ok 11",
+  "The Record": "ok 2",
+  "The DFIR Report": "ok 0",
+  "Cisco Talos": "ok 0",
+  "Unit 42": "ok 0",
+  "Microsoft Security Blog": "ok 0",
+  "SANS ISC": "ok 0",
+  "Huntress": "ok 0",
+  "watchTowr Labs": "ok 0",
+  "Rapid7": "ok 0",
+  "SecurityWeek": "ok 4",
+  "Krebs on Security": "ok 0",
+  "CISA Advisories": "ok 1",
+  "MSRC Security Update Guide": "ok 1",
+  "Bluesky": "ok 0",
+  "Mastodon": "ok 22",
+  "r/netsec": "error FetchError: 404 https://www.reddit.com/r/netsec/new/.rss",
+  "Hacker News": "ok 0",
+  "SigmaHQ new rules": "ok 0",
+  "EPSS": "ok 47"
+ },
+ "stats": {
+  "items": {
+   "news": 17,
+   "advisory": 2,
+   "kev": 3,
+   "nvd": 36,
+   "social": 22,
+   "sigma": 0
+  },
+  "stories_found": 19,
+  "kql_parser": "available",
+  "receipts": {
+   "status": "ran",
+   "engine": "Kusto emulator 1.0.9810.23682",
+   "baseline_events": 1338,
+   "baseline_seed": 20261110
+  }
+ }
+}

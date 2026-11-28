@@ -1,0 +1,839 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Intel Brief: 28 November 2026</title>
+<meta name="description" content="Threat-intel brief for 28 November 2026: Exploited Drupal core installer flaw CVE-2026-136716 allows unauthenticated site takeover; SAP confirms security incident; reports say stolen tokens used to copy and alter code on GitHub; CISA adds two exploited OSGeo GeoServer flaws to KEV, part of an unauthenticated RCE chain">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#B3141B">
+<link rel="canonical" href="https://intel.brycemaxheimer.com/editions/2026-11-28/"><link rel="alternate" type="application/rss+xml" title="Daily Intel Brief (RSS)" href="https://intel.brycemaxheimer.com/feed.xml">
+<link rel="alternate" type="application/feed+json" title="Daily Intel Brief (JSON Feed)" href="https://intel.brycemaxheimer.com/feed.json">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/LibreFranklin-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/PlayfairDisplay-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap mast-band">
+    <a class="brand" href="../../">Daily Intel Brief</a>
+<div class="mast-meta">
+  <p class="eyebrow">Saturday edition</p>
+  <h1 id="edition-title">28 November 2026</h1>
+</div>
+  </div>
+  <div class="mast-bar">
+    <div class="wrap">
+      <nav aria-label="Site">
+        <a href="../../">Latest</a>
+        <a href="../../archive/">Archive</a>
+        <a href="https://intel.brycemaxheimer.com/feed.xml">RSS</a>
+        <a href="https://intel.brycemaxheimer.com/feed.json">JSON Feed</a>
+        <a href="../../methodology/">Methodology</a>
+      </nav>
+      <p class="mast-dek">Threat intelligence for teams defending Windows, Microsoft 365 and internet-facing edge devices.</p>
+    </div>
+  </div>
+</header>
+<div id="main" class="wrap">
+
+<div class="edition-strip">
+  <dl class="stats" aria-labelledby="edition-title">
+    <div><dd>10</dd><dt>Top stories</dt></div>
+    <div class="crit"><dd>3</dd><dt>New KEV entries</dt></div>
+    <div class="ai"><dd>0</dd><dt>Early signals</dt></div>
+    <div><dd>21<small>/22</small></dd><dt>Sources collected</dt></div>
+  </dl>
+  <section class="provenance" aria-label="How this edition was made">
+  <p><strong>How this edition was made.</strong>
+    Collected from 22 public sources between 27 Nov 05:00 and 28 Nov 05:00 UTC.
+Ranked by Claude Haiku 5.5, summarized by Claude Opus 5.5, and reviewed by a person before publishing.
+    Summaries can be wrong, so check the linked sources before acting. <a href="../../methodology/">Read the methodology</a></p>
+  </section>
+</div>
+
+<div class="layout">
+<main class="main">
+  <div class="section-head" id="stories">
+    <h2>Top stories</h2>
+    <span>Ranked by exploitation, reach and platform</span>
+  </div>
+
+  <article class="story lead-story" id="story-1" aria-labelledby="story-1-h">
+    <div class="story-top">
+      <div class="story-flags">
+        <div class="tags">
+<span class="tag crit-solid">Exploited</span>
+<span class="tag crit">In CISA KEV</span><span class="tag high">Public PoC</span><span class="tag info">Web app</span>        </div>
+        <div class="priority crit" title="Priority score (0-100) computed by code from exploitation, KEV, EPSS, CVSS, product reach and platform">
+          <span class="rank">No. 01</span> · Priority <b>75</b>
+        </div>
+      </div>
+      <h3 id="story-1-h">Exploited Drupal core installer flaw <span class="nowrap">CVE-2026-136716</span> allows unauthenticated site takeover</h3>
+      <p class="meta">Drupal Drupal Core · 2 sources · first reported 27 November 2026</p>
+    </div>
+
+    <dl class="facts">
+      <div><dt>CVE</dt><dd><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-136716">CVE-2026-136716</a></dd></div>
+      <div><dt>CVSS</dt><dd><strong>9.8</strong> <span class="crit">Critical</span></dd></div>
+      <div><dt>EPSS</dt><dd><strong>5.5%</strong> <span class="muted">30-day</span></dd></div>
+      <div class="due"><dt>KEV deadline</dt><dd><strong class="crit">30 November 2026</strong></dd></div>
+      <div><dt>Public PoC</dt><dd><strong class="high">1 repo</strong></dd></div>
+    </dl>
+
+    <div class="story-body">
+      <div class="cols2">
+        <section><h4 class="label">What happened</h4><p>CISA added CVE-2026-136716, a critical Drupal core flaw (CVSS 9.8), to its Known Exploited Vulnerabilities catalog on 27 November 2026. According to CISA, an unauthenticated remote attacker can take over a site through the exposed Drupal installer when the site is in certain unusual or incomplete installation states. BleepingComputer reports that the Drupal security team says attackers are actively exploiting this flaw, the second critical site-takeover bug exploited in attacks. The sources do not list affected or fixed version numbers.</p></section>
+        <section><h4 class="label">Why it matters</h4><p>Any internet-facing Drupal site whose installer is still reachable, whether a corporate site, a marketing microsite or a forgotten staging instance, can be hijacked without credentials. Exploitation is confirmed, public proof-of-concept code exists, EPSS is 5.5%, and the CISA KEV due date is 30 November 2026, which leaves very little time to act.</p></section>
+      </div>
+      <div class="actions">
+        <h4 class="label">What to do</h4>
+        <ol class="steps"><li>Inventory every Drupal site, including staging and abandoned instances, and apply the fix or mitigation from the Drupal security advisory immediately.</li><li>Block external access to the Drupal installer path (core/install.php) at the web server, reverse proxy or WAF on all production sites.</li><li>Confirm that each site is fully installed and not in an incomplete installation state, and take offline any instance that cannot be verified.</li><li>Review web server logs for requests to the installer and check sites for unexpected administrator accounts, changes to settings.php and new PHP files under sites directories.</li><li>If you find signs of compromise, follow CISA forensics triage guidance: preserve logs, rebuild the site from a known-good state and rotate the database credentials and secrets stored in settings.php.</li></ol>
+      </div>
+    </div>
+
+    <div class="sources">
+      <h4 class="label">Sources</h4>
+      <ul>
+        <li><span class="pub">BleepingComputer</span><a href="https://www.bleepingcomputer.com/news/security/drupal-warns-of-new-access-bypass-flaw-exploited-in-attacks/" rel="noopener noreferrer nofollow">Drupal warns of new site takeover flaw exploited in attacks</a><span class="where">bleepingcomputer.com · 27 Nov</span></li>
+        <li><span class="pub">CISA KEV</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-136716" rel="noopener noreferrer nofollow">CVE-2026-136716: Drupal Core Improper Check for Unusual or Exceptional Conditions Vulnerability</a><span class="where">nvd.nist.gov · 27 Nov</span></li>
+      </ul>
+<p class="ai-line">AI-generated summary by Claude Opus 5.5 · source support: medium</p>    </div>
+
+    <details class="poc">
+      <summary>Public proof-of-concept repos (1)</summary>
+      <p class="warn">Links only, not vetted. Public PoC repos are often fake or backdoored. Don't run them on a work machine.</p>
+      <ul><li><a href="https://github.com/googlesky/CVE-2026-136716" rel="noopener noreferrer nofollow">googlesky/CVE-2026-136716</a> <span class="muted">CVE-2026-136716 · 0 stars · created 26 Nov</span></li></ul>
+    </details>
+
+    <section class="detect" aria-label="Detection">
+      <div class="detect-head">
+        <div class="t">Detection
+<span class="tag ai">AI-generated · untested</span>        </div>
+        <span class="why">Hunting guidance</span>
+      </div>
+      <div class="tabs">
+        <input class="tab-input" type="radio" name="fmt-story-1" id="story-1-hunt" checked>
+        <label for="story-1-hunt">Hunting</label>
+        <div class="tab-panels">
+          <div class="tab-panel">
+<ol class="steps-plain"><li>Use Defender Vulnerability Management to find devices that report CVE-2026-136716, and cross-check against your external attack surface inventory of Drupal sites.</li><li>Search web server and WAF logs for requests to core/install.php, with special attention to POST requests and to successful responses from external IPs.</li><li>On Drupal hosts, look for web server or PHP processes spawning shells or reconnaissance tools.</li><li>Check for recent creation or modification of settings.php and of PHP files under sites directories.</li><li>In the Drupal database or admin UI, review recently created administrator accounts and changes to site configuration.</li></ol><div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Devices with CVE-2026-136716 reported by Defender TVM</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>DeviceTvmSoftwareVulnerabilities | where CveId == &#34;CVE-2026-136716&#34; | project DeviceName, OSPlatform, SoftwareVendor, SoftwareName, SoftwareVersion, VulnerabilitySeverityLevel</code></pre>
+</div>
+<p class="conv-note receipt">The synthetic baseline has no data for its tables. Not tested on real attack data.</p>
+<div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Web server or PHP processes spawning shells or recon tools</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>DeviceProcessEvents | where Timestamp &gt; ago(30d) | where InitiatingProcessFileName startswith &#34;php&#34; or InitiatingProcessFileName in~ (&#34;httpd&#34;, &#34;apache2&#34;, &#34;nginx&#34;, &#34;w3wp.exe&#34;) | where FileName in~ (&#34;sh&#34;, &#34;bash&#34;, &#34;dash&#34;, &#34;cmd.exe&#34;, &#34;powershell.exe&#34;, &#34;curl&#34;, &#34;wget&#34;, &#34;whoami&#34;, &#34;id&#34;, &#34;uname&#34;) | project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessCommandLine, FileName, ProcessCommandLine, AccountName</code></pre>
+</div>
+<p class="conv-note receipt">On 500 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
+<div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Drupal settings.php or PHP files created or modified under sites</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>DeviceFileEvents | where Timestamp &gt; ago(30d) | where ActionType in (&#34;FileCreated&#34;, &#34;FileModified&#34;) | where FolderPath has &#34;sites&#34; and (FileName in~ (&#34;settings.php&#34;, &#34;settings.local.php&#34;) or FileName endswith &#34;.php&#34;) | project Timestamp, DeviceName, ActionType, FolderPath, FileName, InitiatingProcessFileName, InitiatingProcessCommandLine</code></pre>
+</div>
+<p class="conv-note receipt">On 150 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
+          </div>
+        </div>
+      </div>
+<p class="notes">An AI-drafted Sigma rule failed validation and was dropped. </p>    </section>
+  </article>
+  <article class="story" id="story-2" aria-labelledby="story-2-h">
+    <div class="story-top">
+      <div class="story-flags">
+        <div class="tags">
+<span class="tag crit-solid">Exploited</span>
+<span class="tag">breach</span>        </div>
+        <div class="priority crit" title="Priority score (0-100) computed by code from exploitation, KEV, EPSS, CVSS, product reach and platform">
+          <span class="rank">No. 02</span> · Priority <b>67</b>
+        </div>
+      </div>
+      <h3 id="story-2-h">SAP confirms security incident; reports say stolen tokens used to copy and alter code on GitHub</h3>
+      <p class="meta">SAP  · 3 sources · first reported 27 November 2026</p>
+    </div>
+
+
+    <div class="story-body">
+      <div class="cols2">
+        <section><h4 class="label">What happened</h4><p>SAP confirmed to BleepingComputer and The Record that it detected suspicious activity in its IT environment and took urgent action to protect customers; the reports appeared on 27 November 2026. SecurityWeek reports that attackers allegedly used stolen employee tokens to access SAP&#39;s GitHub presence, copying and modifying source code. The Record says the intrusion reportedly reached SAP&#39;s software development infrastructure. SAP has not publicly confirmed which repositories or products were involved, whether altered code reached any release, or how the tokens were obtained.</p></section>
+        <section><h4 class="label">Why it matters</h4><p>If attackers altered source code that feeds SAP builds or public repositories, organizations running SAP software or SAP-published libraries could face a supply-chain risk. The sources give no affected products, versions or indicators, so there is nothing concrete to hunt for yet. The reported method, stolen developer tokens used against GitHub, is a common route into any organization&#39;s code pipeline.</p></section>
+      </div>
+      <div class="actions">
+        <h4 class="label">What to do</h4>
+        <ol class="steps"><li>Watch for SAP security notes or customer communications about this incident, and act on any guidance about affected components or versions.</li><li>Until SAP clarifies scope, pin SAP-published packages, SDKs and open-source dependencies to known-good versions and verify checksums or signatures before applying new releases.</li><li>Review your own GitHub organization for long-lived personal access tokens, enforce fine-grained tokens with expiry, and require SSO and MFA for developer accounts.</li><li>Enable GitHub audit log streaming into Sentinel so token use from unfamiliar IP addresses and unexpected repository cloning or pushes can be reviewed.</li></ol>
+      </div>
+    </div>
+
+    <div class="sources">
+      <h4 class="label">Sources</h4>
+      <ul>
+        <li><span class="pub">SecurityWeek</span><a href="https://www.securityweek.com/sap-confirms-cyberattack-source-code-reportedly-compromised/" rel="noopener noreferrer nofollow">SAP Confirms Cyberattack, Source Code Reportedly Compromised</a><span class="where">securityweek.com · 27 Nov</span></li>
+        <li><span class="pub">BleepingComputer</span><a href="https://www.bleepingcomputer.com/news/security/sap-confirms-security-incident-after-suspicious-github-activity/" rel="noopener noreferrer nofollow">SAP confirms security incident after suspicious GitHub activity</a><span class="where">bleepingcomputer.com · 27 Nov</span></li>
+        <li><span class="pub">The Record</span><a href="https://therecord.media/sap-germany-cyberattack-github" rel="noopener noreferrer nofollow">Software giant SAP confirms cyber incident amid reports of source code breach</a><span class="where">therecord.media · 27 Nov</span></li>
+      </ul>
+<p class="ai-line">AI-generated summary by Claude Opus 5.5 · source support: medium</p>    </div>
+
+
+  </article>
+  <article class="story" id="story-3" aria-labelledby="story-3-h">
+    <div class="story-top">
+      <div class="story-flags">
+        <div class="tags">
+<span class="tag crit-solid">Exploited</span>
+<span class="tag crit">In CISA KEV</span><span class="tag high">Public PoC</span><span class="tag info">Web app</span>        </div>
+        <div class="priority crit" title="Priority score (0-100) computed by code from exploitation, KEV, EPSS, CVSS, product reach and platform">
+          <span class="rank">No. 03</span> · Priority <b>61</b>
+        </div>
+      </div>
+      <h3 id="story-3-h">CISA adds two exploited OSGeo GeoServer flaws to KEV, part of an unauthenticated RCE chain</h3>
+      <p class="meta">OSGeo GeoServer · 3 sources · first reported 27 November 2026</p>
+    </div>
+
+    <dl class="facts">
+      <div><dt>CVE</dt><dd><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-136716">CVE-2026-136716</a></dd></div>
+      <div><dt>CVSS</dt><dd><strong>9.8</strong> <span class="crit">Critical</span></dd></div>
+      <div><dt>EPSS</dt><dd><strong>5.5%</strong> <span class="muted">30-day</span></dd></div>
+      <div class="due"><dt>KEV deadline</dt><dd><strong class="crit">30 November 2026</strong></dd></div>
+      <div><dt>Public PoC</dt><dd><strong class="high">1 repo</strong></dd></div>
+    </dl>
+    <p class="related">Also: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-120705">CVE-2026-120705</a> (KEV, due 30 Nov), <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-129243">CVE-2026-129243</a> (KEV, due 30 Nov)</p>
+
+    <div class="story-body">
+      <div class="cols2">
+        <section><h4 class="label">What happened</h4><p>On 27 November 2026 CISA added CVE-2026-120705 and CVE-2026-129243 in OSGeo GeoServer to its Known Exploited Vulnerabilities catalog, citing evidence of active exploitation. CISA describes CVE-2026-120705 as an XML injection in the WFS 2.0 GetFeatureById stored query that lets an unauthenticated attacker make the server read local text files or fetch attacker-chosen HTTP(S) URLs. It describes CVE-2026-129243 as an authorization flaw that lets unauthenticated requests bypass service-level role checks. CISA says both can be chained with CVE-2026-129242, CVE-2026-129244 and CVE-2026-129245 to reach unauthenticated remote code execution, and it added a Drupal core flaw (CVE-2026-136716, CVSS 9.8) in the same batch.</p></section>
+        <section><h4 class="label">Why it matters</h4><p>Internet-facing GeoServer instances, often run by GIS, utilities and public-sector teams outside central IT, can be hit without credentials. The chain allows local file reads, server-side requests to internal URLs and finally code execution under the GeoServer service account. CISA has confirmed exploitation and set a federal remediation due date of 30 November 2026, so the patch window is very short. The sources give no affected or fixed version numbers.</p></section>
+      </div>
+      <div class="actions">
+        <h4 class="label">What to do</h4>
+        <ol class="steps"><li>Inventory all GeoServer instances, especially internet-exposed ones, and apply the OSGeo-recommended updates or mitigations for CVE-2026-120705 and CVE-2026-129243 before 30 November 2026. Patch the related chained CVEs at the same time.</li><li>If you cannot patch at once, remove GeoServer from direct internet exposure or restrict access to WFS and other OGC service endpoints to trusted networks.</li><li>Because exploitation is confirmed, run compromise checks on exposed instances, following CISA&#39;s forensics triage expectations. Look for shells or tools spawned by the GeoServer Java process and for unexpected outbound connections from the server.</li><li>Review GeoServer access logs for unauthenticated WFS GetFeatureById requests and for requests with unusual or prefixed service parameters.</li><li>Rotate credentials and secrets readable by the GeoServer process, such as data store passwords and configuration files, on any instance that shows suspicious activity.</li></ol>
+      </div>
+    </div>
+
+    <div class="sources">
+      <h4 class="label">Sources</h4>
+      <ul>
+        <li><span class="pub">CISA Advisories</span><a href="https://www.cisa.gov/news-events/alerts/2026/11/27/cisa-adds-three-known-exploited-vulnerabilities-catalog" rel="noopener noreferrer nofollow">CISA Adds Three Known Exploited Vulnerabilities to Catalog</a><span class="where">cisa.gov · 27 Nov</span></li>
+        <li><span class="pub">CISA KEV</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-120705" rel="noopener noreferrer nofollow">CVE-2026-120705: OSGeo GeoServer XML Injection Vulnerability</a><span class="where">nvd.nist.gov · 27 Nov</span></li>
+        <li><span class="pub">CISA KEV</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-129243" rel="noopener noreferrer nofollow">CVE-2026-129243: OSGeo GeoServer Incorrect Authorization Vulnerability</a><span class="where">nvd.nist.gov · 27 Nov</span></li>
+      </ul>
+<p class="ai-line">AI-generated summary by Claude Opus 5.5 · source support: medium</p>    </div>
+
+    <details class="poc">
+      <summary>Public proof-of-concept repos (1)</summary>
+      <p class="warn">Links only, not vetted. Public PoC repos are often fake or backdoored. Don't run them on a work machine.</p>
+      <ul><li><a href="https://github.com/googlesky/CVE-2026-136716" rel="noopener noreferrer nofollow">googlesky/CVE-2026-136716</a> <span class="muted">CVE-2026-136716 · 0 stars · created 26 Nov</span></li></ul>
+    </details>
+
+    <section class="detect" aria-label="Detection">
+      <div class="detect-head">
+        <div class="t">Detection
+<span class="tag ai" title="KQL conversion passed labelled synthetic cases on the Kusto engine. Not tested on real attack data.">AI-generated · KQL tested</span>        </div>
+        <span class="why">Sigma rule drafted by Claude Opus 5.5 · passed sigma check</span>
+      </div>
+      <div class="tabs">
+        <input class="tab-input" type="radio" name="fmt-story-3" id="story-3-sigma">
+        <label for="story-3-sigma">Sigma</label>
+        <input class="tab-input" type="radio" name="fmt-story-3" id="story-3-kql" checked>
+        <label for="story-3-kql">Defender KQL</label>
+        <input class="tab-input" type="radio" name="fmt-story-3" id="story-3-spl">
+        <label for="story-3-spl">Splunk SPL</label>
+        <input class="tab-input" type="radio" name="fmt-story-3" id="story-3-elastic">
+        <label for="story-3-elastic">Elastic</label>
+        <input class="tab-input" type="radio" name="fmt-story-3" id="story-3-hunt">
+        <label for="story-3-hunt">Hunting</label>
+        <div class="tab-panels">
+          <div class="tab-panel">
+            <div class="code">
+  <div class="code-bar">
+    <span class="name">Suspicious Child Process Spawned by GeoServer Java Process</span>
+  </div>
+  <pre><code>title: Suspicious Child Process Spawned by GeoServer Java Process
+id: 060431c8-3612-568f-8285-2d6e80f42656
+status: experimental
+description: Detects command shells, script interpreters or download utilities started by a Java process running GeoServer. This is typical of remote code execution through exploited GeoServer flaws, such as the chain CISA added to KEV in November 2026. AI-generated, untested.
+references:
+- https://www.cisa.gov/news-events/alerts/2026/11/27/cisa-adds-three-known-exploited-vulnerabilities-catalog
+- https://nvd.nist.gov/vuln/detail/CVE-2026-120705
+- https://nvd.nist.gov/vuln/detail/CVE-2026-129243
+author: intel-brief (AI-generated, untested)
+date: &#39;2026-11-28&#39;
+tags:
+- attack.t1190
+- attack.execution
+- attack.t1059
+- cve.2026-120705
+- cve.2026-129243
+- cve.2026-136716
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_parent:
+    ParentImage|endswith:
+    - \java.exe
+    - \javaw.exe
+    ParentCommandLine|contains: geoserver
+  selection_child:
+    Image|endswith:
+    - \cmd.exe
+    - \powershell.exe
+    - \pwsh.exe
+    - \wscript.exe
+    - \cscript.exe
+    - \mshta.exe
+    - \certutil.exe
+    - \bitsadmin.exe
+    - \curl.exe
+    - \rundll32.exe
+    - \regsvr32.exe
+    - \whoami.exe
+  condition: selection_parent and selection_child
+falsepositives:
+- Administrative startup or maintenance scripts launched by the GeoServer service wrapper
+- Custom GeoServer extensions that call external tools
+level: high
+</code></pre>
+</div>
+
+            <p class="conv-note">AI-generated. Its KQL conversion passed labelled cases built from this rule on the Kusto engine. That checks the conversion only; real attack coverage is untested. Test and tune it in your environment before you deploy it.</p>
+          </div>
+          <div class="tab-panel">
+            <div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR / Sentinel KQL</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+<span class="pass" title="Ran on the Kusto emulator against labelled cases built from the Sigma rule">Labelled cases: pass</span>
+  </div>
+  <pre><code>DeviceProcessEvents
+| where ((InitiatingProcessFolderPath endswith &#34;\\java.exe&#34; or InitiatingProcessFolderPath endswith &#34;\\javaw.exe&#34;) and InitiatingProcessCommandLine contains &#34;geoserver&#34;) and (FolderPath endswith &#34;\\cmd.exe&#34; or FolderPath endswith &#34;\\powershell.exe&#34; or FolderPath endswith &#34;\\pwsh.exe&#34; or FolderPath endswith &#34;\\wscript.exe&#34; or FolderPath endswith &#34;\\cscript.exe&#34; or FolderPath endswith &#34;\\mshta.exe&#34; or FolderPath endswith &#34;\\certutil.exe&#34; or FolderPath endswith &#34;\\bitsadmin.exe&#34; or FolderPath endswith &#34;\\curl.exe&#34; or FolderPath endswith &#34;\\rundll32.exe&#34; or FolderPath endswith &#34;\\regsvr32.exe&#34; or FolderPath endswith &#34;\\whoami.exe&#34;)</code></pre>
+</div>
+<p class="conv-note receipt">On the Kusto engine it fired on 27 of 27 labelled cases that should match and 0 of 5 that should not. On 500 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
+
+            <p class="conv-note">Converted from the Sigma rule with pySigma (kusto backend, microsoft_xdr pipeline).</p>
+          </div>
+          <div class="tab-panel">
+            <div class="code">
+  <div class="code-bar">
+    <span class="name">Splunk SPL</span>
+  </div>
+  <pre><code>ParentImage IN (&#34;*\\java.exe&#34;, &#34;*\\javaw.exe&#34;) ParentCommandLine=&#34;*geoserver*&#34; Image IN (&#34;*\\cmd.exe&#34;, &#34;*\\powershell.exe&#34;, &#34;*\\pwsh.exe&#34;, &#34;*\\wscript.exe&#34;, &#34;*\\cscript.exe&#34;, &#34;*\\mshta.exe&#34;, &#34;*\\certutil.exe&#34;, &#34;*\\bitsadmin.exe&#34;, &#34;*\\curl.exe&#34;, &#34;*\\rundll32.exe&#34;, &#34;*\\regsvr32.exe&#34;, &#34;*\\whoami.exe&#34;)</code></pre>
+</div>
+
+            <p class="conv-note">Converted from the Sigma rule with pySigma.</p>
+          </div>
+          <div class="tab-panel">
+            <div class="code">
+  <div class="code-bar">
+    <span class="name">Elastic (Lucene, ECS)</span>
+  </div>
+  <pre><code>((process.parent.executable.caseless:(*\\java.exe OR *\\javaw.exe)) AND process.parent.command_line:*geoserver*) AND (process.executable.caseless:(*\\cmd.exe OR *\\powershell.exe OR *\\pwsh.exe OR *\\wscript.exe OR *\\cscript.exe OR *\\mshta.exe OR *\\certutil.exe OR *\\bitsadmin.exe OR *\\curl.exe OR *\\rundll32.exe OR *\\regsvr32.exe OR *\\whoami.exe))</code></pre>
+</div>
+
+            <p class="conv-note">Converted from the Sigma rule with pySigma.</p>
+          </div>
+          <div class="tab-panel">
+<ol class="steps-plain"><li>Identify devices running GeoServer and check for the listed CVEs in vulnerability management data.</li><li>On those hosts, look for shells, script interpreters or download tools whose parent is a Java process with geoserver in its command line.</li><li>Review outbound network connections from GeoServer Java processes to unusual external hosts, which may indicate the server-side URL fetch or follow-on payload retrieval.</li><li>Check for new files such as scripts, JSP files or binaries written by the GeoServer Java process into web or temp directories.</li><li>Correlate any hits with GeoServer access logs for unauthenticated WFS GetFeatureById or service-parameter anomalies around the same time.</li></ol><div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Shells and LOLBins spawned by GeoServer Java process</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>DeviceProcessEvents | where Timestamp &gt; ago(30d) | where InitiatingProcessFileName in~ (&#39;java.exe&#39;,&#39;javaw.exe&#39;,&#39;java&#39;) | where InitiatingProcessCommandLine has &#39;geoserver&#39; | where FileName in~ (&#39;cmd.exe&#39;,&#39;powershell.exe&#39;,&#39;pwsh.exe&#39;,&#39;wscript.exe&#39;,&#39;cscript.exe&#39;,&#39;mshta.exe&#39;,&#39;certutil.exe&#39;,&#39;bitsadmin.exe&#39;,&#39;curl.exe&#39;,&#39;rundll32.exe&#39;,&#39;regsvr32.exe&#39;,&#39;whoami.exe&#39;,&#39;sh&#39;,&#39;bash&#39;,&#39;dash&#39;,&#39;wget&#39;,&#39;curl&#39;) | project Timestamp, DeviceName, AccountName, InitiatingProcessCommandLine, FileName, ProcessCommandLine | order by Timestamp desc</code></pre>
+</div>
+<p class="conv-note receipt">On 500 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
+<div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Outbound connections from GeoServer Java process to public IPs</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>DeviceNetworkEvents | where Timestamp &gt; ago(14d) | where InitiatingProcessFileName in~ (&#39;java.exe&#39;,&#39;javaw.exe&#39;,&#39;java&#39;) | where InitiatingProcessCommandLine has &#39;geoserver&#39; | where RemoteIPType == &#39;Public&#39; | summarize Connections = count(), FirstSeen = min(Timestamp), LastSeen = max(Timestamp) by DeviceName, RemoteIP, RemoteUrl, RemotePort | order by Connections asc</code></pre>
+</div>
+<p class="conv-note receipt">On 300 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
+<div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Devices exposed to the KEV-listed GeoServer CVEs</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>DeviceTvmSoftwareVulnerabilities | where CveId in (&#39;CVE-2026-120705&#39;,&#39;CVE-2026-129243&#39;) | project DeviceName, OSPlatform, SoftwareVendor, SoftwareName, SoftwareVersion, CveId, VulnerabilitySeverityLevel</code></pre>
+</div>
+<p class="conv-note receipt">The synthetic baseline has no data for its tables. Not tested on real attack data.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+  <article class="story" id="story-4" aria-labelledby="story-4-h">
+    <div class="story-top">
+      <div class="story-flags">
+        <div class="tags">
+<span class="tag crit-solid">Exploited</span>
+<span class="tag info">Cloud / SaaS</span><span class="tag">breach</span>        </div>
+        <div class="priority crit" title="Priority score (0-100) computed by code from exploitation, KEV, EPSS, CVSS, product reach and platform">
+          <span class="rank">No. 04</span> · Priority <b>55</b>
+        </div>
+      </div>
+      <h3 id="story-4-h">pCloud confirms breach of pCloud Pass password manager after users report unknown device logins</h3>
+      <p class="meta">pCloud Pass password manager · 1 source · first reported 27 November 2026</p>
+    </div>
+
+
+    <div class="story-body">
+      <div class="cols2">
+        <section><h4 class="label">What happened</h4><p>BleepingComputer reported on 27 November 2026 that pCloud has confirmed a cyberattack affecting its pCloud Pass password manager. According to the report, users noticed unknown devices connecting to their accounts even though two-factor authentication was enabled. The sources do not describe how attackers gained access, how many accounts were affected, or whether stored vault data was decrypted or exfiltrated.</p></section>
+        <section><h4 class="label">Why it matters</h4><p>If any staff use pCloud Pass for work credentials, those passwords, including M365, VPN and admin accounts, should be treated as potentially exposed, and the reported 2FA bypass means MFA on the vault alone may not have prevented access. Exploitation is confirmed, but the scope and attack method are still unclear, so act on exposure now instead of waiting for vendor details.</p></section>
+      </div>
+      <div class="actions">
+        <h4 class="label">What to do</h4>
+        <ol class="steps"><li>Identify users and devices running pCloud Pass or other pCloud software and determine whether corporate credentials were stored in it.</li><li>Rotate any corporate passwords, API keys and secrets stored in pCloud Pass, prioritising privileged, VPN and Entra ID accounts, and revoke active sessions and refresh tokens for those accounts.</li><li>Ask affected users to review the devices connected to their pCloud accounts, remove unknown ones and reset their pCloud master password and 2FA.</li><li>Review Entra ID and VPN sign-in logs for affected users for unfamiliar locations, devices or impossible travel since the reported intrusion.</li><li>Follow pCloud&#39;s official communications for confirmed scope and indicators, and reassess whether a sanctioned enterprise password manager should replace it.</li></ol>
+      </div>
+    </div>
+
+    <div class="sources">
+      <h4 class="label">Sources</h4>
+      <ul>
+        <li><span class="pub">BleepingComputer</span><a href="https://www.bleepingcomputer.com/news/security/pcloud-confirms-password-manager-hack-after-suspicious-login-alerts/" rel="noopener noreferrer nofollow">pCloud confirms password manager hack after suspicious login alerts</a><span class="where">bleepingcomputer.com · 27 Nov</span></li>
+      </ul>
+<p class="ai-line">AI-generated summary by Claude Opus 5.5 · source support: medium</p>    </div>
+
+
+    <section class="detect" aria-label="Detection">
+      <div class="detect-head">
+        <div class="t">Detection
+<span class="tag ai">AI-generated · untested</span>        </div>
+        <span class="why">Hunting only: no endpoint behavior to write a rule against</span>
+      </div>
+      <div class="tabs">
+        <input class="tab-input" type="radio" name="fmt-story-4" id="story-4-hunt" checked>
+        <label for="story-4-hunt">Hunting</label>
+        <div class="tab-panels">
+          <div class="tab-panel">
+<ol class="steps-plain"><li>Inventory endpoints with pCloud software installed using Defender vulnerability management software inventory.</li><li>Find users who have executed pCloud processes recently to build a list of potentially exposed accounts.</li><li>For those users, review recent sign-ins to corporate services for unusual IP addresses, countries or new devices.</li><li>Rotate credentials and revoke sessions for exposed users, then monitor for continued anomalous sign-ins.</li></ol><div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Devices with pCloud software installed</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>DeviceTvmSoftwareInventory
+| where SoftwareVendor has &#34;pcloud&#34; or SoftwareName has &#34;pcloud&#34;
+| summarize Devices = dcount(DeviceId), DeviceNames = make_set(DeviceName, 100) by SoftwareVendor, SoftwareName, SoftwareVersion</code></pre>
+</div>
+<p class="conv-note receipt">On 48 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
+<div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Users running pCloud processes in the last 30 days</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>DeviceProcessEvents
+| where Timestamp &gt; ago(30d)
+| where FileName contains &#34;pcloud&#34; or FolderPath contains &#34;pcloud&#34; or ProcessVersionInfoCompanyName contains &#34;pcloud&#34;
+| summarize FirstSeen = min(Timestamp), LastSeen = max(Timestamp), Devices = make_set(DeviceName, 50) by AccountName, AccountDomain, FileName</code></pre>
+</div>
+<p class="conv-note receipt">On 500 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
+<div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Recent sign-ins from many locations for pCloud users</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>let pcloudUsers = DeviceProcessEvents
+| where Timestamp &gt; ago(30d)
+| where FileName contains &#34;pcloud&#34; or FolderPath contains &#34;pcloud&#34;
+| distinct AccountName;
+IdentityLogonEvents
+| where Timestamp &gt; ago(14d)
+| where AccountName in~ (pcloudUsers)
+| summarize Logons = count(), IPs = make_set(IPAddress, 50), Locations = make_set(Location, 20), Failures = countif(ActionType == &#34;LogonFailed&#34;) by AccountName, AccountUpn
+| where array_length(Locations) &gt; 1 or Failures &gt; 5</code></pre>
+</div>
+<p class="conv-note receipt">On 500 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+  <article class="story" id="story-5" aria-labelledby="story-5-h">
+    <div class="story-top">
+      <div class="story-flags">
+        <div class="tags">
+<span class="tag crit-solid">Exploited</span>
+<span class="tag">breach</span>        </div>
+        <div class="priority crit" title="Priority score (0-100) computed by code from exploitation, KEV, EPSS, CVSS, product reach and platform">
+          <span class="rank">No. 05</span> · Priority <b>51</b>
+        </div>
+      </div>
+      <h3 id="story-5-h">Boston Scientific notifies individuals of breach exposing personal and medical data</h3>
+      <p class="meta">Boston Scientific  · 1 source · first reported 27 November 2026</p>
+    </div>
+
+
+    <div class="story-body">
+      <div class="cols2">
+        <section><h4 class="label">What happened</h4><p>According to BleepingComputer, medical technology company Boston Scientific is sending data breach notices to individuals affected by a cyberattack on the company. The report says personal and medical information was exposed. The available reporting does not describe the attack vector, the threat actor, the number of people affected, or the date of the intrusion.</p></section>
+        <section><h4 class="label">Why it matters</h4><p>Without technical details, defenders cannot map this incident to a specific vulnerability or technique in their own Windows, Microsoft 365 or edge environments. The main near-term risk for most organisations is follow-on phishing or fraud that uses the stolen personal and medical data, especially for those with Boston Scientific as a supplier or partner.</p></section>
+      </div>
+      <div class="actions">
+        <h4 class="label">What to do</h4>
+        <ol class="steps"><li>If Boston Scientific is a supplier or partner, ask for incident details and confirm whether any data you shared with them was involved.</li><li>Warn users and help desk staff about likely phishing or social engineering that references Boston Scientific or medical device care.</li><li>Watch for vendor or regulatory disclosures that name the intrusion method or indicators, and reassess exposure once they are published.</li></ol>
+      </div>
+    </div>
+
+    <div class="sources">
+      <h4 class="label">Sources</h4>
+      <ul>
+        <li><span class="pub">BleepingComputer</span><a href="https://www.bleepingcomputer.com/news/security/new-boston-scientific-data-breach-exposes-personal-medical-info/" rel="noopener noreferrer nofollow">New Boston Scientific data breach exposes personal, medical info</a><span class="where">bleepingcomputer.com · 27 Nov</span></li>
+      </ul>
+<p class="ai-line">AI-generated summary by Claude Opus 5.5 · source support: low</p>    </div>
+
+
+  </article>
+  <article class="story" id="story-6" aria-labelledby="story-6-h">
+    <div class="story-top">
+      <div class="story-flags">
+        <div class="tags">
+<span class="tag crit-solid">Exploited</span>
+<span class="tag">breach</span>        </div>
+        <div class="priority crit" title="Priority score (0-100) computed by code from exploitation, KEV, EPSS, CVSS, product reach and platform">
+          <span class="rank">No. 06</span> · Priority <b>51</b>
+        </div>
+      </div>
+      <h3 id="story-6-h">Japan&#39;s education ministry reports breach of its government procurement system</h3>
+      <p class="meta"> government procurement system · 1 source · first reported 27 November 2026</p>
+    </div>
+
+
+    <div class="story-body">
+      <div class="cols2">
+        <section><h4 class="label">What happened</h4><p>According to The Record, Japan&#39;s education ministry disclosed in the week of 27 November 2026 that attackers had breached its government procurement system. The ministry said records containing business information and email addresses may have been exposed. The sources do not say how the attackers got in, which software or vendor was involved, when the intrusion started, or who was behind it.</p></section>
+        <section><h4 class="label">Why it matters</h4><p>No vulnerability, product or technique has been identified, so there is nothing specific to patch or detect in Windows, M365 or edge environments. Organizations that do business with the Japanese education ministry through this procurement system could see their contact details used for targeted phishing or business email compromise.</p></section>
+      </div>
+      <div class="actions">
+        <h4 class="label">What to do</h4>
+        <ol class="steps"><li>If your organization is registered as a supplier with the Japanese education ministry&#39;s procurement system, assume the business contact data and email addresses on file may be exposed.</li><li>Warn staff who handle procurement and invoicing to expect phishing or payment-change requests that appear to come from Japanese government procurement contacts, and to verify them out of band.</li><li>Watch for follow-up disclosures from the ministry about the intrusion method or indicators, and reassess detection options if any are published.</li></ol>
+      </div>
+    </div>
+
+    <div class="sources">
+      <h4 class="label">Sources</h4>
+      <ul>
+        <li><span class="pub">The Record</span><a href="https://therecord.media/japan-education-ministry-cyberattack" rel="noopener noreferrer nofollow">Japan’s education ministry discloses breach of government procurement system</a><span class="where">therecord.media · 27 Nov</span></li>
+      </ul>
+<p class="ai-line">AI-generated summary by Claude Opus 5.5 · source support: medium</p>    </div>
+
+
+  </article>
+  <article class="story" id="story-7" aria-labelledby="story-7-h">
+    <div class="story-top">
+      <div class="story-flags">
+        <div class="tags">
+<span class="tag info">Windows</span>        </div>
+        <div class="priority watch" title="Priority score (0-100) computed by code from exploitation, KEV, EPSS, CVSS, product reach and platform">
+          <span class="rank">No. 07</span> · Priority <b>48</b>
+        </div>
+      </div>
+      <h3 id="story-7-h">Microsoft releases emergency hotpatch for Windows Server 2025 crashes caused by KB5131077</h3>
+      <p class="meta">Microsoft Windows Server 2025 · 1 source · first reported 27 November 2026</p>
+    </div>
+
+
+    <div class="story-body">
+      <div class="cols2">
+        <section><h4 class="label">What happened</h4><p>According to BleepingComputer, Microsoft has shipped an emergency out-of-band hotpatch for Windows Server 2025 systems that began crashing after the November security hotpatch update KB5131077 was installed. The sources do not name the new update&#39;s KB number, the root cause, or which server roles or configurations are affected.</p></section>
+        <section><h4 class="label">Why it matters</h4><p>This is a stability problem, not a security vulnerability, and no exploitation is involved. Servers that crash after KB5131077 can take down domain controllers, file servers or application hosts, and admins may be tempted to roll back the monthly security fixes. Installing the emergency hotpatch should keep those security fixes in place while restoring stability.</p></section>
+      </div>
+      <div class="actions">
+        <h4 class="label">What to do</h4>
+        <ol class="steps"><li>Find Windows Server 2025 hosts enrolled in hotpatching that have KB5131077 installed and confirm whether any have recorded unexpected crashes or reboots.</li><li>Get the emergency hotpatch from Microsoft&#39;s release health and update channels, confirm its KB number there, and deploy it to affected servers, critical roles first.</li><li>Do not uninstall KB5131077 to work around the crashes, because that removes this month&#39;s security fixes. Apply the fix instead.</li><li>Watch affected servers for further bugchecks after deployment and report any recurrence to Microsoft.</li></ol>
+      <div class="cols2 versions">
+        <div><div class="k">Affected</div><ul><li>Windows Server 2025 with the November hotpatch security update KB5131077 installed</li></ul></div>
+        <div><div class="k">Fixed</div><span class="muted">Not stated in the sources</span></div>
+      </div>
+      </div>
+    </div>
+
+    <div class="sources">
+      <h4 class="label">Sources</h4>
+      <ul>
+        <li><span class="pub">BleepingComputer</span><a href="https://www.bleepingcomputer.com/news/microsoft/new-out-of-band-oob-emergency-hotpatch-fixes-windows-server-2025-crashes/" rel="noopener noreferrer nofollow">Microsoft pushes emergency hotpatch to fix Windows Server crashes</a><span class="where">bleepingcomputer.com · 27 Nov</span></li>
+      </ul>
+<p class="ai-line">AI-generated summary by Claude Opus 5.5 · source support: medium</p>    </div>
+
+
+  </article>
+  <article class="story" id="story-8" aria-labelledby="story-8-h">
+    <div class="story-top">
+      <div class="story-flags">
+        <div class="tags">
+<span class="tag high">Public PoC</span><span class="tag info">Edge device</span>        </div>
+        <div class="priority high" title="Priority score (0-100) computed by code from exploitation, KEV, EPSS, CVSS, product reach and platform">
+          <span class="rank">No. 08</span> · Priority <b>47</b>
+        </div>
+      </div>
+      <h3 id="story-8-h">TRENDnet TEW-751DR and TEW-733GR routers hit by critical UPnP flaws with reportedly public exploits</h3>
+      <p class="meta">TRENDnet TEW-751DR · 2 sources · first reported 27 November 2026</p>
+    </div>
+
+    <dl class="facts">
+      <div><dt>CVE</dt><dd><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-138004">CVE-2026-138004</a></dd></div>
+      <div><dt>CVSS</dt><dd><strong>9.3</strong> <span class="crit">Critical</span></dd></div>
+      <div><dt>EPSS</dt><dd><strong>2.1%</strong> <span class="muted">30-day</span></dd></div>
+      <div><dt>CISA KEV</dt><dd><span class="muted">Not listed</span></dd></div>
+      <div><dt>Public PoC</dt><dd>None known</dd></div>
+    </dl>
+    <p class="related">Also: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-138003">CVE-2026-138003</a></p>
+
+    <div class="story-body">
+      <div class="cols2">
+        <section><h4 class="label">What happened</h4><p>NVD published two critical vulnerabilities on 27 November 2026 affecting TRENDnet routers running firmware 1.03B01. According to NVD, CVE-2026-138003 (CVSS 9.0) is a stack-based buffer overflow in the UPnP/WFA wfadev.cgi handler, triggered through the SOAPAction header. NVD rates it remotely reachable but difficult to exploit. CVE-2026-138004 (CVSS 9.3) is an OS command injection in the UPnP IGD control endpoint soap.cgi, triggered through the service argument, and affects both the TEW-751DR and the TEW-733GR. NVD says exploits for both flaws have been disclosed publicly, but separate proof-of-concept tracking did not confirm public code, and neither CVE is in CISA KEV.</p></section>
+        <section><h4 class="label">Why it matters</h4><p>These are consumer and small-office routers, so they are unlikely to sit in a managed enterprise perimeter, but they may be present in branch offices or used by remote workers whose traffic reaches corporate resources. A command injection in a UPnP endpoint could give an attacker full control of the router, which can then be used to intercept traffic or pivot into the network. EPSS is low for both flaws (0.7% for CVE-2026-138003 and 2.1% for CVE-2026-138004), and the sources do not mention a firmware fix.</p></section>
+      </div>
+      <div class="actions">
+        <h4 class="label">What to do</h4>
+        <ol class="steps"><li>Inventory TRENDnet TEW-751DR and TEW-733GR devices in offices and branch sites, and in remote-worker setups where policy allows.</li><li>Disable UPnP on affected routers and make sure UPnP and the web management interfaces are not reachable from the WAN side.</li><li>Check TRENDnet for a firmware update. The sources name no fix, so plan to replace affected units with supported hardware if none exists.</li><li>Treat networks behind affected routers as untrusted. Require VPN with device posture checks before granting access to corporate resources.</li></ol>
+      <div class="cols2 versions">
+        <div><div class="k">Affected</div><ul><li>TRENDnet TEW-751DR 1.03B01 (CVE-2026-138003, CVE-2026-138004)</li><li>TRENDnet TEW-733GR 1.03B01 (CVE-2026-138004)</li></ul></div>
+        <div><div class="k">Fixed</div><span class="muted">Not stated in the sources</span></div>
+      </div>
+      </div>
+    </div>
+
+    <div class="sources">
+      <h4 class="label">Sources</h4>
+      <ul>
+        <li><span class="pub">NVD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-138003" rel="noopener noreferrer nofollow">CVE-2026-138003 (CRITICAL 9.0)</a><span class="where">nvd.nist.gov · 27 Nov</span></li>
+        <li><span class="pub">NVD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-138004" rel="noopener noreferrer nofollow">CVE-2026-138004 (CRITICAL 9.3)</a><span class="where">nvd.nist.gov · 27 Nov</span></li>
+      </ul>
+<p class="ai-line">AI-generated summary by Claude Opus 5.5 · source support: medium</p>    </div>
+
+
+    <section class="detect" aria-label="Detection">
+      <div class="detect-head">
+        <div class="t">Detection
+<span class="tag ai">AI-generated · untested</span>        </div>
+        <span class="why">Hunting only: no endpoint behavior to write a rule against</span>
+      </div>
+      <div class="tabs">
+        <input class="tab-input" type="radio" name="fmt-story-8" id="story-8-hunt" checked>
+        <label for="story-8-hunt">Hunting</label>
+        <div class="tab-panels">
+          <div class="tab-panel">
+<ol class="steps-plain"><li>Use Defender for Endpoint device discovery to find network devices whose vendor is TRENDnet or whose model is TEW-751DR or TEW-733GR.</li><li>Review firewall and asset-management records for the same models at branch and small-office sites.</li><li>For any device you find, check whether UPnP or remote management is exposed on the WAN interface and confirm the firmware version.</li><li>Look for unusual outbound connections from managed endpoints to router management ports (80, 8080, 1900, 49152), which may indicate probing of the device.</li></ol><div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Discovered TRENDnet TEW-751DR or TEW-733GR network devices</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>DeviceInfo | where Timestamp &gt; ago(30d) | where Vendor has &#34;TRENDnet&#34; or Model has_any (&#34;TEW-751DR&#34;, &#34;TEW-733GR&#34;) | summarize arg_max(Timestamp, *) by DeviceId | project Timestamp, DeviceId, DeviceName, DeviceType, Vendor, Model, OSPlatform, PublicIP</code></pre>
+</div>
+<p class="conv-note receipt">On 60 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
+<div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Endpoint connections to UPnP and SSDP ports on internal hosts</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>DeviceNetworkEvents | where Timestamp &gt; ago(7d) | where RemotePort in (1900, 49152, 5431) | where ipv4_is_private(RemoteIP) | summarize Connections = count(), Processes = make_set(InitiatingProcessFileName, 10) by DeviceName, RemoteIP, RemotePort | order by Connections desc</code></pre>
+</div>
+<p class="conv-note receipt">On 300 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+  <article class="story" id="story-9" aria-labelledby="story-9-h">
+    <div class="story-top">
+      <div class="story-flags">
+        <div class="tags">
+<span class="tag crit">Exploitation reported</span><span class="tag info">Cloud / SaaS</span><span class="tag">breach</span>        </div>
+        <div class="priority high" title="Priority score (0-100) computed by code from exploitation, KEV, EPSS, CVSS, product reach and platform">
+          <span class="rank">No. 09</span> · Priority <b>47</b>
+        </div>
+      </div>
+      <h3 id="story-9-h">US Air Force Cloud One platform reportedly breached amid wave of federal intrusions</h3>
+      <p class="meta">US Air Force Cloud One · 1 source · first reported 27 November 2026</p>
+    </div>
+
+
+    <div class="story-body">
+      <div class="cols2">
+        <section><h4 class="label">What happened</h4><p>BleepingComputer reports that attackers have reportedly breached Cloud One, the US Air Force&#39;s cloud computing platform. The outlet places the incident within a recent series of cyberattacks on US government bodies, naming the FBI, CIA and Treasury Department. The available reporting does not name the attackers, the initial access method, the data or systems affected, or any confirmation from the Air Force.</p></section>
+        <section><h4 class="label">Why it matters</h4><p>Nothing in the reporting so far ties the breach to a specific vulnerability, product or technique, so there is nothing yet to patch or detect. If you support US federal or defense cloud tenants, or connect to them, it is relevant as a possible supply-chain and credential exposure risk. Treat it as a situational-awareness item until there are technical details.</p></section>
+      </div>
+      <div class="actions">
+        <h4 class="label">What to do</h4>
+        <ol class="steps"><li>Track official Air Force, CISA and vendor statements for confirmed scope, access vectors and indicators before acting on the reporting.</li><li>If your organization has trust relationships, federated identities or shared service accounts with Air Force Cloud One environments, review them and be ready to rotate shared credentials if compromise is confirmed.</li><li>Brief stakeholders that this is an unconfirmed report with no technical details yet, to avoid premature response actions.</li></ol>
+      </div>
+    </div>
+
+    <div class="sources">
+      <h4 class="label">Sources</h4>
+      <ul>
+        <li><span class="pub">BleepingComputer</span><a href="https://www.bleepingcomputer.com/news/security/us-air-force-cloud-platform-reportedly-hacked-in-latest-federal-breach/" rel="noopener noreferrer nofollow">US Air Force cloud platform reportedly hacked in latest federal breach</a><span class="where">bleepingcomputer.com · 27 Nov</span></li>
+      </ul>
+<p class="ai-line">AI-generated summary by Claude Opus 5.5 · source support: low</p>    </div>
+
+
+  </article>
+  <article class="story" id="story-10" aria-labelledby="story-10-h">
+    <div class="story-top">
+      <div class="story-flags">
+        <div class="tags">
+<span class="tag crit-solid">Exploited</span>
+<span class="tag">breach</span>        </div>
+        <div class="priority crit" title="Priority score (0-100) computed by code from exploitation, KEV, EPSS, CVSS, product reach and platform">
+          <span class="rank">No. 10</span> · Priority <b>47</b>
+        </div>
+      </div>
+      <h3 id="story-10-h">myColorado digital ID app breached; about 100,000 users potentially affected</h3>
+      <p class="meta"> myColorado · 1 source · first reported 27 November 2026</p>
+    </div>
+
+
+    <div class="story-body">
+      <div class="cols2">
+        <section><h4 class="label">What happened</h4><p>SecurityWeek reports that attackers breached myColorado, Colorado&#39;s state digital identification and document storage application, and accessed data uploaded by users. Around 100,000 people are potentially affected, according to the report. The sources do not describe how the attackers got in, when the intrusion happened, or which document types were exposed.</p></section>
+        <section><h4 class="label">Why it matters</h4><p>This is a government consumer app breach, not a flaw in Windows, Microsoft 365 or edge devices, so it creates no direct exposure in most enterprise environments. The real risk is secondary: stolen identity documents can feed targeted phishing, account recovery fraud and helpdesk social engineering against employees who live in Colorado.</p></section>
+      </div>
+      <div class="actions">
+        <h4 class="label">What to do</h4>
+        <ol class="steps"><li>Warn helpdesk staff that stolen identity documents may be used to impersonate employees during password resets or MFA re-enrollment, and require strong identity verification for those requests.</li><li>Watch for phishing that uses myColorado or Colorado state government breach notification themes, and alert users if such messages appear.</li><li>Track official notifications from the State of Colorado for confirmed details on scope and data types before taking further action.</li></ol>
+      </div>
+    </div>
+
+    <div class="sources">
+      <h4 class="label">Sources</h4>
+      <ul>
+        <li><span class="pub">SecurityWeek</span><a href="https://www.securityweek.com/100000-potentially-impacted-by-colorado-data-breach/" rel="noopener noreferrer nofollow">100,000 Potentially Impacted by Colorado Data Breach</a><span class="where">securityweek.com · 27 Nov</span></li>
+      </ul>
+<p class="ai-line">AI-generated summary by Claude Opus 5.5 · source support: medium</p>    </div>
+
+
+  </article>
+
+  <section class="block" id="kev" aria-labelledby="h-kev">
+    <div class="section-head"><h2 id="h-kev">New CISA KEV entries</h2><span>Added 27 November 2026</span></div>
+    <div class="table-box">
+      <table class="tbl">
+        <thead><tr><th scope="col">CVE</th><th scope="col">Vendor / product</th><th scope="col">Vulnerability</th><th scope="col">Deadline</th><th scope="col">Ransomware use</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="cve nowrap"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-120705">CVE-2026-120705</a></td>
+            <td>OSGeo GeoServer</td>
+            <td>OSGeo GeoServer XML Injection Vulnerability</td>
+            <td class="nowrap"><strong class="due-soon">30 November 2026</strong><div class="sub">3 days after listing</div></td>
+            <td>Unknown</td>
+          </tr>
+          <tr>
+            <td class="cve nowrap"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-129243">CVE-2026-129243</a></td>
+            <td>OSGeo GeoServer</td>
+            <td>OSGeo GeoServer Incorrect Authorization Vulnerability</td>
+            <td class="nowrap"><strong class="due-soon">30 November 2026</strong><div class="sub">3 days after listing</div></td>
+            <td>Unknown</td>
+          </tr>
+          <tr>
+            <td class="cve nowrap"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-136716">CVE-2026-136716</a></td>
+            <td>Drupal Core</td>
+            <td>Drupal Core Improper Check for Unusual or Exceptional Conditions Vulnerability</td>
+            <td class="nowrap"><strong class="due-soon">30 November 2026</strong><div class="sub">3 days after listing</div></td>
+            <td>Unknown</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">From the <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV catalog</a>. Deadlines bind US federal civilian agencies; treat them as the latest you should act.</p>
+  </section>
+
+  <section class="block" id="signals" aria-labelledby="h-signals">
+    <div class="section-head"><h2 id="h-signals">Early signals</h2><span>Counted by code, not AI</span></div>
+    <p class="lead">CVEs that several independent accounts posted about in the window but that are not in KEV or the news feeds yet. Counted from Bluesky, Mastodon (infosec.exchange), r/netsec and Hacker News after dropping CVE-feed bots and digest posts. Chatter is a lead, not confirmation.</p>
+    <p class="muted">No CVE crossed the threshold in this window.</p>
+  </section>
+
+  <section class="block explainer" id="explainer" aria-labelledby="h-explainer">
+    <div class="section-head"><h2 id="h-explainer">Explainer</h2><span>Background, not news</span></div>
+    <h3>Stolen developer tokens: how a GitHub access token becomes source code access</h3>
+    <p class="dek">Personal access tokens and similar credentials let scripts and tools act on a developer&#39;s behalf against GitHub, so a stolen token can read, clone and change code without ever touching a password or MFA prompt.</p>
+<p class="why-today"><strong>Why today.</strong> Reports on the SAP incident say attackers used stolen employee tokens to copy and modify source code on GitHub, which is exactly the path these credentials open when they leak. See <a href="#story-2">story 2</a>.</p>    <div class="ex-body">
+<h4>What these tokens are</h4><p>GitHub lets users and automation authenticate to its API and to Git over HTTPS with bearer credentials instead of an interactive login. The common types are personal access tokens (classic and fine-grained), OAuth app tokens, GitHub App installation tokens, and SSH keys. Whoever holds the token is treated as the user or app it belongs to, within the token&#39;s scopes.</p><p>Classic personal access tokens are broad: a single repo scope grants read and write access to every repository the user can reach, and they can be created without an expiry. Fine-grained tokens can be limited to specific repositories and permissions and must carry an expiration date. GitHub App installation tokens are short-lived by design, which is why GitHub recommends Apps over long-lived personal tokens for automation.</p><h4>How tokens leak and what an attacker gains</h4><p>Tokens end up in places attackers can reach: developer laptops hit by infostealers, configuration files and environment variables, CI/CD logs and secrets, committed code, and third-party tools that were granted OAuth access. Because the token is used directly, MFA on the user&#39;s account does not stand in the way once it has been stolen.</p><p>With a write-scoped token an attacker can clone private repositories in bulk, mine them for further secrets, push commits, alter workflow files to run code in CI, or open and merge changes if branch protections allow it. The worst case is tampering that flows into a build and a release, which turns an intrusion into a supply chain compromise for customers.</p><h4>What it looks like in telemetry</h4><p>The GitHub organization or enterprise audit log records token-authenticated activity, and on GitHub Enterprise Cloud entries include fields that identify the access type and a hashed form of the token, which lets you trace everything a specific leaked token did. Git events such as clones and pushes are recorded for enterprise accounts but are kept for a much shorter period than other audit events and are exposed through the API or streaming rather than the web interface, so stream them before you need them.</p><p>Useful signals include a burst of clones across many repositories from one identity, token use from IP ranges or autonomous systems the developer never uses, pushes to repositories the account rarely touches, edits to workflow files, and new deploy keys, webhooks or OAuth authorizations. Streaming the audit log into Microsoft Sentinel lets you correlate these events with Entra ID sign-ins and Defender for Endpoint alerts on the developer&#39;s device, such as infostealer detections.</p><h4>How to reduce the risk</h4><p>At the organization level you can require approval for fine-grained tokens, restrict or block classic tokens, and, with SAML single sign-on, require that tokens be explicitly authorized for the organization, which also lets admins see and revoke them. Branch protection rules or rulesets that require pull request reviews and status checks mean a stolen token alone cannot put code onto protected branches.</p><p>Secret scanning and push protection catch tokens committed to repositories, and GitHub revokes some leaked tokens automatically when it finds them in public code. In CI, replacing stored cloud credentials with OIDC federation removes a whole class of long-lived secrets that a repository compromise would otherwise expose.</p>    </div>
+    <div class="actions">
+      <h4 class="label">For defenders</h4>
+      <ol class="steps"><li>Stream your GitHub organization or enterprise audit log, including Git events, into Microsoft Sentinel now, and alert on mass cloning, token use from unfamiliar IP ranges, and changes to workflow files.</li><li>Restrict classic personal access tokens, require approval and maximum lifetimes for fine-grained tokens, and move automation to GitHub Apps or OIDC federation.</li><li>Enforce branch protection or rulesets with required reviews and status checks on default and release branches so a single stolen credential cannot change shipped code.</li><li>Enable secret scanning and push protection across all repositories, and review which third-party OAuth apps and deploy keys have access to your organizations.</li><li>When Defender flags an infostealer on a developer machine, revoke that user&#39;s GitHub tokens, SSH keys and OAuth grants as part of the response, not just their Entra ID sessions.</li></ol>
+    </div>
+    <p class="ai-line">AI-generated explainer by Claude Opus 5.5 · from the model's background knowledge, not today's sources · check vendor documentation before acting on it</p>
+  </section>
+
+
+  <section class="block" id="radar" aria-labelledby="h-radar">
+    <div class="section-head"><h2 id="h-radar">Also on the radar</h2><span>Lower-ranked, links only</span></div>
+    <ul class="radar">
+      <li><a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-removes-wsus-server-role-in-windows-server-2028/" rel="noopener noreferrer nofollow">Microsoft removes WSUS server role in Windows Server 2028</a><span class="where">BleepingComputer</span></li>
+      <li><a href="https://www.bleepingcomputer.com/news/security/new-nfs2root-linux-flaw-can-let-attackers-gain-root-privileges/" rel="noopener noreferrer nofollow">NFS2ROOT flaw in Linux kernel NFS server allows remote root, CVE-2026-99362</a><span class="where">BleepingComputer · CVE-2026-99362</span></li>
+      <li><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-62840" rel="noopener noreferrer nofollow">MSRC lists Linux kernel elevation of privilege vulnerability CVE-2026-62840</a><span class="where">MSRC Security Update Guide · CVE-2026-62840</span></li>
+      <li><a href="https://www.securityweek.com/hex-package-manager-warns-of-potential-data-breach/" rel="noopener noreferrer nofollow">Hex package manager vulnerability let hackers run commands on web servers</a><span class="where">SecurityWeek</span></li>
+      <li><a href="https://www.bleepingcomputer.com/news/security/unpatched-cacti-zero-day-with-public-poc-gives-remote-code-execution/" rel="noopener noreferrer nofollow">Unpatched Cacti zero-day with public proof of concept allows unauthenticated RCE</a><span class="where">BleepingComputer</span></li>
+      <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137898" rel="noopener noreferrer nofollow">pam_econf search path flaw enables local privilege escalation via planted configuration</a><span class="where">NVD · CVE-2026-137898</span></li>
+      <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137964" rel="noopener noreferrer nofollow">ToolJet GitHub Actions command injection lets pull request titles run commands with repo token</a><span class="where">NVD · CVE-2026-137964</span></li>
+      <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-133842" rel="noopener noreferrer nofollow">Flatpak flaws allow sandbox escape and setuid persistence on Linux hosts</a><span class="where">NVD · CVE-2026-133842, CVE-2026-133845</span></li>
+      <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-137974" rel="noopener noreferrer nofollow">tuned spindown-disk script flaw allows local root code execution via crafted mount entry</a><span class="where">NVD · CVE-2026-137974</span></li>
+    </ul>
+  </section>
+
+  <details class="status">
+    <summary>Collection status: 21 of 22 sources returned data</summary>
+    <ul><li><span class="">BleepingComputer</span> <span class="muted">ok 11</span></li><li><span class="">Bluesky</span> <span class="muted">ok 0</span></li><li><span class="">CISA Advisories</span> <span class="muted">ok 1</span></li><li><span class="">CISA KEV</span> <span class="muted">ok 3</span></li><li><span class="">Cisco Talos</span> <span class="muted">ok 0</span></li><li><span class="">EPSS</span> <span class="muted">ok 47</span></li><li><span class="">Hacker News</span> <span class="muted">ok 0</span></li><li><span class="">Huntress</span> <span class="muted">ok 0</span></li><li><span class="">Krebs on Security</span> <span class="muted">ok 0</span></li><li><span class="">Mastodon</span> <span class="muted">ok 22</span></li><li><span class="">Microsoft Security Blog</span> <span class="muted">ok 0</span></li><li><span class="">MSRC Security Update Guide</span> <span class="muted">ok 1</span></li><li><span class="">NVD</span> <span class="muted">ok 36</span></li><li><span class="bad">r/netsec</span> <span class="muted">error FetchError: 404 https://www.reddit.com/r/netsec/new/.rss</span></li><li><span class="">Rapid7</span> <span class="muted">ok 0</span></li><li><span class="">SANS ISC</span> <span class="muted">ok 0</span></li><li><span class="">SecurityWeek</span> <span class="muted">ok 4</span></li><li><span class="">SigmaHQ new rules</span> <span class="muted">ok 0</span></li><li><span class="">The DFIR Report</span> <span class="muted">ok 0</span></li><li><span class="">The Record</span> <span class="muted">ok 2</span></li><li><span class="">Unit 42</span> <span class="muted">ok 0</span></li><li><span class="">watchTowr Labs</span> <span class="muted">ok 0</span></li></ul>
+    <p>Data for this edition: <a href="../../editions/2026-11-28/edition.json">edition.json</a>. KQL parser: available.</p>
+  </details>
+</main>
+
+<aside class="rail" aria-label="Edition summary">
+  <section class="panel also">
+    <h2>Also today</h2>
+    <ol class="toc">
+      <li><b class="num crit">2</b><span><span class="tier crit">Exploited</span><a href="#story-2">SAP confirms security incident; reports say stolen tokens used to copy and alter code on GitHub</a></span></li>
+      <li><b class="num crit">3</b><span><span class="tier crit">Exploited · KEV · PoC</span><a href="#story-3">CISA adds two exploited OSGeo GeoServer flaws to KEV, part of an unauthenticated RCE chain</a><span class="toc-warn"><b>1 public PoC repo.</b> Links only, not vetted. Public PoC repos are often fake or backdoored. Don't run them on a work machine.</span></span></li>
+      <li><b class="num crit">4</b><span><span class="tier crit">Exploited</span><a href="#story-4">pCloud confirms breach of pCloud Pass password manager after users report unknown device logins</a></span></li>
+      <li><b class="num crit">5</b><span><span class="tier crit">Exploited</span><a href="#story-5">Boston Scientific notifies individuals of breach exposing personal and medical data</a></span></li>
+      <li><b class="num crit">6</b><span><span class="tier crit">Exploited</span><a href="#story-6">Japan&#39;s education ministry reports breach of its government procurement system</a></span></li>
+      <li><b class="num watch">7</b><span><span class="tier watch">Watch</span><a href="#story-7">Microsoft releases emergency hotpatch for Windows Server 2025 crashes caused by KB5131077</a></span></li>
+      <li><b class="num high">8</b><span><span class="tier high">High risk · PoC</span><a href="#story-8">TRENDnet TEW-751DR and TEW-733GR routers hit by critical UPnP flaws with reportedly public exploits</a></span></li>
+      <li><b class="num high">9</b><span><span class="tier high">High risk</span><a href="#story-9">US Air Force Cloud One platform reportedly breached amid wave of federal intrusions</a></span></li>
+      <li><b class="num crit">10</b><span><span class="tier crit">Exploited</span><a href="#story-10">myColorado digital ID app breached; about 100,000 users potentially affected</a></span></li>
+    </ol>
+  </section>
+  <section class="panel kev">
+    <h2>KEV deadlines</h2>
+    <div class="kv"><a href="#kev">CVE-2026-120705</a><span class="due"><b class="crit">Due 30 Nov</b><small>3 days after listing</small></span></div>
+    <div class="kv"><a href="#kev">CVE-2026-129243</a><span class="due"><b class="crit">Due 30 Nov</b><small>3 days after listing</small></span></div>
+    <div class="kv"><a href="#kev">CVE-2026-136716</a><span class="due"><b class="crit">Due 30 Nov</b><small>3 days after listing</small></span></div>
+  </section>
+  <section class="panel learn">
+    <h2>Also in this edition</h2>
+<p><span class="k">Explainer</span><a href="#explainer">Stolen developer tokens: how a GitHub access token becomes source code access</a></p>  </section>
+  <section class="panel">
+    <h2>Collection</h2>
+    <div class="meter"><svg class="bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="6" rx="3"/><rect class="fill" width="95" height="6" rx="3"/></svg><span class="mono">21/22</span></div>
+    <p>No data from r/netsec. 80 items collected.</p>
+  </section>
+  <section class="panel follow">
+    <h2>Follow the brief</h2>
+    <p>A new edition every morning, 07:15 US Eastern.</p>
+    <div class="btns"><a class="btn primary" href="https://intel.brycemaxheimer.com/feed.xml">RSS feed</a><a class="btn ghost" href="https://intel.brycemaxheimer.com/feed.json">JSON Feed</a></div>
+  </section>
+  <nav class="panel" aria-label="Other editions">
+    <h2>Other editions</h2>
+<div class="kv"><span>Older</span><a href="../../editions/2026-11-27/">27 November 2026</a></div>  </nav>
+</aside>
+</div>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <p>Summaries and detections are AI-generated and can be wrong. This site publishes summaries and links only, never copies of articles. Detections are labelled with their origin and are untested in your environment.</p>
+    <p>Maintained by Bryce Maxheimer · <a href="../../methodology/">Methodology</a> · <a href="../../archive/">Archive</a></p>
+  </div>
+</footer>
+</body>
+</html>
