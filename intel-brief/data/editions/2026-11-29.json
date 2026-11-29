@@ -1,0 +1,777 @@
+{
+ "schema": 1,
+ "date": "2026-11-29",
+ "generated_at": "2026-11-29T18:42:12Z",
+ "generator": "intel-brief 0.1.0",
+ "models": {
+  "triage": "claude-haiku-5-5",
+  "writeup": "claude-opus-5-5",
+  "triage_method": "model"
+ },
+ "window": {
+  "since": "2026-11-28T05:00:00+00:00",
+  "until": "2026-11-29T05:00:00+00:00"
+ },
+ "stories": [
+  {
+   "id": "story-1",
+   "rank": 1,
+   "score": 67,
+   "factors": {
+    "exploitation": 40,
+    "prevalence": 4,
+    "platform": 20,
+    "new_kev": 0,
+    "epss": 0,
+    "cvss": 0,
+    "sources": 3,
+    "chatter": 0,
+    "in_kev": false,
+    "epss_max": 0.0,
+    "cvss_max": 0
+   },
+   "title": "Official Q-Dir and DesktopOK download channels compromised to deliver a Python-based RAT",
+   "labels": {
+    "category": "malware",
+    "exploitation": "confirmed_in_wild",
+    "prevalence": "niche",
+    "platform": "windows",
+    "vendor": "",
+    "product": "Q-Dir, DesktopOK"
+   },
+   "cves": [],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "BleepingComputer reported on 28 November 2026 that the official distribution channels for the Windows utilities Q-Dir and DesktopOK were compromised and used to serve trojanized installers. According to the report, these installers carry remote access malware written in Python. The available reporting does not say which versions or download dates are affected, how long the compromise lasted, or whether it has been cleaned up, and it gives no indicators of compromise.",
+    "why_it_matters": "Both tools are small freeware utilities that IT staff and power users often install outside managed software deployment, so copies can end up on admin workstations without central tracking. A RAT on those hosts gives an attacker remote control and a foothold that could lead to credential theft. Distribution through the official channel is confirmed, but the affected window is unknown, so treat any recent download as suspect until the vendor publishes clean versions or hashes.",
+    "affected_versions": [],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "Inventory endpoints for Q-Dir and DesktopOK installers and binaries, especially ones downloaded recently, and quarantine any host where an installer was run during the uncertain window.",
+     "On hosts that ran these installers, hunt for Python interpreters (python.exe, pythonw.exe) started by the installer or the utility, and for new outbound connections from those interpreters.",
+     "Check for persistence created around the install time, such as Run keys, scheduled tasks and startup folder entries that point to Python scripts or interpreters in user-writable paths.",
+     "Block or restrict further downloads of both utilities until the vendor confirms the distribution channel is clean, and reimage confirmed-compromised hosts.",
+     "Rotate credentials used on any affected host, prioritizing privileged and admin accounts."
+    ],
+    "confidence": "medium",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "Q-Dir and DesktopOK Windows utilities compromised to push Python RAT",
+     "url": "https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/",
+     "source": "BleepingComputer",
+     "kind": "news",
+     "published": "2026-11-28T15:32:49Z"
+    }
+   ],
+   "detection": {
+    "type": "behavioral",
+    "sigma": {
+     "origin": "ai",
+     "title": "Python Interpreter Spawned by Q-Dir or DesktopOK Process",
+     "url": null,
+     "yaml": "title: Python Interpreter Spawned by Q-Dir or DesktopOK Process\nid: 4db809f2-1918-5b76-89b7-82ce67d8118b\nstatus: experimental\ndescription: Detects python.exe or pythonw.exe started by a Q-Dir or DesktopOK installer or binary. This matches reporting that trojanized installers from the utilities' official channels deliver a Python-based RAT. Neither utility normally needs a Python interpreter. AI-generated, untested.\nreferences:\n- https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/\nauthor: intel-brief (AI-generated, untested)\ndate: '2026-11-29'\ntags:\n- attack.t1195.002\n- attack.execution\n- attack.t1059.006\nlogsource:\n  product: windows\n  category: process_creation\ndetection:\n  selection_parent:\n    ParentImage|contains:\n    - \\Q-Dir\n    - \\DesktopOK\n  selection_child:\n    Image|endswith:\n    - \\python.exe\n    - \\pythonw.exe\n  condition: selection_parent and selection_child\nfalsepositives:\n- Unlikely. Neither utility is known to launch Python during normal use; review any match.\nlevel: high\n",
+     "check": {
+      "status": "pass",
+      "messages": [
+       "No rule errors found.",
+       "No condition errors found.",
+       "No validation issues found.",
+       "Parsing Sigma rules",
+       "Checking Sigma rules"
+      ]
+     },
+     "conversions": {
+      "kql": {
+       "label": "Defender XDR / Sentinel KQL",
+       "query": "DeviceProcessEvents\n| where (InitiatingProcessFolderPath contains \"\\\\Q-Dir\" or InitiatingProcessFolderPath contains \"\\\\DesktopOK\") and (FolderPath endswith \"\\\\python.exe\" or FolderPath endswith \"\\\\pythonw.exe\")",
+       "error": null,
+       "validation": {
+        "status": "pass",
+        "messages": []
+       },
+       "receipt": {
+        "engine": "ran",
+        "baseline": {
+         "events": 500,
+         "hits": 0,
+         "tables": [
+          "DeviceProcessEvents"
+         ]
+        },
+        "cases": {
+         "status": "pass",
+         "positive": 7,
+         "positive_fired": 7,
+         "negative": 4,
+         "negative_fired": 0,
+         "disagreements": [],
+         "skipped": 0
+        }
+       }
+      },
+      "spl": {
+       "label": "Splunk SPL",
+       "query": "ParentImage IN (\"*\\\\Q-Dir*\", \"*\\\\DesktopOK*\") Image IN (\"*\\\\python.exe\", \"*\\\\pythonw.exe\")",
+       "error": null
+      },
+      "elastic": {
+       "label": "Elastic (Lucene, ECS)",
+       "query": "(process.parent.executable.caseless:(*\\\\Q\\-Dir* OR *\\\\DesktopOK*)) AND (process.executable.caseless:(*\\\\python.exe OR *\\\\pythonw.exe))",
+       "error": null
+      }
+     }
+    },
+    "hunting_steps": [
+     "Find every process execution and file write whose file name contains Q-Dir or DesktopOK to build a list of affected hosts and install times.",
+     "On those hosts, review child processes of the installers and utilities, looking for Python interpreters, cmd or PowerShell.",
+     "Look for Python runtimes or .py and .pyc files written to user-writable paths (AppData, ProgramData, Temp) close to the install time.",
+     "Review network connections from python.exe or pythonw.exe on those hosts for persistent outbound traffic to uncommon destinations.",
+     "Check Run keys and scheduled tasks created near the install time that reference Python interpreters or scripts."
+    ],
+    "hunting_queries": [
+     {
+      "title": "Processes spawned by Q-Dir or DesktopOK installers and binaries",
+      "kql": "DeviceProcessEvents | where Timestamp > ago(30d) | where InitiatingProcessFileName has_any (\"Q-Dir\", \"DesktopOK\") | project Timestamp, DeviceName, AccountName, InitiatingProcessFileName, InitiatingProcessFolderPath, InitiatingProcessSHA256, FileName, FolderPath, ProcessCommandLine | order by Timestamp desc",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 500,
+        "hits": 0,
+        "tables": [
+         "DeviceProcessEvents"
+        ]
+       }
+      }
+     },
+     {
+      "title": "Python files or interpreters written by Q-Dir or DesktopOK processes",
+      "kql": "DeviceFileEvents | where Timestamp > ago(30d) | where InitiatingProcessFileName has_any (\"Q-Dir\", \"DesktopOK\") | where FileName endswith \".py\" or FileName endswith \".pyc\" or FileName in~ (\"python.exe\", \"pythonw.exe\") or FileName startswith \"python\" | project Timestamp, DeviceName, InitiatingProcessFileName, ActionType, FileName, FolderPath, SHA256 | order by Timestamp desc",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 150,
+        "hits": 0,
+        "tables": [
+         "DeviceFileEvents"
+        ]
+       }
+      }
+     },
+     {
+      "title": "Outbound connections from Python on hosts that ran Q-Dir or DesktopOK",
+      "kql": "let suspectHosts = DeviceProcessEvents | where Timestamp > ago(30d) | where FileName has_any (\"Q-Dir\", \"DesktopOK\") or InitiatingProcessFileName has_any (\"Q-Dir\", \"DesktopOK\") | distinct DeviceId; DeviceNetworkEvents | where Timestamp > ago(30d) | where DeviceId in (suspectHosts) | where InitiatingProcessFileName in~ (\"python.exe\", \"pythonw.exe\") | where RemoteIPType == \"Public\" | summarize Connections = count(), FirstSeen = min(Timestamp), LastSeen = max(Timestamp) by DeviceName, InitiatingProcessFolderPath, RemoteIP, RemoteUrl, RemotePort | order by Connections desc",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 800,
+        "hits": 0,
+        "tables": [
+         "DeviceProcessEvents",
+         "DeviceNetworkEvents"
+        ]
+       }
+      }
+     }
+    ],
+    "notes": []
+   }
+  },
+  {
+   "id": "story-2",
+   "rank": 2,
+   "score": 51,
+   "factors": {
+    "exploitation": 40,
+    "prevalence": 8,
+    "platform": 0,
+    "new_kev": 0,
+    "epss": 0,
+    "cvss": 0,
+    "sources": 3,
+    "chatter": 0,
+    "in_kev": false,
+    "epss_max": 0.0,
+    "cvss_max": 0
+   },
+   "title": "College Board confirms data breach after students report unexpected password changes",
+   "labels": {
+    "category": "breach",
+    "exploitation": "confirmed_in_wild",
+    "prevalence": "unknown",
+    "platform": "other",
+    "vendor": "College Board",
+    "product": ""
+   },
+   "cves": [],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "According to BleepingComputer, College Board has confirmed a data breach after students reported unexpected password changes on their accounts around Thanksgiving (late November 2026). College Board said threat actors gained access to its account registration and financial aid application systems. The sources do not say how access was obtained, how many accounts or records were affected, or what data was exposed.",
+    "why_it_matters": "This is a third-party consumer-facing breach, not a vulnerability in Windows, M365 or edge products, so direct exposure in most enterprise environments is limited. The main risk to defenders is follow-on phishing and credential reuse: users whose personal College Board accounts were hijacked may reuse those passwords on corporate accounts, and attackers may impersonate College Board or financial aid communications.",
+    "affected_versions": [],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "Warn users, especially in education organizations, about phishing that impersonates College Board or financial aid services, and watch for such lures in email.",
+     "Remind staff not to reuse personal account passwords on corporate accounts and to enable MFA on personal accounts.",
+     "If your organization works directly with College Board systems, contact the vendor for details on scope and any shared credentials or integrations, and rotate them as a precaution.",
+     "Track College Board and news updates for confirmed details on the access method and exposed data."
+    ],
+    "confidence": "medium",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "College Board confirms data breach after unauthorized password changes",
+     "url": "https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/",
+     "source": "BleepingComputer",
+     "kind": "news",
+     "published": "2026-11-28T17:45:59Z"
+    }
+   ],
+   "detection": {
+    "type": "none",
+    "sigma": null,
+    "hunting_steps": [],
+    "hunting_queries": [],
+    "notes": []
+   }
+  },
+  {
+   "id": "story-3",
+   "rank": 3,
+   "score": 47,
+   "factors": {
+    "exploitation": 18,
+    "prevalence": 4,
+    "platform": 20,
+    "new_kev": 0,
+    "epss": 0,
+    "cvss": 5,
+    "sources": 0,
+    "chatter": 0,
+    "in_kev": false,
+    "epss_max": 0.0228,
+    "cvss_max": 9.3
+   },
+   "title": "Tenda AC10U router flaws allow remote command injection and unauthenticated telnet enablement",
+   "labels": {
+    "category": "vulnerability",
+    "exploitation": "public_poc",
+    "prevalence": "niche",
+    "platform": "edge_device",
+    "vendor": "Tenda",
+    "product": "AC10U"
+   },
+   "cves": [
+    {
+     "id": "CVE-2026-138082",
+     "cvss": 9.3,
+     "severity": "CRITICAL",
+     "products": [],
+     "epss": 0.02206,
+     "percentile": 0.83297,
+     "in_kev": false,
+     "kev_due": null,
+     "poc": [],
+     "sigmahq_rules": 0
+    },
+    {
+     "id": "CVE-2026-138090",
+     "cvss": 9.3,
+     "severity": "CRITICAL",
+     "products": [],
+     "epss": 0.02278,
+     "percentile": 0.83851,
+     "in_kev": false,
+     "kev_due": null,
+     "poc": [],
+     "sigmahq_rules": 0
+    },
+    {
+     "id": "CVE-2026-138091",
+     "cvss": 9.3,
+     "severity": "CRITICAL",
+     "products": [],
+     "epss": 0.01398,
+     "percentile": 0.7266,
+     "in_kev": false,
+     "kev_due": null,
+     "poc": [],
+     "sigmahq_rules": 0
+    },
+    {
+     "id": "CVE-2026-138099",
+     "cvss": 7.7,
+     "severity": "HIGH",
+     "products": [],
+     "epss": 0.00667,
+     "percentile": 0.46881,
+     "in_kev": false,
+     "kev_due": null,
+     "poc": [],
+     "sigmahq_rules": 0
+    }
+   ],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "NVD published four CVEs on 28 and 29 November 2026 affecting the Tenda AC10U consumer router. Three are rated critical (CVSS 9.3): two OS command injection flaws in the ATE service function ate_ifconfig_set in the router's web server (CVE-2026-138082, CVE-2026-138090) and a missing-authentication flaw in the web UI telnet handler (CVE-2026-138091). The fourth, CVE-2026-138099 (CVSS 7.7), is an out-of-bounds write in the ATE service readUsb function. NVD says exploit details for all four have been publicly disclosed, but the enrichment data does not confirm public proof-of-concept code, and no vendor advisory or fix is cited.",
+    "why_it_matters": "These are SOHO routers. They are unlikely to be sanctioned in corporate networks, but they may sit in branch offices or remote workers' homes, where a compromised gateway can intercept or redirect traffic from managed laptops. None of the CVEs is in CISA KEV, and EPSS scores are low (2.3%, 2.2%, 1.4% and 0.7%). Because there is no stated patch and exploit details are reportedly public, any exposed device should be treated as at risk.",
+    "affected_versions": [
+     "Tenda AC10U 15.03.06.48_multi_TDE01 (CVE-2026-138082)",
+     "Tenda AC10U 15.03.06.48 (CVE-2026-138090, CVE-2026-138091)",
+     "Tenda AC10U 1.18.6 (CVE-2026-138099)"
+    ],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "Inventory Tenda AC10U devices on corporate and branch networks and replace or isolate any that are found, since no fixed firmware is stated.",
+     "Ensure the router web management interface and telnet are not reachable from the internet or from untrusted network segments.",
+     "Check affected routers for telnet being unexpectedly enabled, and investigate any unexplained configuration changes.",
+     "Monitor for a Tenda firmware update addressing these CVEs and apply it once it is available.",
+     "Advise remote workers using these routers to restrict remote management and change administrative credentials."
+    ],
+    "confidence": "medium",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "CVE-2026-138082 (CRITICAL 9.3)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138082",
+     "source": "NVD",
+     "kind": "nvd",
+     "published": "2026-11-28T21:17:06.570Z"
+    },
+    {
+     "title": "CVE-2026-138090 (CRITICAL 9.3)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138090",
+     "source": "NVD",
+     "kind": "nvd",
+     "published": "2026-11-28T23:16:57.713Z"
+    },
+    {
+     "title": "CVE-2026-138091 (CRITICAL 9.3)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138091",
+     "source": "NVD",
+     "kind": "nvd",
+     "published": "2026-11-28T23:16:57.900Z"
+    },
+    {
+     "title": "CVE-2026-138099 (HIGH 7.7)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138099",
+     "source": "NVD",
+     "kind": "nvd",
+     "published": "2026-11-29T01:16:58.043Z"
+    }
+   ],
+   "detection": {
+    "type": "hunting_only",
+    "sigma": null,
+    "hunting_steps": [
+     "Use Defender device discovery to identify network devices reported with vendor Tenda or model AC10U.",
+     "Confirm each device's firmware version against the versions listed by NVD.",
+     "Look for managed endpoints making telnet connections (TCP 23) to internal gateway addresses, which could indicate telnet was enabled through the missing-authentication flaw.",
+     "Review perimeter firewall and external attack surface data for exposed router management interfaces belonging to your organization.",
+     "Isolate or replace any confirmed affected device and review traffic that passed through it for signs of DNS or traffic redirection."
+    ],
+    "hunting_queries": [
+     {
+      "title": "Discovered Tenda AC10U network devices",
+      "kql": "DeviceInfo | where Timestamp > ago(30d) | where Vendor has \"Tenda\" or Model has \"AC10U\" | summarize arg_max(Timestamp, *) by DeviceId | project Timestamp, DeviceId, DeviceName, DeviceType, DeviceSubtype, Vendor, Model, OSVersion, PublicIP",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 60,
+        "hits": 0,
+        "tables": [
+         "DeviceInfo"
+        ]
+       }
+      }
+     },
+     {
+      "title": "Endpoint telnet connections to private-range hosts",
+      "kql": "DeviceNetworkEvents | where Timestamp > ago(14d) | where RemotePort == 23 and ActionType == \"ConnectionSuccess\" | where ipv4_is_private(RemoteIP) | summarize Connections = count(), FirstSeen = min(Timestamp), LastSeen = max(Timestamp), Processes = make_set(InitiatingProcessFileName) by DeviceName, RemoteIP | order by Connections desc",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 300,
+        "hits": 0,
+        "tables": [
+         "DeviceNetworkEvents"
+        ]
+       }
+      }
+     }
+    ],
+    "notes": []
+   }
+  },
+  {
+   "id": "story-4",
+   "rank": 4,
+   "score": 47,
+   "factors": {
+    "exploitation": 18,
+    "prevalence": 4,
+    "platform": 20,
+    "new_kev": 0,
+    "epss": 0,
+    "cvss": 5,
+    "sources": 0,
+    "chatter": 0,
+    "in_kev": false,
+    "epss_max": 0.0215,
+    "cvss_max": 9.3
+   },
+   "title": "TRENDnet TEW-751DR router flaw CVE-2026-138005 allows remote OS command injection via UPnP",
+   "labels": {
+    "category": "vulnerability",
+    "exploitation": "public_poc",
+    "prevalence": "niche",
+    "platform": "edge_device",
+    "vendor": "TRENDnet",
+    "product": "TEW-751DR"
+   },
+   "cves": [
+    {
+     "id": "CVE-2026-138005",
+     "cvss": 9.3,
+     "severity": "CRITICAL",
+     "products": [],
+     "epss": 0.02145,
+     "percentile": 0.82775,
+     "in_kev": false,
+     "kev_due": null,
+     "poc": [],
+     "sigmahq_rules": 0
+    }
+   ],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "NVD describes CVE-2026-138005, an OS command injection flaw in the UPnP event handler of TRENDnet TEW-751DR firmware 1.03B01, rated CVSS 9.3. According to NVD, an attacker can trigger it remotely by manipulating the uri argument handled by the GENA notification code, and an exploit has been made public. The sources do not mention a vendor advisory or a fixed firmware release. Separate proof-of-concept tracking did not confirm public exploit code, which conflicts with the NVD wording.",
+    "why_it_matters": "This is a small-office or home wireless router. It is unlikely to be a sanctioned corporate edge device, but it may still sit at branch offices, remote-worker homes or shadow-IT locations, where a compromise could give an attacker a foothold or let them intercept traffic. The flaw is not in CISA KEV and its EPSS score is 2.1%. However, NVD's claim of a public exploit and the lack of any stated fix mean that exposed units should be treated as at risk.",
+    "affected_versions": [
+     "TRENDnet TEW-751DR firmware 1.03B01"
+    ],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "Inventory any TRENDnet TEW-751DR routers in offices, branches and remote-worker setups, and confirm which firmware version each one runs.",
+     "Disable UPnP on affected routers, and make sure UPnP and the management interfaces are not reachable from the internet or from untrusted networks.",
+     "Check TRENDnet for a firmware update or support status. If no fix is available, replace the device with a supported model.",
+     "Do not let corporate devices rely on these routers without VPN-enforced connectivity, and review the routers for unexpected configuration changes such as altered DNS settings."
+    ],
+    "confidence": "medium",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "CVE-2026-138005 (CRITICAL 9.3)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138005",
+     "source": "NVD",
+     "kind": "nvd",
+     "published": "2026-11-28T10:17:00.010Z"
+    }
+   ],
+   "detection": {
+    "type": "hunting_only",
+    "sigma": null,
+    "hunting_steps": [
+     "Use Defender for Endpoint device discovery to find network devices reported with TRENDnet as the vendor or TEW-751DR as the model.",
+     "Cross-check asset records and branch or remote-worker network documentation for TEW-751DR units that discovery may have missed.",
+     "For each identified router, verify the firmware version and whether UPnP is enabled or exposed beyond the LAN.",
+     "Review DNS settings and outbound traffic from endpoints behind affected routers for unexpected resolvers or destinations that could indicate router tampering."
+    ],
+    "hunting_queries": [
+     {
+      "title": "Discovered TRENDnet TEW-751DR devices in Defender inventory",
+      "kql": "DeviceInfo | where Timestamp > ago(30d) | where Vendor has \"TRENDnet\" or Model has \"TEW-751DR\" | summarize arg_max(Timestamp, *) by DeviceId | project Timestamp, DeviceId, DeviceName, DeviceType, DeviceSubtype, Vendor, Model, OSVersion, PublicIP",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 60,
+        "hits": 0,
+        "tables": [
+         "DeviceInfo"
+        ]
+       }
+      }
+     },
+     {
+      "title": "Managed endpoints sending SSDP/UPnP traffic, to locate UPnP-capable gateways",
+      "kql": "DeviceNetworkEvents | where Timestamp > ago(7d) | where RemotePort == 1900 | summarize Events = count(), Devices = dcount(DeviceId) by RemoteIP | order by Devices desc",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 300,
+        "hits": 0,
+        "tables": [
+         "DeviceNetworkEvents"
+        ]
+       }
+      }
+     }
+    ],
+    "notes": []
+   }
+  },
+  {
+   "id": "story-5",
+   "rank": 5,
+   "score": 42,
+   "factors": {
+    "exploitation": 18,
+    "prevalence": 4,
+    "platform": 20,
+    "new_kev": 0,
+    "epss": 0,
+    "cvss": 0,
+    "sources": 0,
+    "chatter": 0,
+    "in_kev": false,
+    "epss_max": 0.0217,
+    "cvss_max": 8.6
+   },
+   "title": "D-Link DIR-620S 4.0.2 OS command injection (CVE-2026-138102) with reportedly public exploit",
+   "labels": {
+    "category": "vulnerability",
+    "exploitation": "public_poc",
+    "prevalence": "niche",
+    "platform": "edge_device",
+    "vendor": "D-Link",
+    "product": "DIR-620S"
+   },
+   "cves": [
+    {
+     "id": "CVE-2026-138102",
+     "cvss": 8.6,
+     "severity": "HIGH",
+     "products": [],
+     "epss": 0.0217,
+     "percentile": 0.82987,
+     "in_kev": false,
+     "kev_due": null,
+     "poc": [],
+     "sigmahq_rules": 0
+    }
+   ],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "NVD has published CVE-2026-138102 (CVSS 8.6, high), an OS command injection flaw in the diagnostic handler of the D-Link DIR-620S router running firmware 4.0.2. NVD says an attacker can reach the bug remotely by manipulating a parameter of the device's web management binary, and that an exploit has been publicly disclosed. The available sources disagree on that last point: NVD states an exploit is public, but automated proof-of-concept tracking has not confirmed one. No vendor advisory or fixed firmware is cited in the sources.",
+    "why_it_matters": "The DIR-620S is a consumer and small-office router, so it is most likely to appear at branch offices, in home-worker setups, or as unmanaged shadow IT, not in core infrastructure. A compromised router gives an attacker a foothold for traffic interception, a pivot point, or a botnet node. The flaw is not in the CISA KEV catalog and its EPSS score is 2.2%. Even so, router command injection bugs with public exploit details are commonly picked up by IoT botnets, so any exposed management interface should be treated as at risk.",
+    "affected_versions": [
+     "D-Link DIR-620S 4.0.2"
+    ],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "Inventory any D-Link DIR-620S devices on corporate, branch, or remote-worker networks and confirm their firmware versions.",
+     "Block internet access to the router's web management and diagnostic interfaces, and restrict LAN-side management to trusted admin hosts.",
+     "Check D-Link's support channels for a firmware fix or end-of-life notice, and replace the device if no patch is offered.",
+     "Watch for unexpected outbound connections from affected routers, or changed DNS and admin settings on them, as signs of compromise."
+    ],
+    "confidence": "medium",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "CVE-2026-138102 (HIGH 8.6)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138102",
+     "source": "NVD",
+     "kind": "nvd",
+     "published": "2026-11-29T02:18:08.273Z"
+    }
+   ],
+   "detection": {
+    "type": "hunting_only",
+    "sigma": null,
+    "hunting_steps": [
+     "Use Defender for Endpoint device discovery to list network devices whose vendor or model points to a D-Link DIR-620S.",
+     "Cross-check the results with the asset inventory and DHCP or ARP data from branch sites, which may show routers that discovery missed.",
+     "Check whether Defender Vulnerability Management maps CVE-2026-138102 to any discovered device.",
+     "From perimeter firewall logs, confirm that no internet source can reach the management interface of any identified router.",
+     "For any device that was exposed, review whether its DNS settings, admin accounts, or outbound traffic patterns changed recently."
+    ],
+    "hunting_queries": [
+     {
+      "title": "Discovered D-Link network devices that may be DIR-620S routers",
+      "kql": "DeviceInfo | where Timestamp > ago(30d) | where Vendor has \"D-Link\" or Model has \"DIR-620\" | summarize arg_max(Timestamp, *) by DeviceId | project Timestamp, DeviceId, DeviceName, DeviceType, DeviceCategory, Vendor, Model, OSVersion",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 60,
+        "hits": 0,
+        "tables": [
+         "DeviceInfo"
+        ]
+       }
+      }
+     },
+     {
+      "title": "Devices mapped to CVE-2026-138102 by Defender Vulnerability Management",
+      "kql": "DeviceTvmSoftwareVulnerabilities | where CveId == \"CVE-2026-138102\" | project DeviceId, DeviceName, OSPlatform, SoftwareVendor, SoftwareName, SoftwareVersion, VulnerabilitySeverityLevel",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 0,
+        "hits": 0,
+        "tables": [
+         "DeviceTvmSoftwareVulnerabilities"
+        ]
+       }
+      }
+     }
+    ],
+    "notes": []
+   }
+  }
+ ],
+ "more_stories": [
+  {
+   "title": "GPAC httpout path traversal CVE-2026-138294 allows unauthenticated file reads",
+   "score": 4,
+   "cves": [
+    "CVE-2026-138294"
+   ],
+   "sources": [
+    {
+     "title": "CVE-2026-138294 (HIGH 8.7)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138294",
+     "source": "NVD"
+    }
+   ]
+  }
+ ],
+ "kev_new": [],
+ "early_signals": [],
+ "explainer": {
+  "concept": "Trojanized installers from official download channels",
+  "dek": "A trojanized installer is a legitimate program's setup file that an attacker has modified or replaced to carry malware, then served from the vendor's own website or update channel so it inherits the vendor's trust.",
+  "why_today": "The official download channels for the Windows utilities Q-Dir and DesktopOK were reportedly compromised to serve installers carrying a Python-based remote access trojan. Telling users to download only from the official site would not have protected them.",
+  "related_story_ids": [
+   "story-1"
+  ],
+  "parts": [
+   {
+    "heading": "How a download channel gets compromised",
+    "paragraphs": [
+     "The attacker does not need to touch the vendor's source code. It is enough to gain write access to wherever the installer is hosted: the web server, a content delivery or file-hosting account, the CMS that holds the download links, or the DNS and hosting accounts behind the site. The attacker then swaps the genuine file for a modified one or points the download link at an attacker-hosted copy.",
+     "The modified installer usually still installs the real application, so the user sees nothing unusual. Alongside it, the installer drops and launches a second payload. Because users and admins often fetch small freeware utilities directly from the author's site, one compromised page can reach many machines, including administrators' workstations."
+    ]
+   },
+   {
+    "heading": "Why the usual trust checks fall short",
+    "paragraphs": [
+     "Rules like download from the official site and check the hash both assume the official site is honest. If checksums are published on the same compromised page, the attacker can update them to match the malicious file.",
+     "Authenticode code signing is a stronger check. If a signed installer is altered, its signature no longer validates. That protection only works if the vendor signs its releases consistently and defenders actually check the signer. Many small freeware tools are unsigned, and an unsigned malicious installer looks no different from an unsigned genuine one. Signing also proves nothing when the attacker has stolen the signing key or compromised the build system itself, which is a different and rarer scenario."
+    ]
+   },
+   {
+    "heading": "What a Python-based payload looks like in telemetry",
+    "paragraphs": [
+     "Python malware on Windows usually arrives in one of two forms. The first is a bundled interpreter, such as python.exe or pythonw.exe with a pythonXY.dll and a set of scripts, dropped into a user-writable folder like AppData or ProgramData. The second is a single executable built with a packager such as PyInstaller, which unpacks its runtime into a temporary folder at launch. pythonw.exe runs without a console window, which is why attackers like it.",
+     "In Defender XDR, the useful pattern is an installer process (for example, a setup or utility executable just written by a browser) spawning a Python interpreter, or writing one to disk, outside any standard install path. That interpreter then makes outbound network connections and creates persistence, typically a Run key or a scheduled task. Join DeviceProcessEvents, DeviceFileEvents, DeviceRegistryEvents and DeviceNetworkEvents on the device and time window. Use DeviceFileCertificateInfo to see whether the installer was signed and by whom."
+    ]
+   },
+   {
+    "heading": "Reducing exposure",
+    "paragraphs": [
+     "The most effective control is to stop users from installing whatever they download. Deliver software from an internal catalog or package manager where an administrator has vetted each version and recorded its hash, and enforce this with App Control for Business (WDAC) or AppLocker so unapproved binaries and stray interpreters cannot run.",
+     "Where that is not practical, the Attack Surface Reduction rule that blocks executables unless they meet prevalence, age or trusted-list criteria helps against freshly modified installers, because a tampered file is new and rare even when the product name is familiar. When a compromise like this is disclosed, scope it by product and download date. Treat any host that installed the affected software in that window as possibly compromised, not just possibly vulnerable."
+    ]
+   }
+  ],
+  "takeaways": [
+   "Hunt for Q-Dir and DesktopOK installers or binaries in DeviceFileEvents and DeviceProcessEvents. On those hosts, look for pythonw.exe or python.exe running from AppData, ProgramData or Temp, with outbound connections or new Run keys and scheduled tasks.",
+   "Build a standing detection for Python interpreters launched from user-writable paths on endpoints where Python is not a sanctioned tool, and baseline the legitimate exceptions.",
+   "Check DeviceFileCertificateInfo for the signing status of utilities your users commonly download. Flag unsigned or unexpectedly re-signed installers for software that is normally signed.",
+   "Enable the ASR rule that blocks executables unless they meet prevalence, age or trusted-list criteria, in audit mode first, to catch freshly tampered installers of familiar tools.",
+   "Move frequently requested freeware into an internal catalog with pinned hashes, and enforce App Control for Business or AppLocker so ad hoc downloads cannot execute."
+  ],
+  "unsupported_cves": [],
+  "model": "claude-opus-5-5"
+ },
+ "good_news": [],
+ "explainer_status": "ok",
+ "sources_status": {
+  "CISA KEV": "ok 0",
+  "NVD": "ok 28",
+  "BleepingComputer": "ok 2",
+  "The Record": "ok 0",
+  "The DFIR Report": "ok 0",
+  "Cisco Talos": "ok 0",
+  "Unit 42": "ok 0",
+  "Microsoft Security Blog": "ok 0",
+  "SANS ISC": "ok 0",
+  "Huntress": "ok 0",
+  "watchTowr Labs": "ok 0",
+  "Rapid7": "ok 0",
+  "SecurityWeek": "ok 0",
+  "Krebs on Security": "ok 0",
+  "CISA Advisories": "ok 0",
+  "MSRC Security Update Guide": "ok 0",
+  "Bluesky": "ok 0",
+  "Mastodon": "ok 23",
+  "r/netsec": "error FetchError: 404 https://www.reddit.com/r/netsec/new/.rss",
+  "Hacker News": "ok 1",
+  "SigmaHQ new rules": "ok 0",
+  "EPSS": "ok 49"
+ },
+ "stats": {
+  "items": {
+   "news": 2,
+   "advisory": 0,
+   "kev": 0,
+   "nvd": 28,
+   "social": 24,
+   "sigma": 0
+  },
+  "stories_found": 6,
+  "kql_parser": "available",
+  "receipts": {
+   "status": "ran",
+   "engine": "Kusto emulator 1.0.9810.23682",
+   "baseline_events": 1338,
+   "baseline_seed": 20261110
+  }
+ }
+}
