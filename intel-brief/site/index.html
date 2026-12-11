@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Daily Intel Brief: 29 November 2026</title>
-<meta name="description" content="Threat-intel brief for 29 November 2026: Official Q-Dir and DesktopOK download channels compromised to deliver a Python-based RAT; College Board confirms data breach after students report unexpected password changes; Tenda AC10U router flaws allow remote command injection and unauthenticated telnet enablement">
+<title>Daily Intel Brief: 10 December 2026</title>
+<meta name="description" content="Threat-intel brief for 10 December 2026: CVE-2026-145717: F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code (&#39;Eval Injection&#39;) Vu; CVE-2026-142748: Microsoft .NET Framework Code Injection Vulnerability; CVE-2026-0342 (HIGH 8.3)">
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#B3141B">
-<link rel="canonical" href="https://intel.brycemaxheimer.com/editions/2026-11-29/"><link rel="alternate" type="application/rss+xml" title="Daily Intel Brief (RSS)" href="https://intel.brycemaxheimer.com/feed.xml">
+<link rel="canonical" href="https://intel.brycemaxheimer.com/editions/2026-12-10/"><link rel="alternate" type="application/rss+xml" title="Daily Intel Brief (RSS)" href="https://intel.brycemaxheimer.com/feed.xml">
 <link rel="alternate" type="application/feed+json" title="Daily Intel Brief (JSON Feed)" href="https://intel.brycemaxheimer.com/feed.json">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/LibreFranklin-Variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -20,8 +20,8 @@
   <div class="wrap mast-band">
     <a class="brand" href="/">Daily Intel Brief</a>
 <div class="mast-meta">
-  <p class="eyebrow">Sunday edition</p>
-  <h1 id="edition-title">29 November 2026</h1>
+  <p class="eyebrow">Thursday edition</p>
+  <h1 id="edition-title">10 December 2026</h1>
 </div>
   </div>
   <div class="mast-bar">
@@ -41,15 +41,15 @@
 
 <div class="edition-strip">
   <dl class="stats" aria-labelledby="edition-title">
-    <div><dd>5</dd><dt>Top stories</dt></div>
-    <div class="crit"><dd>0</dd><dt>New KEV entries</dt></div>
+    <div><dd>10</dd><dt>Top stories</dt></div>
+    <div class="crit"><dd>6</dd><dt>New KEV entries</dt></div>
     <div class="ai"><dd>0</dd><dt>Early signals</dt></div>
     <div><dd>21<small>/22</small></dd><dt>Sources collected</dt></div>
   </dl>
   <section class="provenance" aria-label="How this edition was made">
   <p><strong>How this edition was made.</strong>
-    Collected from 22 public sources between 28 Nov 05:00 and 29 Nov 05:00 UTC.
-Ranked by Claude Haiku 5.5, summarized by Claude Opus 5.5, and reviewed by a person before publishing.
+    Collected from 22 public sources between 9 Dec 05:00 and 10 Dec 05:00 UTC.
+Model ranking was unavailable, so stories were grouped by CVE and ranked by code. This edition has no AI summaries, and reviewed by a person before publishing.
     Summaries can be wrong, so check the linked sources before acting. <a href="methodology/">Read the methodology</a></p>
   </section>
 </div>
@@ -66,426 +66,424 @@ Ranked by Claude Haiku 5.5, summarized by Claude Opus 5.5, and reviewed by a per
       <div class="story-flags">
         <div class="tags">
 <span class="tag crit-solid">Exploited</span>
-<span class="tag info">Windows</span><span class="tag">malware</span>        </div>
+<span class="tag crit">In CISA KEV</span><span class="tag high">Public PoC</span><span class="tag info">Edge device</span>        </div>
         <div class="priority crit" title="Priority score (0-100) computed by code from exploitation, KEV, EPSS, CVSS, product reach and platform">
-          <span class="rank">No. 01</span> · Priority <b>67</b>
+          <span class="rank">No. 01</span> · Priority <b>88</b>
         </div>
       </div>
-      <h3 id="story-1-h">Official Q-Dir and DesktopOK download channels compromised to deliver a Python-based RAT</h3>
-      <p class="meta"> Q-Dir, DesktopOK · 1 source · first reported 28 November 2026</p>
+      <h3 id="story-1-h"><span class="nowrap">CVE-2026-145717</span>: F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code (&#39;Eval Injection&#39;) Vu</h3>
+      <p class="meta">1 source · first reported 9 December 2026</p>
     </div>
 
+    <dl class="facts">
+      <div><dt>CVE</dt><dd><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145717">CVE-2026-145717</a></dd></div>
+      <div><dt>CVSS</dt><dd><strong>9.3</strong> <span class="crit">Critical</span></dd></div>
+      <div><dt>EPSS</dt><dd><strong>4.4%</strong> <span class="muted">30-day</span></dd></div>
+      <div class="due"><dt>KEV deadline</dt><dd><strong class="crit">12 December 2026</strong></dd></div>
+      <div><dt>Public PoC</dt><dd><strong class="high">1 repo</strong></dd></div>
+    </dl>
 
     <div class="story-body">
-      <div class="cols2">
-        <section><h4 class="label">What happened</h4><p>BleepingComputer reported on 28 November 2026 that the official distribution channels for the Windows utilities Q-Dir and DesktopOK were compromised and used to serve trojanized installers. According to the report, these installers carry remote access malware written in Python. The available reporting does not say which versions or download dates are affected, how long the compromise lasted, or whether it has been cleaned up, and it gives no indicators of compromise.</p></section>
-        <section><h4 class="label">Why it matters</h4><p>Both tools are small freeware utilities that IT staff and power users often install outside managed software deployment, so copies can end up on admin workstations without central tracking. A RAT on those hosts gives an attacker remote control and a foothold that could lead to credential theft. Distribution through the official channel is confirmed, but the affected window is unknown, so treat any recent download as suspect until the vendor publishes clean versions or hashes.</p></section>
-      </div>
-      <div class="actions">
-        <h4 class="label">What to do</h4>
-        <ol class="steps"><li>Inventory endpoints for Q-Dir and DesktopOK installers and binaries, especially ones downloaded recently, and quarantine any host where an installer was run during the uncertain window.</li><li>On hosts that ran these installers, hunt for Python interpreters (python.exe, pythonw.exe) started by the installer or the utility, and for new outbound connections from those interpreters.</li><li>Check for persistence created around the install time, such as Run keys, scheduled tasks and startup folder entries that point to Python scripts or interpreters in user-writable paths.</li><li>Block or restrict further downloads of both utilities until the vendor confirms the distribution channel is clean, and reimage confirmed-compromised hosts.</li><li>Rotate credentials used on any affected host, prioritizing privileged and admin accounts.</li></ol>
-      </div>
+      <p class="no-writeup">No summary for this story because the model declined or its reply was unusable. The sources below have the details.</p>
     </div>
 
     <div class="sources">
       <h4 class="label">Sources</h4>
       <ul>
-        <li><span class="pub">BleepingComputer</span><a href="https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/" rel="noopener noreferrer nofollow">Q-Dir and DesktopOK Windows utilities compromised to push Python RAT</a><span class="where">bleepingcomputer.com · 28 Nov</span></li>
+        <li><span class="pub">CISA KEV</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145717" rel="noopener noreferrer nofollow">CVE-2026-145717: F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code (&#39;Eval Injection&#39;) Vulnerability</a><span class="where">nvd.nist.gov · 9 Dec</span></li>
       </ul>
-<p class="ai-line">AI-generated summary by Claude Opus 5.5 · source support: medium</p>    </div>
+    </div>
 
+    <details class="poc">
+      <summary>Public proof-of-concept repos (1)</summary>
+      <p class="warn">Links only, not vetted. Public PoC repos are often fake or backdoored. Don't run them on a work machine.</p>
+      <ul><li><a href="https://github.com/Sable-Research/CVE-2026-145717" rel="noopener noreferrer nofollow">Sable-Research/CVE-2026-145717</a> <span class="muted">CVE-2026-145717 · 2 stars · created 10 Dec</span></li></ul>
+    </details>
 
-    <section class="detect" aria-label="Detection">
-      <div class="detect-head">
-        <div class="t">Detection
-<span class="tag ai" title="KQL conversion passed labelled synthetic cases on the Kusto engine. Not tested on real attack data.">AI-generated · KQL tested</span>        </div>
-        <span class="why">Sigma rule drafted by Claude Opus 5.5 · passed sigma check</span>
-      </div>
-      <div class="tabs">
-        <input class="tab-input" type="radio" name="fmt-story-1" id="story-1-sigma">
-        <label for="story-1-sigma">Sigma</label>
-        <input class="tab-input" type="radio" name="fmt-story-1" id="story-1-kql" checked>
-        <label for="story-1-kql">Defender KQL</label>
-        <input class="tab-input" type="radio" name="fmt-story-1" id="story-1-spl">
-        <label for="story-1-spl">Splunk SPL</label>
-        <input class="tab-input" type="radio" name="fmt-story-1" id="story-1-elastic">
-        <label for="story-1-elastic">Elastic</label>
-        <input class="tab-input" type="radio" name="fmt-story-1" id="story-1-hunt">
-        <label for="story-1-hunt">Hunting</label>
-        <div class="tab-panels">
-          <div class="tab-panel">
-            <div class="code">
-  <div class="code-bar">
-    <span class="name">Python Interpreter Spawned by Q-Dir or DesktopOK Process</span>
-  </div>
-  <pre><code>title: Python Interpreter Spawned by Q-Dir or DesktopOK Process
-id: 4db809f2-1918-5b76-89b7-82ce67d8118b
-status: experimental
-description: Detects python.exe or pythonw.exe started by a Q-Dir or DesktopOK installer or binary. This matches reporting that trojanized installers from the utilities&#39; official channels deliver a Python-based RAT. Neither utility normally needs a Python interpreter. AI-generated, untested.
-references:
-- https://www.bleepingcomputer.com/news/security/q-dir-and-desktopok-windows-utilities-compromised-to-push-python-rat/
-author: intel-brief (AI-generated, untested)
-date: &#39;2026-11-29&#39;
-tags:
-- attack.t1195.002
-- attack.execution
-- attack.t1059.006
-logsource:
-  product: windows
-  category: process_creation
-detection:
-  selection_parent:
-    ParentImage|contains:
-    - \Q-Dir
-    - \DesktopOK
-  selection_child:
-    Image|endswith:
-    - \python.exe
-    - \pythonw.exe
-  condition: selection_parent and selection_child
-falsepositives:
-- Unlikely. Neither utility is known to launch Python during normal use; review any match.
-level: high
-</code></pre>
-</div>
-
-            <p class="conv-note">AI-generated. Its KQL conversion passed labelled cases built from this rule on the Kusto engine. That checks the conversion only; real attack coverage is untested. Test and tune it in your environment before you deploy it.</p>
-          </div>
-          <div class="tab-panel">
-            <div class="code">
-  <div class="code-bar">
-    <span class="name">Defender XDR / Sentinel KQL</span>
-<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
-<span class="pass" title="Ran on the Kusto emulator against labelled cases built from the Sigma rule">Labelled cases: pass</span>
-  </div>
-  <pre><code>DeviceProcessEvents
-| where (InitiatingProcessFolderPath contains &#34;\\Q-Dir&#34; or InitiatingProcessFolderPath contains &#34;\\DesktopOK&#34;) and (FolderPath endswith &#34;\\python.exe&#34; or FolderPath endswith &#34;\\pythonw.exe&#34;)</code></pre>
-</div>
-<p class="conv-note receipt">On the Kusto engine it fired on 7 of 7 labelled cases that should match and 0 of 4 that should not. On 500 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
-
-            <p class="conv-note">Converted from the Sigma rule with pySigma (kusto backend, microsoft_xdr pipeline).</p>
-          </div>
-          <div class="tab-panel">
-            <div class="code">
-  <div class="code-bar">
-    <span class="name">Splunk SPL</span>
-  </div>
-  <pre><code>ParentImage IN (&#34;*\\Q-Dir*&#34;, &#34;*\\DesktopOK*&#34;) Image IN (&#34;*\\python.exe&#34;, &#34;*\\pythonw.exe&#34;)</code></pre>
-</div>
-
-            <p class="conv-note">Converted from the Sigma rule with pySigma.</p>
-          </div>
-          <div class="tab-panel">
-            <div class="code">
-  <div class="code-bar">
-    <span class="name">Elastic (Lucene, ECS)</span>
-  </div>
-  <pre><code>(process.parent.executable.caseless:(*\\Q\-Dir* OR *\\DesktopOK*)) AND (process.executable.caseless:(*\\python.exe OR *\\pythonw.exe))</code></pre>
-</div>
-
-            <p class="conv-note">Converted from the Sigma rule with pySigma.</p>
-          </div>
-          <div class="tab-panel">
-<ol class="steps-plain"><li>Find every process execution and file write whose file name contains Q-Dir or DesktopOK to build a list of affected hosts and install times.</li><li>On those hosts, review child processes of the installers and utilities, looking for Python interpreters, cmd or PowerShell.</li><li>Look for Python runtimes or .py and .pyc files written to user-writable paths (AppData, ProgramData, Temp) close to the install time.</li><li>Review network connections from python.exe or pythonw.exe on those hosts for persistent outbound traffic to uncommon destinations.</li><li>Check Run keys and scheduled tasks created near the install time that reference Python interpreters or scripts.</li></ol><div class="code">
-  <div class="code-bar">
-    <span class="name">Defender XDR KQL · Processes spawned by Q-Dir or DesktopOK installers and binaries</span>
-<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
-  </div>
-  <pre><code>DeviceProcessEvents | where Timestamp &gt; ago(30d) | where InitiatingProcessFileName has_any (&#34;Q-Dir&#34;, &#34;DesktopOK&#34;) | project Timestamp, DeviceName, AccountName, InitiatingProcessFileName, InitiatingProcessFolderPath, InitiatingProcessSHA256, FileName, FolderPath, ProcessCommandLine | order by Timestamp desc</code></pre>
-</div>
-<p class="conv-note receipt">On 500 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
-<div class="code">
-  <div class="code-bar">
-    <span class="name">Defender XDR KQL · Python files or interpreters written by Q-Dir or DesktopOK processes</span>
-<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
-  </div>
-  <pre><code>DeviceFileEvents | where Timestamp &gt; ago(30d) | where InitiatingProcessFileName has_any (&#34;Q-Dir&#34;, &#34;DesktopOK&#34;) | where FileName endswith &#34;.py&#34; or FileName endswith &#34;.pyc&#34; or FileName in~ (&#34;python.exe&#34;, &#34;pythonw.exe&#34;) or FileName startswith &#34;python&#34; | project Timestamp, DeviceName, InitiatingProcessFileName, ActionType, FileName, FolderPath, SHA256 | order by Timestamp desc</code></pre>
-</div>
-<p class="conv-note receipt">On 150 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
-<div class="code">
-  <div class="code-bar">
-    <span class="name">Defender XDR KQL · Outbound connections from Python on hosts that ran Q-Dir or DesktopOK</span>
-<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
-  </div>
-  <pre><code>let suspectHosts = DeviceProcessEvents | where Timestamp &gt; ago(30d) | where FileName has_any (&#34;Q-Dir&#34;, &#34;DesktopOK&#34;) or InitiatingProcessFileName has_any (&#34;Q-Dir&#34;, &#34;DesktopOK&#34;) | distinct DeviceId; DeviceNetworkEvents | where Timestamp &gt; ago(30d) | where DeviceId in (suspectHosts) | where InitiatingProcessFileName in~ (&#34;python.exe&#34;, &#34;pythonw.exe&#34;) | where RemoteIPType == &#34;Public&#34; | summarize Connections = count(), FirstSeen = min(Timestamp), LastSeen = max(Timestamp) by DeviceName, InitiatingProcessFolderPath, RemoteIP, RemoteUrl, RemotePort | order by Connections desc</code></pre>
-</div>
-<p class="conv-note receipt">On 800 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
-          </div>
-        </div>
-      </div>
-    </section>
   </article>
   <article class="story" id="story-2" aria-labelledby="story-2-h">
     <div class="story-top">
       <div class="story-flags">
         <div class="tags">
 <span class="tag crit-solid">Exploited</span>
-<span class="tag">breach</span>        </div>
+<span class="tag crit">In CISA KEV</span><span class="tag high">Public PoC</span>        </div>
         <div class="priority crit" title="Priority score (0-100) computed by code from exploitation, KEV, EPSS, CVSS, product reach and platform">
-          <span class="rank">No. 02</span> · Priority <b>51</b>
+          <span class="rank">No. 02</span> · Priority <b>81</b>
         </div>
       </div>
-      <h3 id="story-2-h">College Board confirms data breach after students report unexpected password changes</h3>
-      <p class="meta">College Board  · 1 source · first reported 28 November 2026</p>
+      <h3 id="story-2-h"><span class="nowrap">CVE-2026-142748</span>: Microsoft .NET Framework Code Injection Vulnerability</h3>
+      <p class="meta">5 sources · first reported 9 December 2026</p>
     </div>
 
+    <dl class="facts">
+      <div><dt>CVE</dt><dd><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748">CVE-2026-142748</a></dd></div>
+      <div><dt>CVSS</dt><dd><strong>9.8</strong> <span class="crit">Critical</span></dd></div>
+      <div><dt>EPSS</dt><dd><strong>99%</strong> <span class="muted">30-day</span></dd></div>
+      <div class="due"><dt>KEV deadline</dt><dd><strong class="crit">12 December 2026</strong></dd></div>
+      <div><dt>Public PoC</dt><dd><strong class="high">3 repos</strong></dd></div>
+    </dl>
+    <p class="related">Also: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145705">CVE-2026-145705</a></p>
 
     <div class="story-body">
-      <div class="cols2">
-        <section><h4 class="label">What happened</h4><p>According to BleepingComputer, College Board has confirmed a data breach after students reported unexpected password changes on their accounts around Thanksgiving (late November 2026). College Board said threat actors gained access to its account registration and financial aid application systems. The sources do not say how access was obtained, how many accounts or records were affected, or what data was exposed.</p></section>
-        <section><h4 class="label">Why it matters</h4><p>This is a third-party consumer-facing breach, not a vulnerability in Windows, M365 or edge products, so direct exposure in most enterprise environments is limited. The main risk to defenders is follow-on phishing and credential reuse: users whose personal College Board accounts were hijacked may reuse those passwords on corporate accounts, and attackers may impersonate College Board or financial aid communications.</p></section>
-      </div>
-      <div class="actions">
-        <h4 class="label">What to do</h4>
-        <ol class="steps"><li>Warn users, especially in education organizations, about phishing that impersonates College Board or financial aid services, and watch for such lures in email.</li><li>Remind staff not to reuse personal account passwords on corporate accounts and to enable MFA on personal accounts.</li><li>If your organization works directly with College Board systems, contact the vendor for details on scope and any shared credentials or integrations, and rotate them as a precaution.</li><li>Track College Board and news updates for confirmed details on the access method and exposed data.</li></ol>
-      </div>
+      <p class="no-writeup">No summary for this story because the model declined or its reply was unusable. The sources below have the details.</p>
     </div>
 
     <div class="sources">
       <h4 class="label">Sources</h4>
       <ul>
-        <li><span class="pub">BleepingComputer</span><a href="https://www.bleepingcomputer.com/news/security/college-board-confirms-data-breach-after-unauthorized-password-changes/" rel="noopener noreferrer nofollow">College Board confirms data breach after unauthorized password changes</a><span class="where">bleepingcomputer.com · 28 Nov</span></li>
+        <li><span class="pub">MSRC Security Update Guide</span><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748" rel="noopener noreferrer nofollow">CVE-2026-142748 .NET Framework Remote Code Execution Vulnerability</a><span class="where">msrc.microsoft.com · 9 Dec</span></li>
+        <li><span class="pub">Rapid7</span><a href="https://www.rapid7.com/blog/post/etr-nemesiis-cve-2026-142748-critical-unauthenticated-remote-code-execution-in-microsoft-net-framework" rel="noopener noreferrer nofollow">NemesIIS (CVE-2026-142748): Critical Unauthenticated Remote Code Execution In Microsoft .NET Framework</a><span class="where">rapid7.com · 9 Dec</span></li>
+        <li><span class="pub">SANS ISC</span><a href="https://isc.sans.edu/diary/rss/33592" rel="noopener noreferrer nofollow">NemesIIS - patch your Microsoft IIS servers immediately, (Wed, Dec 9th)</a><span class="where">isc.sans.edu · 9 Dec</span></li>
+        <li><span class="pub">Cisco Talos</span><a href="https://blog.talosintelligence.com/cve-2026-142748-nemesiis-exploitation/" rel="noopener noreferrer nofollow">CVE-2026-142748 (NemesIIS) and CVE-2026-145705 (IIS2Bleed)</a><span class="where">blog.talosintelligence.com · 10 Dec</span></li>
+        <li><span class="pub">CISA KEV</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748" rel="noopener noreferrer nofollow">CVE-2026-142748: Microsoft .NET Framework Code Injection Vulnerability</a><span class="where">nvd.nist.gov · 9 Dec</span></li>
       </ul>
-<p class="ai-line">AI-generated summary by Claude Opus 5.5 · source support: medium</p>    </div>
+    </div>
 
+    <details class="poc">
+      <summary>Public proof-of-concept repos (6)</summary>
+      <p class="warn">Links only, not vetted. Public PoC repos are often fake or backdoored. Don't run them on a work machine.</p>
+      <ul><li><a href="https://github.com/AabyssZG/NemesIIS-CVE-2026-142748" rel="noopener noreferrer nofollow">AabyssZG/NemesIIS-CVE-2026-142748</a> <span class="muted">CVE-2026-142748 · 251 stars · created 9 Dec</span></li><li><a href="https://github.com/dinosn/CVE-2026-142748" rel="noopener noreferrer nofollow">dinosn/CVE-2026-142748</a> <span class="muted">CVE-2026-142748 · 179 stars · created 9 Dec</span></li><li><a href="https://github.com/cssxn/CVE-2026-142748" rel="noopener noreferrer nofollow">cssxn/CVE-2026-142748</a> <span class="muted">CVE-2026-142748 · 123 stars · created 9 Dec</span></li><li><a href="https://github.com/caveeroo/IIS2BLEED" rel="noopener noreferrer nofollow">caveeroo/IIS2BLEED</a> <span class="muted">CVE-2026-145705 · 21 stars · created 9 Dec</span></li><li><a href="https://github.com/Ibonok/CVE-2026-145705-Poc" rel="noopener noreferrer nofollow">Ibonok/CVE-2026-145705-Poc</a> <span class="muted">CVE-2026-145705 · 9 stars · created 8 Dec</span></li><li><a href="https://github.com/shamo0/CVE-2026-145705-iis2bleed-Scanner" rel="noopener noreferrer nofollow">shamo0/CVE-2026-145705-iis2bleed-Scanner</a> <span class="muted">CVE-2026-145705 · 5 stars · created 9 Dec</span></li></ul>
+    </details>
 
   </article>
   <article class="story" id="story-3" aria-labelledby="story-3-h">
     <div class="story-top">
       <div class="story-flags">
         <div class="tags">
-<span class="tag high">Public PoC</span><span class="tag info">Edge device</span>        </div>
-        <div class="priority high" title="Priority score (0-100) computed by code from exploitation, KEV, EPSS, CVSS, product reach and platform">
-          <span class="rank">No. 03</span> · Priority <b>47</b>
+<span class="tag crit-solid">Exploited</span>
+<span class="tag crit">In CISA KEV</span><span class="tag high">Public PoC</span><span class="tag info">Edge device</span>        </div>
+        <div class="priority crit" title="Priority score (0-100) computed by code from exploitation, KEV, EPSS, CVSS, product reach and platform">
+          <span class="rank">No. 03</span> · Priority <b>78</b>
         </div>
       </div>
-      <h3 id="story-3-h">Tenda AC10U router flaws allow remote command injection and unauthenticated telnet enablement</h3>
-      <p class="meta">Tenda AC10U · 4 sources · first reported 28 November 2026</p>
+      <h3 id="story-3-h"><span class="nowrap">CVE-2026-0342</span> (HIGH 8.3)</h3>
+      <p class="meta">1 source · first reported 9 December 2026</p>
     </div>
 
     <dl class="facts">
-      <div><dt>CVE</dt><dd><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-138090">CVE-2026-138090</a></dd></div>
-      <div><dt>CVSS</dt><dd><strong>9.3</strong> <span class="crit">Critical</span></dd></div>
-      <div><dt>EPSS</dt><dd><strong>2.3%</strong> <span class="muted">30-day</span></dd></div>
-      <div><dt>CISA KEV</dt><dd><span class="muted">Not listed</span></dd></div>
-      <div><dt>Public PoC</dt><dd>None known</dd></div>
+      <div><dt>CVE</dt><dd><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-0342">CVE-2026-0342</a></dd></div>
+      <div><dt>CVSS</dt><dd><strong>8.3</strong> <span class="high">High</span></dd></div>
+      <div><dt>EPSS</dt><dd><strong>0.4%</strong> <span class="muted">30-day</span></dd></div>
+      <div><dt>CISA KEV</dt><dd>Listed earlier</dd></div>
+      <div><dt>Public PoC</dt><dd><strong class="high">1 repo</strong></dd></div>
     </dl>
-    <p class="related">Also: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-138082">CVE-2026-138082</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-138091">CVE-2026-138091</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-138099">CVE-2026-138099</a></p>
 
     <div class="story-body">
-      <div class="cols2">
-        <section><h4 class="label">What happened</h4><p>NVD published four CVEs on 28 and 29 November 2026 affecting the Tenda AC10U consumer router. Three are rated critical (CVSS 9.3): two OS command injection flaws in the ATE service function ate_ifconfig_set in the router&#39;s web server (CVE-2026-138082, CVE-2026-138090) and a missing-authentication flaw in the web UI telnet handler (CVE-2026-138091). The fourth, CVE-2026-138099 (CVSS 7.7), is an out-of-bounds write in the ATE service readUsb function. NVD says exploit details for all four have been publicly disclosed, but the enrichment data does not confirm public proof-of-concept code, and no vendor advisory or fix is cited.</p></section>
-        <section><h4 class="label">Why it matters</h4><p>These are SOHO routers. They are unlikely to be sanctioned in corporate networks, but they may sit in branch offices or remote workers&#39; homes, where a compromised gateway can intercept or redirect traffic from managed laptops. None of the CVEs is in CISA KEV, and EPSS scores are low (2.3%, 2.2%, 1.4% and 0.7%). Because there is no stated patch and exploit details are reportedly public, any exposed device should be treated as at risk.</p></section>
-      </div>
-      <div class="actions">
-        <h4 class="label">What to do</h4>
-        <ol class="steps"><li>Inventory Tenda AC10U devices on corporate and branch networks and replace or isolate any that are found, since no fixed firmware is stated.</li><li>Ensure the router web management interface and telnet are not reachable from the internet or from untrusted network segments.</li><li>Check affected routers for telnet being unexpectedly enabled, and investigate any unexplained configuration changes.</li><li>Monitor for a Tenda firmware update addressing these CVEs and apply it once it is available.</li><li>Advise remote workers using these routers to restrict remote management and change administrative credentials.</li></ol>
-      <div class="cols2 versions">
-        <div><div class="k">Affected</div><ul><li>Tenda AC10U 15.03.06.48_multi_TDE01 (CVE-2026-138082)</li><li>Tenda AC10U 15.03.06.48 (CVE-2026-138090, CVE-2026-138091)</li><li>Tenda AC10U 1.18.6 (CVE-2026-138099)</li></ul></div>
-        <div><div class="k">Fixed</div><span class="muted">Not stated in the sources</span></div>
-      </div>
-      </div>
+      <p class="no-writeup">No summary for this story because the model declined or its reply was unusable. The sources below have the details.</p>
     </div>
 
     <div class="sources">
       <h4 class="label">Sources</h4>
       <ul>
-        <li><span class="pub">NVD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-138082" rel="noopener noreferrer nofollow">CVE-2026-138082 (CRITICAL 9.3)</a><span class="where">nvd.nist.gov · 28 Nov</span></li>
-        <li><span class="pub">NVD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-138090" rel="noopener noreferrer nofollow">CVE-2026-138090 (CRITICAL 9.3)</a><span class="where">nvd.nist.gov · 28 Nov</span></li>
-        <li><span class="pub">NVD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-138091" rel="noopener noreferrer nofollow">CVE-2026-138091 (CRITICAL 9.3)</a><span class="where">nvd.nist.gov · 28 Nov</span></li>
-        <li><span class="pub">NVD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-138099" rel="noopener noreferrer nofollow">CVE-2026-138099 (HIGH 7.7)</a><span class="where">nvd.nist.gov · 29 Nov</span></li>
+        <li><span class="pub">NVD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-0342" rel="noopener noreferrer nofollow">CVE-2026-0342 (HIGH 8.3)</a><span class="where">nvd.nist.gov · 9 Dec</span></li>
       </ul>
-<p class="ai-line">AI-generated summary by Claude Opus 5.5 · source support: medium</p>    </div>
+    </div>
 
+    <details class="poc">
+      <summary>Public proof-of-concept repos (1)</summary>
+      <p class="warn">Links only, not vetted. Public PoC repos are often fake or backdoored. Don't run them on a work machine.</p>
+      <ul><li><a href="https://github.com/donxud/PAN-OS-CVE-2026-0342-Defensive-Playbook" rel="noopener noreferrer nofollow">donxud/PAN-OS-CVE-2026-0342-Defensive-Playbook</a> <span class="muted">CVE-2026-0342 · 0 stars · created 10 Dec</span></li></ul>
+    </details>
 
-    <section class="detect" aria-label="Detection">
-      <div class="detect-head">
-        <div class="t">Detection
-<span class="tag ai">AI-generated · untested</span>        </div>
-        <span class="why">Hunting only: no endpoint behavior to write a rule against</span>
-      </div>
-      <div class="tabs">
-        <input class="tab-input" type="radio" name="fmt-story-3" id="story-3-hunt" checked>
-        <label for="story-3-hunt">Hunting</label>
-        <div class="tab-panels">
-          <div class="tab-panel">
-<ol class="steps-plain"><li>Use Defender device discovery to identify network devices reported with vendor Tenda or model AC10U.</li><li>Confirm each device&#39;s firmware version against the versions listed by NVD.</li><li>Look for managed endpoints making telnet connections (TCP 23) to internal gateway addresses, which could indicate telnet was enabled through the missing-authentication flaw.</li><li>Review perimeter firewall and external attack surface data for exposed router management interfaces belonging to your organization.</li><li>Isolate or replace any confirmed affected device and review traffic that passed through it for signs of DNS or traffic redirection.</li></ol><div class="code">
-  <div class="code-bar">
-    <span class="name">Defender XDR KQL · Discovered Tenda AC10U network devices</span>
-<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
-  </div>
-  <pre><code>DeviceInfo | where Timestamp &gt; ago(30d) | where Vendor has &#34;Tenda&#34; or Model has &#34;AC10U&#34; | summarize arg_max(Timestamp, *) by DeviceId | project Timestamp, DeviceId, DeviceName, DeviceType, DeviceSubtype, Vendor, Model, OSVersion, PublicIP</code></pre>
-</div>
-<p class="conv-note receipt">On 60 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
-<div class="code">
-  <div class="code-bar">
-    <span class="name">Defender XDR KQL · Endpoint telnet connections to private-range hosts</span>
-<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
-  </div>
-  <pre><code>DeviceNetworkEvents | where Timestamp &gt; ago(14d) | where RemotePort == 23 and ActionType == &#34;ConnectionSuccess&#34; | where ipv4_is_private(RemoteIP) | summarize Connections = count(), FirstSeen = min(Timestamp), LastSeen = max(Timestamp), Processes = make_set(InitiatingProcessFileName) by DeviceName, RemoteIP | order by Connections desc</code></pre>
-</div>
-<p class="conv-note receipt">On 300 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
-          </div>
-        </div>
-      </div>
-    </section>
   </article>
   <article class="story" id="story-4" aria-labelledby="story-4-h">
     <div class="story-top">
       <div class="story-flags">
         <div class="tags">
-<span class="tag high">Public PoC</span><span class="tag info">Edge device</span>        </div>
-        <div class="priority high" title="Priority score (0-100) computed by code from exploitation, KEV, EPSS, CVSS, product reach and platform">
-          <span class="rank">No. 04</span> · Priority <b>47</b>
+<span class="tag crit-solid">Exploited</span>
+<span class="tag crit">In CISA KEV</span><span class="tag high">Public PoC</span>        </div>
+        <div class="priority crit" title="Priority score (0-100) computed by code from exploitation, KEV, EPSS, CVSS, product reach and platform">
+          <span class="rank">No. 04</span> · Priority <b>71</b>
         </div>
       </div>
-      <h3 id="story-4-h">TRENDnet TEW-751DR router flaw <span class="nowrap">CVE-2026-138005</span> allows remote OS command injection via UPnP</h3>
-      <p class="meta">TRENDnet TEW-751DR · 1 source · first reported 28 November 2026</p>
+      <h3 id="story-4-h"><span class="nowrap">CVE-2026-23871</span>: Meta Platforms WhatsApp Improper Input Validation Vulnerability</h3>
+      <p class="meta">2 sources · first reported 9 December 2026</p>
     </div>
 
     <dl class="facts">
-      <div><dt>CVE</dt><dd><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-138005">CVE-2026-138005</a></dd></div>
-      <div><dt>CVSS</dt><dd><strong>9.3</strong> <span class="crit">Critical</span></dd></div>
-      <div><dt>EPSS</dt><dd><strong>2.1%</strong> <span class="muted">30-day</span></dd></div>
-      <div><dt>CISA KEV</dt><dd><span class="muted">Not listed</span></dd></div>
-      <div><dt>Public PoC</dt><dd>None known</dd></div>
+      <div><dt>CVE</dt><dd><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748">CVE-2026-142748</a></dd></div>
+      <div><dt>CVSS</dt><dd><strong>9.8</strong> <span class="crit">Critical</span></dd></div>
+      <div><dt>EPSS</dt><dd><strong>99%</strong> <span class="muted">30-day</span></dd></div>
+      <div class="due"><dt>KEV deadline</dt><dd><strong class="crit">12 December 2026</strong></dd></div>
+      <div><dt>Public PoC</dt><dd><strong class="high">3 repos</strong></dd></div>
     </dl>
+    <p class="related">Also: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145717">CVE-2026-145717</a> (KEV, due 12 Dec), <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-52910">CVE-2026-52910</a> (KEV, due 12 Dec), <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-131530">CVE-2026-131530</a> (KEV, due 12 Dec), <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-144435">CVE-2026-144435</a> (KEV, due 23 Dec), <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-23871">CVE-2026-23871</a> (KEV, due 23 Dec)</p>
 
     <div class="story-body">
-      <div class="cols2">
-        <section><h4 class="label">What happened</h4><p>NVD describes CVE-2026-138005, an OS command injection flaw in the UPnP event handler of TRENDnet TEW-751DR firmware 1.03B01, rated CVSS 9.3. According to NVD, an attacker can trigger it remotely by manipulating the uri argument handled by the GENA notification code, and an exploit has been made public. The sources do not mention a vendor advisory or a fixed firmware release. Separate proof-of-concept tracking did not confirm public exploit code, which conflicts with the NVD wording.</p></section>
-        <section><h4 class="label">Why it matters</h4><p>This is a small-office or home wireless router. It is unlikely to be a sanctioned corporate edge device, but it may still sit at branch offices, remote-worker homes or shadow-IT locations, where a compromise could give an attacker a foothold or let them intercept traffic. The flaw is not in CISA KEV and its EPSS score is 2.1%. However, NVD&#39;s claim of a public exploit and the lack of any stated fix mean that exposed units should be treated as at risk.</p></section>
-      </div>
-      <div class="actions">
-        <h4 class="label">What to do</h4>
-        <ol class="steps"><li>Inventory any TRENDnet TEW-751DR routers in offices, branches and remote-worker setups, and confirm which firmware version each one runs.</li><li>Disable UPnP on affected routers, and make sure UPnP and the management interfaces are not reachable from the internet or from untrusted networks.</li><li>Check TRENDnet for a firmware update or support status. If no fix is available, replace the device with a supported model.</li><li>Do not let corporate devices rely on these routers without VPN-enforced connectivity, and review the routers for unexpected configuration changes such as altered DNS settings.</li></ol>
-      <div class="cols2 versions">
-        <div><div class="k">Affected</div><ul><li>TRENDnet TEW-751DR firmware 1.03B01</li></ul></div>
-        <div><div class="k">Fixed</div><span class="muted">Not stated in the sources</span></div>
-      </div>
-      </div>
+      <p class="no-writeup">No summary for this story because the model declined or its reply was unusable. The sources below have the details.</p>
     </div>
 
     <div class="sources">
       <h4 class="label">Sources</h4>
       <ul>
-        <li><span class="pub">NVD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-138005" rel="noopener noreferrer nofollow">CVE-2026-138005 (CRITICAL 9.3)</a><span class="where">nvd.nist.gov · 28 Nov</span></li>
+        <li><span class="pub">CISA Advisories</span><a href="https://www.cisa.gov/news-events/alerts/2026/12/09/cisa-adds-six-known-exploited-vulnerabilities-catalog" rel="noopener noreferrer nofollow">CISA Adds Six Known Exploited Vulnerabilities to Catalog</a><span class="where">cisa.gov · 9 Dec</span></li>
+        <li><span class="pub">CISA KEV</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-23871" rel="noopener noreferrer nofollow">CVE-2026-23871: Meta Platforms WhatsApp Improper Input Validation Vulnerability</a><span class="where">nvd.nist.gov · 9 Dec</span></li>
       </ul>
-<p class="ai-line">AI-generated summary by Claude Opus 5.5 · source support: medium</p>    </div>
+    </div>
 
+    <details class="poc">
+      <summary>Public proof-of-concept repos (8)</summary>
+      <p class="warn">Links only, not vetted. Public PoC repos are often fake or backdoored. Don't run them on a work machine.</p>
+      <ul><li><a href="https://github.com/fevar54/cve-2026-23871-detections-" rel="noopener noreferrer nofollow">fevar54/cve-2026-23871-detections-</a> <span class="muted">CVE-2026-23871 · 0 stars · created 10 Dec</span></li><li><a href="https://github.com/Dere3046/ScreenOff" rel="noopener noreferrer nofollow">Dere3046/ScreenOff</a> <span class="muted">CVE-2026-52910 · 11 stars · created 21 Jul</span></li><li><a href="https://github.com/yolkfull/cve-2026-52910-poc" rel="noopener noreferrer nofollow">yolkfull/cve-2026-52910-poc</a> <span class="muted">CVE-2026-52910 · 1 stars · created 14 Sep</span></li><li><a href="https://github.com/slabbdev/cisco-esa-cve-2026-131530" rel="noopener noreferrer nofollow">slabbdev/cisco-esa-cve-2026-131530</a> <span class="muted">CVE-2026-131530 · 0 stars · created 10 Dec</span></li><li><a href="https://github.com/AabyssZG/NemesIIS-CVE-2026-142748" rel="noopener noreferrer nofollow">AabyssZG/NemesIIS-CVE-2026-142748</a> <span class="muted">CVE-2026-142748 · 251 stars · created 9 Dec</span></li><li><a href="https://github.com/dinosn/CVE-2026-142748" rel="noopener noreferrer nofollow">dinosn/CVE-2026-142748</a> <span class="muted">CVE-2026-142748 · 179 stars · created 9 Dec</span></li><li><a href="https://github.com/cssxn/CVE-2026-142748" rel="noopener noreferrer nofollow">cssxn/CVE-2026-142748</a> <span class="muted">CVE-2026-142748 · 123 stars · created 9 Dec</span></li><li><a href="https://github.com/Sable-Research/CVE-2026-145717" rel="noopener noreferrer nofollow">Sable-Research/CVE-2026-145717</a> <span class="muted">CVE-2026-145717 · 2 stars · created 10 Dec</span></li></ul>
+    </details>
 
-    <section class="detect" aria-label="Detection">
-      <div class="detect-head">
-        <div class="t">Detection
-<span class="tag ai">AI-generated · untested</span>        </div>
-        <span class="why">Hunting only: no endpoint behavior to write a rule against</span>
-      </div>
-      <div class="tabs">
-        <input class="tab-input" type="radio" name="fmt-story-4" id="story-4-hunt" checked>
-        <label for="story-4-hunt">Hunting</label>
-        <div class="tab-panels">
-          <div class="tab-panel">
-<ol class="steps-plain"><li>Use Defender for Endpoint device discovery to find network devices reported with TRENDnet as the vendor or TEW-751DR as the model.</li><li>Cross-check asset records and branch or remote-worker network documentation for TEW-751DR units that discovery may have missed.</li><li>For each identified router, verify the firmware version and whether UPnP is enabled or exposed beyond the LAN.</li><li>Review DNS settings and outbound traffic from endpoints behind affected routers for unexpected resolvers or destinations that could indicate router tampering.</li></ol><div class="code">
-  <div class="code-bar">
-    <span class="name">Defender XDR KQL · Discovered TRENDnet TEW-751DR devices in Defender inventory</span>
-<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
-  </div>
-  <pre><code>DeviceInfo | where Timestamp &gt; ago(30d) | where Vendor has &#34;TRENDnet&#34; or Model has &#34;TEW-751DR&#34; | summarize arg_max(Timestamp, *) by DeviceId | project Timestamp, DeviceId, DeviceName, DeviceType, DeviceSubtype, Vendor, Model, OSVersion, PublicIP</code></pre>
-</div>
-<p class="conv-note receipt">On 60 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
-<div class="code">
-  <div class="code-bar">
-    <span class="name">Defender XDR KQL · Managed endpoints sending SSDP/UPnP traffic, to locate UPnP-capable gateways</span>
-<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
-  </div>
-  <pre><code>DeviceNetworkEvents | where Timestamp &gt; ago(7d) | where RemotePort == 1900 | summarize Events = count(), Devices = dcount(DeviceId) by RemoteIP | order by Devices desc</code></pre>
-</div>
-<p class="conv-note receipt">On 300 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
-          </div>
-        </div>
-      </div>
-    </section>
   </article>
   <article class="story" id="story-5" aria-labelledby="story-5-h">
     <div class="story-top">
       <div class="story-flags">
         <div class="tags">
-<span class="tag high">Public PoC</span><span class="tag info">Edge device</span>        </div>
-        <div class="priority high" title="Priority score (0-100) computed by code from exploitation, KEV, EPSS, CVSS, product reach and platform">
-          <span class="rank">No. 05</span> · Priority <b>42</b>
+<span class="tag crit-solid">Exploited</span>
+<span class="tag crit">In CISA KEV</span><span class="tag high">Public PoC</span>        </div>
+        <div class="priority crit" title="Priority score (0-100) computed by code from exploitation, KEV, EPSS, CVSS, product reach and platform">
+          <span class="rank">No. 05</span> · Priority <b>58</b>
         </div>
       </div>
-      <h3 id="story-5-h">D-Link DIR-620S 4.0.2 OS command injection (<span class="nowrap">CVE-2026-138102</span>) with reportedly public exploit</h3>
-      <p class="meta">D-Link DIR-620S · 1 source · first reported 29 November 2026</p>
+      <h3 id="story-5-h"><span class="nowrap">CVE-2026-52910</span>: Linux Kernel BPF Reuseport Race Condition Vulnerability</h3>
+      <p class="meta">1 source · first reported 9 December 2026</p>
     </div>
 
     <dl class="facts">
-      <div><dt>CVE</dt><dd><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-138102">CVE-2026-138102</a></dd></div>
-      <div><dt>CVSS</dt><dd><strong>8.6</strong> <span class="high">High</span></dd></div>
-      <div><dt>EPSS</dt><dd><strong>2.2%</strong> <span class="muted">30-day</span></dd></div>
-      <div><dt>CISA KEV</dt><dd><span class="muted">Not listed</span></dd></div>
-      <div><dt>Public PoC</dt><dd>None known</dd></div>
+      <div><dt>CVE</dt><dd><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-52910">CVE-2026-52910</a></dd></div>
+      <div><dt>CVSS</dt><dd><strong>7.8</strong> <span class="high">High</span></dd></div>
+      <div><dt>EPSS</dt><dd><strong>0.4%</strong> <span class="muted">30-day</span></dd></div>
+      <div class="due"><dt>KEV deadline</dt><dd><strong class="crit">12 December 2026</strong></dd></div>
+      <div><dt>Public PoC</dt><dd><strong class="high">2 repos</strong></dd></div>
     </dl>
 
     <div class="story-body">
-      <div class="cols2">
-        <section><h4 class="label">What happened</h4><p>NVD has published CVE-2026-138102 (CVSS 8.6, high), an OS command injection flaw in the diagnostic handler of the D-Link DIR-620S router running firmware 4.0.2. NVD says an attacker can reach the bug remotely by manipulating a parameter of the device&#39;s web management binary, and that an exploit has been publicly disclosed. The available sources disagree on that last point: NVD states an exploit is public, but automated proof-of-concept tracking has not confirmed one. No vendor advisory or fixed firmware is cited in the sources.</p></section>
-        <section><h4 class="label">Why it matters</h4><p>The DIR-620S is a consumer and small-office router, so it is most likely to appear at branch offices, in home-worker setups, or as unmanaged shadow IT, not in core infrastructure. A compromised router gives an attacker a foothold for traffic interception, a pivot point, or a botnet node. The flaw is not in the CISA KEV catalog and its EPSS score is 2.2%. Even so, router command injection bugs with public exploit details are commonly picked up by IoT botnets, so any exposed management interface should be treated as at risk.</p></section>
-      </div>
-      <div class="actions">
-        <h4 class="label">What to do</h4>
-        <ol class="steps"><li>Inventory any D-Link DIR-620S devices on corporate, branch, or remote-worker networks and confirm their firmware versions.</li><li>Block internet access to the router&#39;s web management and diagnostic interfaces, and restrict LAN-side management to trusted admin hosts.</li><li>Check D-Link&#39;s support channels for a firmware fix or end-of-life notice, and replace the device if no patch is offered.</li><li>Watch for unexpected outbound connections from affected routers, or changed DNS and admin settings on them, as signs of compromise.</li></ol>
-      <div class="cols2 versions">
-        <div><div class="k">Affected</div><ul><li>D-Link DIR-620S 4.0.2</li></ul></div>
-        <div><div class="k">Fixed</div><span class="muted">Not stated in the sources</span></div>
-      </div>
-      </div>
+      <p class="no-writeup">No summary for this story because the model declined or its reply was unusable. The sources below have the details.</p>
     </div>
 
     <div class="sources">
       <h4 class="label">Sources</h4>
       <ul>
-        <li><span class="pub">NVD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-138102" rel="noopener noreferrer nofollow">CVE-2026-138102 (HIGH 8.6)</a><span class="where">nvd.nist.gov · 29 Nov</span></li>
+        <li><span class="pub">CISA KEV</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-52910" rel="noopener noreferrer nofollow">CVE-2026-52910: Linux Kernel BPF Reuseport Race Condition Vulnerability</a><span class="where">nvd.nist.gov · 9 Dec</span></li>
       </ul>
-<p class="ai-line">AI-generated summary by Claude Opus 5.5 · source support: medium</p>    </div>
+    </div>
 
+    <details class="poc">
+      <summary>Public proof-of-concept repos (2)</summary>
+      <p class="warn">Links only, not vetted. Public PoC repos are often fake or backdoored. Don't run them on a work machine.</p>
+      <ul><li><a href="https://github.com/Dere3046/ScreenOff" rel="noopener noreferrer nofollow">Dere3046/ScreenOff</a> <span class="muted">CVE-2026-52910 · 11 stars · created 21 Jul</span></li><li><a href="https://github.com/yolkfull/cve-2026-52910-poc" rel="noopener noreferrer nofollow">yolkfull/cve-2026-52910-poc</a> <span class="muted">CVE-2026-52910 · 1 stars · created 14 Sep</span></li></ul>
+    </details>
 
-    <section class="detect" aria-label="Detection">
-      <div class="detect-head">
-        <div class="t">Detection
-<span class="tag ai">AI-generated · untested</span>        </div>
-        <span class="why">Hunting only: no endpoint behavior to write a rule against</span>
-      </div>
-      <div class="tabs">
-        <input class="tab-input" type="radio" name="fmt-story-5" id="story-5-hunt" checked>
-        <label for="story-5-hunt">Hunting</label>
-        <div class="tab-panels">
-          <div class="tab-panel">
-<ol class="steps-plain"><li>Use Defender for Endpoint device discovery to list network devices whose vendor or model points to a D-Link DIR-620S.</li><li>Cross-check the results with the asset inventory and DHCP or ARP data from branch sites, which may show routers that discovery missed.</li><li>Check whether Defender Vulnerability Management maps CVE-2026-138102 to any discovered device.</li><li>From perimeter firewall logs, confirm that no internet source can reach the management interface of any identified router.</li><li>For any device that was exposed, review whether its DNS settings, admin accounts, or outbound traffic patterns changed recently.</li></ol><div class="code">
-  <div class="code-bar">
-    <span class="name">Defender XDR KQL · Discovered D-Link network devices that may be DIR-620S routers</span>
-<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
-  </div>
-  <pre><code>DeviceInfo | where Timestamp &gt; ago(30d) | where Vendor has &#34;D-Link&#34; or Model has &#34;DIR-620&#34; | summarize arg_max(Timestamp, *) by DeviceId | project Timestamp, DeviceId, DeviceName, DeviceType, DeviceCategory, Vendor, Model, OSVersion</code></pre>
-</div>
-<p class="conv-note receipt">On 60 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
-<div class="code">
-  <div class="code-bar">
-    <span class="name">Defender XDR KQL · Devices mapped to CVE-2026-138102 by Defender Vulnerability Management</span>
-<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
-  </div>
-  <pre><code>DeviceTvmSoftwareVulnerabilities | where CveId == &#34;CVE-2026-138102&#34; | project DeviceId, DeviceName, OSPlatform, SoftwareVendor, SoftwareName, SoftwareVersion, VulnerabilitySeverityLevel</code></pre>
-</div>
-<p class="conv-note receipt">The synthetic baseline has no data for its tables. Not tested on real attack data.</p>
-          </div>
+  </article>
+  <article class="story" id="story-6" aria-labelledby="story-6-h">
+    <div class="story-top">
+      <div class="story-flags">
+        <div class="tags">
+<span class="tag crit-solid">Exploited</span>
+<span class="tag crit">In CISA KEV</span>        </div>
+        <div class="priority crit" title="Priority score (0-100) computed by code from exploitation, KEV, EPSS, CVSS, product reach and platform">
+          <span class="rank">No. 06</span> · Priority <b>58</b>
         </div>
       </div>
-    </section>
+      <h3 id="story-6-h"><span class="nowrap">CVE-2026-144435</span>: F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability</h3>
+      <p class="meta">1 source · first reported 9 December 2026</p>
+    </div>
+
+    <dl class="facts">
+      <div><dt>CVE</dt><dd><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-144435">CVE-2026-144435</a></dd></div>
+      <div><dt>CVSS</dt><dd><strong>8.5</strong> <span class="high">High</span></dd></div>
+      <div><dt>EPSS</dt><dd><strong>2.5%</strong> <span class="muted">30-day</span></dd></div>
+      <div class="due"><dt>KEV deadline</dt><dd><strong class="crit">23 December 2026</strong></dd></div>
+      <div><dt>Public PoC</dt><dd>None known</dd></div>
+    </dl>
+
+    <div class="story-body">
+      <p class="no-writeup">No summary for this story because the model declined or its reply was unusable. The sources below have the details.</p>
+    </div>
+
+    <div class="sources">
+      <h4 class="label">Sources</h4>
+      <ul>
+        <li><span class="pub">CISA KEV</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-144435" rel="noopener noreferrer nofollow">CVE-2026-144435: F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability</a><span class="where">nvd.nist.gov · 9 Dec</span></li>
+      </ul>
+    </div>
+
+
+  </article>
+  <article class="story" id="story-7" aria-labelledby="story-7-h">
+    <div class="story-top">
+      <div class="story-flags">
+        <div class="tags">
+<span class="tag crit-solid">Exploited</span>
+<span class="tag crit">In CISA KEV</span><span class="tag high">Public PoC</span>        </div>
+        <div class="priority crit" title="Priority score (0-100) computed by code from exploitation, KEV, EPSS, CVSS, product reach and platform">
+          <span class="rank">No. 07</span> · Priority <b>58</b>
+        </div>
+      </div>
+      <h3 id="story-7-h"><span class="nowrap">CVE-2026-131530</span>: Cisco Secure Email Gateway Improper Neutralization of Directives in Dynamically Evaluated Code Vulnerab</h3>
+      <p class="meta">1 source · first reported 9 December 2026</p>
+    </div>
+
+    <dl class="facts">
+      <div><dt>CVE</dt><dd><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-131530">CVE-2026-131530</a></dd></div>
+      <div><dt>CVSS</dt><dd><strong>6.5</strong> <span class="">Medium</span></dd></div>
+      <div><dt>EPSS</dt><dd><strong>2.4%</strong> <span class="muted">30-day</span></dd></div>
+      <div class="due"><dt>KEV deadline</dt><dd><strong class="crit">12 December 2026</strong></dd></div>
+      <div><dt>Public PoC</dt><dd><strong class="high">1 repo</strong></dd></div>
+    </dl>
+
+    <div class="story-body">
+      <p class="no-writeup">No summary for this story because the model declined or its reply was unusable. The sources below have the details.</p>
+    </div>
+
+    <div class="sources">
+      <h4 class="label">Sources</h4>
+      <ul>
+        <li><span class="pub">CISA KEV</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-131530" rel="noopener noreferrer nofollow">CVE-2026-131530: Cisco Secure Email Gateway Improper Neutralization of Directives in Dynamically Evaluated Code Vulnerability</a><span class="where">nvd.nist.gov · 9 Dec</span></li>
+      </ul>
+    </div>
+
+    <details class="poc">
+      <summary>Public proof-of-concept repos (1)</summary>
+      <p class="warn">Links only, not vetted. Public PoC repos are often fake or backdoored. Don't run them on a work machine.</p>
+      <ul><li><a href="https://github.com/slabbdev/cisco-esa-cve-2026-131530" rel="noopener noreferrer nofollow">slabbdev/cisco-esa-cve-2026-131530</a> <span class="muted">CVE-2026-131530 · 0 stars · created 10 Dec</span></li></ul>
+    </details>
+
+  </article>
+  <article class="story" id="story-8" aria-labelledby="story-8-h">
+    <div class="story-top">
+      <div class="story-flags">
+        <div class="tags">
+<span class="tag info">Edge device</span>        </div>
+        <div class="priority watch" title="Priority score (0-100) computed by code from exploitation, KEV, EPSS, CVSS, product reach and platform">
+          <span class="rank">No. 08</span> · Priority <b>41</b>
+        </div>
+      </div>
+      <h3 id="story-8-h">Threat Hunting With Cloudflare&#39;s GraphQL Analytics API, (Wed, Dec 9th)</h3>
+      <p class="meta">1 source · first reported 9 December 2026</p>
+    </div>
+
+
+    <div class="story-body">
+      <p class="no-writeup">No summary for this story because the model declined or its reply was unusable. The sources below have the details.</p>
+    </div>
+
+    <div class="sources">
+      <h4 class="label">Sources</h4>
+      <ul>
+        <li><span class="pub">SANS ISC</span><a href="https://isc.sans.edu/diary/rss/33594" rel="noopener noreferrer nofollow">Threat Hunting With Cloudflare&#39;s GraphQL Analytics API, (Wed, Dec 9th)</a><span class="where">isc.sans.edu · 9 Dec</span></li>
+      </ul>
+    </div>
+
+
+  </article>
+  <article class="story" id="story-9" aria-labelledby="story-9-h">
+    <div class="story-top">
+      <div class="story-flags">
+        <div class="tags">
+<span class="tag info">M365 / Entra</span>        </div>
+        <div class="priority watch" title="Priority score (0-100) computed by code from exploitation, KEV, EPSS, CVSS, product reach and platform">
+          <span class="rank">No. 09</span> · Priority <b>41</b>
+        </div>
+      </div>
+      <h3 id="story-9-h">Drupal Webshell Attack Builds a Microsoft 365 Phishing Page</h3>
+      <p class="meta">1 source · first reported 9 December 2026</p>
+    </div>
+
+
+    <div class="story-body">
+      <p class="no-writeup">No summary for this story because the model declined or its reply was unusable. The sources below have the details.</p>
+    </div>
+
+    <div class="sources">
+      <h4 class="label">Sources</h4>
+      <ul>
+        <li><span class="pub">Huntress</span><a href="https://www.huntress.com/blog/drupal-webshell-attack" rel="noopener noreferrer nofollow">Drupal Webshell Attack Builds a Microsoft 365 Phishing Page</a><span class="where">huntress.com · 9 Dec</span></li>
+      </ul>
+    </div>
+
+
+  </article>
+  <article class="story" id="story-10" aria-labelledby="story-10-h">
+    <div class="story-top">
+      <div class="story-flags">
+        <div class="tags">
+<span class="tag info">Windows</span>        </div>
+        <div class="priority watch" title="Priority score (0-100) computed by code from exploitation, KEV, EPSS, CVSS, product reach and platform">
+          <span class="rank">No. 10</span> · Priority <b>41</b>
+        </div>
+      </div>
+      <h3 id="story-10-h"><span class="nowrap">CVE-2026-122215</span> Windows Cryptographic Services Remote Code Execution Vulnerability</h3>
+      <p class="meta">1 source · first reported 9 December 2026</p>
+    </div>
+
+    <dl class="facts">
+      <div><dt>CVE</dt><dd><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-122215">CVE-2026-122215</a></dd></div>
+      <div><dt>CVSS</dt><dd><strong>8.2</strong> <span class="high">High</span></dd></div>
+      <div><dt>EPSS</dt><dd><strong>0.7%</strong> <span class="muted">30-day</span></dd></div>
+      <div><dt>CISA KEV</dt><dd><span class="muted">Not listed</span></dd></div>
+      <div><dt>Public PoC</dt><dd>None known</dd></div>
+    </dl>
+
+    <div class="story-body">
+      <p class="no-writeup">No summary for this story because the model declined or its reply was unusable. The sources below have the details.</p>
+    </div>
+
+    <div class="sources">
+      <h4 class="label">Sources</h4>
+      <ul>
+        <li><span class="pub">MSRC Security Update Guide</span><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122215" rel="noopener noreferrer nofollow">CVE-2026-122215 Windows Cryptographic Services Remote Code Execution Vulnerability</a><span class="where">msrc.microsoft.com · 9 Dec</span></li>
+      </ul>
+    </div>
+
+
   </article>
 
   <section class="block" id="kev" aria-labelledby="h-kev">
-    <div class="section-head"><h2 id="h-kev">New CISA KEV entries</h2></div>
-    <p class="muted">CISA added no KEV entries in this window.</p>
+    <div class="section-head"><h2 id="h-kev">New CISA KEV entries</h2><span>Added 9 December 2026</span></div>
+    <div class="table-box">
+      <table class="tbl">
+        <thead><tr><th scope="col">CVE</th><th scope="col">Vendor / product</th><th scope="col">Vulnerability</th><th scope="col">Deadline</th><th scope="col">Ransomware use</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="cve nowrap"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-52910">CVE-2026-52910</a></td>
+            <td>Linux Kernel</td>
+            <td>Linux Kernel BPF Reuseport Race Condition Vulnerability</td>
+            <td class="nowrap"><strong class="due-soon">12 December 2026</strong><div class="sub">3 days after listing</div></td>
+            <td>Unknown</td>
+          </tr>
+          <tr>
+            <td class="cve nowrap"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748">CVE-2026-142748</a></td>
+            <td>Microsoft .NET Framework</td>
+            <td>Microsoft .NET Framework Code Injection Vulnerability</td>
+            <td class="nowrap"><strong class="due-soon">12 December 2026</strong><div class="sub">3 days after listing</div></td>
+            <td>Known</td>
+          </tr>
+          <tr>
+            <td class="cve nowrap"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145717">CVE-2026-145717</a></td>
+            <td>F5 BIG-IP APM</td>
+            <td>F5 BIG-IP APM Improper Neutralization of Directives in Dynamically Evaluated Code (&#39;Eval Injection&#39;) Vulnerability</td>
+            <td class="nowrap"><strong class="due-soon">12 December 2026</strong><div class="sub">3 days after listing</div></td>
+            <td>Unknown</td>
+          </tr>
+          <tr>
+            <td class="cve nowrap"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-131530">CVE-2026-131530</a></td>
+            <td>Cisco Secure Email Gateway</td>
+            <td>Cisco Secure Email Gateway Improper Neutralization of Directives in Dynamically Evaluated Code Vulnerability</td>
+            <td class="nowrap"><strong class="due-soon">12 December 2026</strong><div class="sub">3 days after listing</div></td>
+            <td>Unknown</td>
+          </tr>
+          <tr>
+            <td class="cve nowrap"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-23871">CVE-2026-23871</a></td>
+            <td>Meta Platforms WhatsApp</td>
+            <td>Meta Platforms WhatsApp Improper Input Validation Vulnerability</td>
+            <td class="nowrap"><strong class="">23 December 2026</strong><div class="sub">14 days after listing</div></td>
+            <td>Unknown</td>
+          </tr>
+          <tr>
+            <td class="cve nowrap"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-144435">CVE-2026-144435</a></td>
+            <td>F5 AI Guardrails and Red Team</td>
+            <td>F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability</td>
+            <td class="nowrap"><strong class="">23 December 2026</strong><div class="sub">14 days after listing</div></td>
+            <td>Unknown</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">From the <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV catalog</a>. Deadlines bind US federal civilian agencies; treat them as the latest you should act.</p>
   </section>
 
   <section class="block" id="signals" aria-labelledby="h-signals">
@@ -494,31 +492,33 @@ level: high
     <p class="muted">No CVE crossed the threshold in this window.</p>
   </section>
 
-  <section class="block explainer" id="explainer" aria-labelledby="h-explainer">
-    <div class="section-head"><h2 id="h-explainer">Explainer</h2><span>Background, not news</span></div>
-    <h3>Trojanized installers from official download channels</h3>
-    <p class="dek">A trojanized installer is a legitimate program&#39;s setup file that an attacker has modified or replaced to carry malware, then served from the vendor&#39;s own website or update channel so it inherits the vendor&#39;s trust.</p>
-<p class="why-today"><strong>Why today.</strong> The official download channels for the Windows utilities Q-Dir and DesktopOK were reportedly compromised to serve installers carrying a Python-based remote access trojan. Telling users to download only from the official site would not have protected them. See <a href="#story-1">story 1</a>.</p>    <div class="ex-body">
-<h4>How a download channel gets compromised</h4><p>The attacker does not need to touch the vendor&#39;s source code. It is enough to gain write access to wherever the installer is hosted: the web server, a content delivery or file-hosting account, the CMS that holds the download links, or the DNS and hosting accounts behind the site. The attacker then swaps the genuine file for a modified one or points the download link at an attacker-hosted copy.</p><p>The modified installer usually still installs the real application, so the user sees nothing unusual. Alongside it, the installer drops and launches a second payload. Because users and admins often fetch small freeware utilities directly from the author&#39;s site, one compromised page can reach many machines, including administrators&#39; workstations.</p><h4>Why the usual trust checks fall short</h4><p>Rules like download from the official site and check the hash both assume the official site is honest. If checksums are published on the same compromised page, the attacker can update them to match the malicious file.</p><p>Authenticode code signing is a stronger check. If a signed installer is altered, its signature no longer validates. That protection only works if the vendor signs its releases consistently and defenders actually check the signer. Many small freeware tools are unsigned, and an unsigned malicious installer looks no different from an unsigned genuine one. Signing also proves nothing when the attacker has stolen the signing key or compromised the build system itself, which is a different and rarer scenario.</p><h4>What a Python-based payload looks like in telemetry</h4><p>Python malware on Windows usually arrives in one of two forms. The first is a bundled interpreter, such as python.exe or pythonw.exe with a pythonXY.dll and a set of scripts, dropped into a user-writable folder like AppData or ProgramData. The second is a single executable built with a packager such as PyInstaller, which unpacks its runtime into a temporary folder at launch. pythonw.exe runs without a console window, which is why attackers like it.</p><p>In Defender XDR, the useful pattern is an installer process (for example, a setup or utility executable just written by a browser) spawning a Python interpreter, or writing one to disk, outside any standard install path. That interpreter then makes outbound network connections and creates persistence, typically a Run key or a scheduled task. Join DeviceProcessEvents, DeviceFileEvents, DeviceRegistryEvents and DeviceNetworkEvents on the device and time window. Use DeviceFileCertificateInfo to see whether the installer was signed and by whom.</p><h4>Reducing exposure</h4><p>The most effective control is to stop users from installing whatever they download. Deliver software from an internal catalog or package manager where an administrator has vetted each version and recorded its hash, and enforce this with App Control for Business (WDAC) or AppLocker so unapproved binaries and stray interpreters cannot run.</p><p>Where that is not practical, the Attack Surface Reduction rule that blocks executables unless they meet prevalence, age or trusted-list criteria helps against freshly modified installers, because a tampered file is new and rare even when the product name is familiar. When a compromise like this is disclosed, scope it by product and download date. Treat any host that installed the affected software in that window as possibly compromised, not just possibly vulnerable.</p>    </div>
-    <div class="actions">
-      <h4 class="label">For defenders</h4>
-      <ol class="steps"><li>Hunt for Q-Dir and DesktopOK installers or binaries in DeviceFileEvents and DeviceProcessEvents. On those hosts, look for pythonw.exe or python.exe running from AppData, ProgramData or Temp, with outbound connections or new Run keys and scheduled tasks.</li><li>Build a standing detection for Python interpreters launched from user-writable paths on endpoints where Python is not a sanctioned tool, and baseline the legitimate exceptions.</li><li>Check DeviceFileCertificateInfo for the signing status of utilities your users commonly download. Flag unsigned or unexpectedly re-signed installers for software that is normally signed.</li><li>Enable the ASR rule that blocks executables unless they meet prevalence, age or trusted-list criteria, in audit mode first, to catch freshly tampered installers of familiar tools.</li><li>Move frequently requested freeware into an internal catalog with pinned hashes, and enforce App Control for Business or AppLocker so ad hoc downloads cannot execute.</li></ol>
-    </div>
-    <p class="ai-line">AI-generated explainer by Claude Opus 5.5 · from the model's background knowledge, not today's sources · check vendor documentation before acting on it</p>
-  </section>
 
 
   <section class="block" id="radar" aria-labelledby="h-radar">
     <div class="section-head"><h2 id="h-radar">Also on the radar</h2><span>Lower-ranked, links only</span></div>
     <ul class="radar">
-      <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-138294" rel="noopener noreferrer nofollow">GPAC httpout path traversal CVE-2026-138294 allows unauthenticated file reads</a><span class="where">NVD · CVE-2026-138294</span></li>
+      <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-147671" rel="noopener noreferrer nofollow">CVE-2026-147671 (HIGH 8.7)</a><span class="where">NVD · CVE-2026-147671</span></li>
+      <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-148486" rel="noopener noreferrer nofollow">CVE-2026-148486 (CRITICAL 9.3)</a><span class="where">NVD · CVE-2026-148486</span></li>
+      <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-147791" rel="noopener noreferrer nofollow">CVE-2026-147791 (CRITICAL 9.3)</a><span class="where">NVD · CVE-2026-147791</span></li>
+      <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-147792" rel="noopener noreferrer nofollow">CVE-2026-147792 (CRITICAL 9.3)</a><span class="where">NVD · CVE-2026-147792</span></li>
+      <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-149132" rel="noopener noreferrer nofollow">CVE-2026-149132 (CRITICAL 9.3)</a><span class="where">NVD · CVE-2026-149132</span></li>
+      <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-147652" rel="noopener noreferrer nofollow">CVE-2026-147652 (CRITICAL 9.2)</a><span class="where">NVD · CVE-2026-147652</span></li>
+      <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-149030" rel="noopener noreferrer nofollow">CVE-2026-149030 (CRITICAL 9.2)</a><span class="where">NVD · CVE-2026-149030</span></li>
+      <li><a href="https://www.bleepingcomputer.com/news/security/hashicorp-confirms-terraform-cloud-breach-suspends-services/" rel="noopener noreferrer nofollow">HashiCorp confirms Terraform cloud breach, suspends services</a><span class="where">BleepingComputer</span></li>
+      <li><a href="https://unit42.paloaltonetworks.com/agentic-ai-healthcare-landscape/" rel="noopener noreferrer nofollow">How Agentic AI Is Changing the Healthcare Cyberthreat Landscape</a><span class="where">Unit 42</span></li>
+      <li><a href="https://www.huntress.com/blog/cmmc-change-control" rel="noopener noreferrer nofollow">CMMC Change Control: Block Attacks Without Delay | Huntress</a><span class="where">Huntress</span></li>
+      <li><a href="https://www.huntress.com/blog/deepfake-fraud-statistics" rel="noopener noreferrer nofollow">43 Deepfake Fraud Statistics for 2027: Fake Faces, Real Fraud | Huntress</a><span class="where">Huntress</span></li>
+      <li><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-136558" rel="noopener noreferrer nofollow">CVE-2026-136558 Microsoft Azure Kubernetes Service Elevation of Privilege Vulnerability</a><span class="where">MSRC Security Update Guide · CVE-2026-136558</span></li>
+      <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-147537" rel="noopener noreferrer nofollow">CVE-2026-147537 (MEDIUM 5.5)</a><span class="where">NVD · CVE-2026-147537</span></li>
+      <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-147543" rel="noopener noreferrer nofollow">CVE-2026-147543 (MEDIUM 6.9)</a><span class="where">NVD · CVE-2026-147543</span></li>
+      <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-147657" rel="noopener noreferrer nofollow">CVE-2026-147657 (HIGH 8.7)</a><span class="where">NVD · CVE-2026-147657</span></li>
     </ul>
   </section>
 
   <details class="status">
     <summary>Collection status: 21 of 22 sources returned data</summary>
-    <ul><li><span class="">BleepingComputer</span> <span class="muted">ok 2</span></li><li><span class="">Bluesky</span> <span class="muted">ok 0</span></li><li><span class="">CISA Advisories</span> <span class="muted">ok 0</span></li><li><span class="">CISA KEV</span> <span class="muted">ok 0</span></li><li><span class="">Cisco Talos</span> <span class="muted">ok 0</span></li><li><span class="">EPSS</span> <span class="muted">ok 49</span></li><li><span class="">Hacker News</span> <span class="muted">ok 1</span></li><li><span class="">Huntress</span> <span class="muted">ok 0</span></li><li><span class="">Krebs on Security</span> <span class="muted">ok 0</span></li><li><span class="">Mastodon</span> <span class="muted">ok 23</span></li><li><span class="">Microsoft Security Blog</span> <span class="muted">ok 0</span></li><li><span class="">MSRC Security Update Guide</span> <span class="muted">ok 0</span></li><li><span class="">NVD</span> <span class="muted">ok 28</span></li><li><span class="bad">r/netsec</span> <span class="muted">error FetchError: 404 https://www.reddit.com/r/netsec/new/.rss</span></li><li><span class="">Rapid7</span> <span class="muted">ok 0</span></li><li><span class="">SANS ISC</span> <span class="muted">ok 0</span></li><li><span class="">SecurityWeek</span> <span class="muted">ok 0</span></li><li><span class="">SigmaHQ new rules</span> <span class="muted">ok 0</span></li><li><span class="">The DFIR Report</span> <span class="muted">ok 0</span></li><li><span class="">The Record</span> <span class="muted">ok 0</span></li><li><span class="">Unit 42</span> <span class="muted">ok 0</span></li><li><span class="">watchTowr Labs</span> <span class="muted">ok 0</span></li></ul>
-    <p>Data for this edition: <a href="editions/2026-11-29/edition.json">edition.json</a>. KQL parser: available.</p>
+    <ul><li><span class="">BleepingComputer</span> <span class="muted">ok 1</span></li><li><span class="">Bluesky</span> <span class="muted">ok 0</span></li><li><span class="">CISA Advisories</span> <span class="muted">ok 1</span></li><li><span class="">CISA KEV</span> <span class="muted">ok 6</span></li><li><span class="">Cisco Talos</span> <span class="muted">ok 1</span></li><li><span class="">EPSS</span> <span class="muted">ok 71</span></li><li><span class="">Hacker News</span> <span class="muted">ok 19</span></li><li><span class="">Huntress</span> <span class="muted">ok 3</span></li><li><span class="">Krebs on Security</span> <span class="muted">ok 0</span></li><li><span class="">Mastodon</span> <span class="muted">ok 0</span></li><li><span class="">Microsoft Security Blog</span> <span class="muted">ok 0</span></li><li><span class="">MSRC Security Update Guide</span> <span class="muted">ok 3</span></li><li><span class="">NVD</span> <span class="muted">ok 46</span></li><li><span class="bad">r/netsec</span> <span class="muted">error FetchError: 404 https://www.reddit.com/r/netsec/new/.rss</span></li><li><span class="">Rapid7</span> <span class="muted">ok 1</span></li><li><span class="">SANS ISC</span> <span class="muted">ok 2</span></li><li><span class="">SecurityWeek</span> <span class="muted">ok 0</span></li><li><span class="">SigmaHQ new rules</span> <span class="muted">ok 0</span></li><li><span class="">The DFIR Report</span> <span class="muted">ok 0</span></li><li><span class="">The Record</span> <span class="muted">ok 0</span></li><li><span class="">Unit 42</span> <span class="muted">ok 1</span></li><li><span class="">watchTowr Labs</span> <span class="muted">ok 0</span></li></ul>
+    <p>Data for this edition: <a href="editions/2026-12-10/edition.json">edition.json</a>. KQL parser: available.</p>
   </details>
 </main>
 
@@ -526,19 +526,30 @@ level: high
   <section class="panel also">
     <h2>Also today</h2>
     <ol class="toc">
-      <li><b class="num crit">2</b><span><span class="tier crit">Exploited</span><a href="#story-2">College Board confirms data breach after students report unexpected password changes</a></span></li>
-      <li><b class="num high">3</b><span><span class="tier high">High risk · PoC</span><a href="#story-3">Tenda AC10U router flaws allow remote command injection and unauthenticated telnet enablement</a></span></li>
-      <li><b class="num high">4</b><span><span class="tier high">High risk · PoC</span><a href="#story-4">TRENDnet TEW-751DR router flaw <span class="nowrap">CVE-2026-138005</span> allows remote OS command injection via UPnP</a></span></li>
-      <li><b class="num high">5</b><span><span class="tier high">High risk · PoC</span><a href="#story-5">D-Link DIR-620S 4.0.2 OS command injection (<span class="nowrap">CVE-2026-138102</span>) with reportedly public exploit</a></span></li>
+      <li><b class="num crit">2</b><span><span class="tier crit">Exploited · KEV · PoC</span><a href="#story-2"><span class="nowrap">CVE-2026-142748</span>: Microsoft .NET Framework Code Injection Vulnerability</a><span class="toc-warn"><b>6 public PoC repos.</b> Links only, not vetted. Public PoC repos are often fake or backdoored. Don't run them on a work machine.</span></span></li>
+      <li><b class="num crit">3</b><span><span class="tier crit">Exploited · KEV · PoC</span><a href="#story-3"><span class="nowrap">CVE-2026-0342</span> (HIGH 8.3)</a><span class="toc-warn"><b>1 public PoC repo.</b> Links only, not vetted. Public PoC repos are often fake or backdoored. Don't run them on a work machine.</span></span></li>
+      <li><b class="num crit">4</b><span><span class="tier crit">Exploited · KEV · PoC</span><a href="#story-4"><span class="nowrap">CVE-2026-23871</span>: Meta Platforms WhatsApp Improper Input Validation Vulnerability</a><span class="toc-warn"><b>8 public PoC repos.</b> Links only, not vetted. Public PoC repos are often fake or backdoored. Don't run them on a work machine.</span></span></li>
+      <li><b class="num crit">5</b><span><span class="tier crit">Exploited · KEV · PoC</span><a href="#story-5"><span class="nowrap">CVE-2026-52910</span>: Linux Kernel BPF Reuseport Race Condition Vulnerability</a><span class="toc-warn"><b>2 public PoC repos.</b> Links only, not vetted. Public PoC repos are often fake or backdoored. Don't run them on a work machine.</span></span></li>
+      <li><b class="num crit">6</b><span><span class="tier crit">Exploited · KEV</span><a href="#story-6"><span class="nowrap">CVE-2026-144435</span>: F5 AI Guardrails and Red Team Server-Side Request Forgery Vulnerability</a></span></li>
+      <li><b class="num crit">7</b><span><span class="tier crit">Exploited · KEV · PoC</span><a href="#story-7"><span class="nowrap">CVE-2026-131530</span>: Cisco Secure Email Gateway Improper Neutralization of Directives in Dynamically Evaluated Code Vulnerab</a><span class="toc-warn"><b>1 public PoC repo.</b> Links only, not vetted. Public PoC repos are often fake or backdoored. Don't run them on a work machine.</span></span></li>
+      <li><b class="num watch">8</b><span><span class="tier watch">Watch</span><a href="#story-8">Threat Hunting With Cloudflare&#39;s GraphQL Analytics API, (Wed, Dec 9th)</a></span></li>
+      <li><b class="num watch">9</b><span><span class="tier watch">Watch</span><a href="#story-9">Drupal Webshell Attack Builds a Microsoft 365 Phishing Page</a></span></li>
+      <li><b class="num watch">10</b><span><span class="tier watch">Watch</span><a href="#story-10"><span class="nowrap">CVE-2026-122215</span> Windows Cryptographic Services Remote Code Execution Vulnerability</a></span></li>
     </ol>
   </section>
-  <section class="panel learn">
-    <h2>Also in this edition</h2>
-<p><span class="k">Explainer</span><a href="#explainer">Trojanized installers from official download channels</a></p>  </section>
+  <section class="panel kev">
+    <h2>KEV deadlines</h2>
+    <div class="kv"><a href="#kev">CVE-2026-52910</a><span class="due"><b class="crit">Due 12 Dec</b><small>3 days after listing</small></span></div>
+    <div class="kv"><a href="#kev">CVE-2026-142748</a><span class="due"><b class="crit">Due 12 Dec</b><small>3 days after listing</small></span></div>
+    <div class="kv"><a href="#kev">CVE-2026-145717</a><span class="due"><b class="crit">Due 12 Dec</b><small>3 days after listing</small></span></div>
+    <div class="kv"><a href="#kev">CVE-2026-131530</a><span class="due"><b class="crit">Due 12 Dec</b><small>3 days after listing</small></span></div>
+    <div class="kv"><a href="#kev">CVE-2026-23871</a><span class="due"><b class="">Due 23 Dec</b><small>14 days after listing</small></span></div>
+    <div class="kv"><a href="#kev">CVE-2026-144435</a><span class="due"><b class="">Due 23 Dec</b><small>14 days after listing</small></span></div>
+  </section>
   <section class="panel">
     <h2>Collection</h2>
     <div class="meter"><svg class="bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="6" rx="3"/><rect class="fill" width="95" height="6" rx="3"/></svg><span class="mono">21/22</span></div>
-    <p>No data from r/netsec. 54 items collected.</p>
+    <p>No data from r/netsec. 84 items collected.</p>
   </section>
   <section class="panel follow">
     <h2>Follow the brief</h2>
@@ -547,7 +558,7 @@ level: high
   </section>
   <nav class="panel" aria-label="Other editions">
     <h2>Other editions</h2>
-<div class="kv"><span>Older</span><a href="editions/2026-11-28/">28 November 2026</a></div>  </nav>
+<div class="kv"><span>Older</span><a href="editions/2026-11-29/">29 November 2026</a></div>  </nav>
 </aside>
 </div>
 </div>
