@@ -1,0 +1,432 @@
+{
+ "schema": 1,
+ "date": "2026-12-20",
+ "generated_at": "2026-12-20T15:39:09Z",
+ "generator": "intel-brief 0.1.0",
+ "models": {
+  "triage": "claude-haiku-5-5",
+  "writeup": "claude-opus-5-5",
+  "triage_method": "fallback"
+ },
+ "window": {
+  "since": "2026-12-19T05:00:00+00:00",
+  "until": "2026-12-20T05:00:00+00:00"
+ },
+ "stories": [
+  {
+   "id": "story-1",
+   "rank": 1,
+   "score": 58,
+   "factors": {
+    "exploitation": 40,
+    "prevalence": 8,
+    "platform": 0,
+    "new_kev": 0,
+    "epss": 10,
+    "cvss": 0,
+    "sources": 0,
+    "chatter": 0,
+    "in_kev": true,
+    "epss_max": 1.0,
+    "cvss_max": 0
+   },
+   "title": "PHP Memory Corruption Log - Potential PHP2Shell Indicators",
+   "labels": {
+    "category": "vulnerability",
+    "exploitation": "confirmed_in_wild",
+    "prevalence": "unknown",
+    "platform": "other",
+    "vendor": "",
+    "product": ""
+   },
+   "cves": [
+    {
+     "id": "CVE-2026-109618",
+     "cvss": 9.2,
+     "severity": "CRITICAL",
+     "products": [
+      "php php",
+      "siemens ruggedcom ape1808 firmware",
+      "paloaltonetworks pan-os",
+      "paloaltonetworks panorama virtual appliance",
+      "siemens blueplanet 360 nx3 m6 wm od iisx firmware"
+     ],
+     "epss": 0.99999,
+     "percentile": 0.99999,
+     "in_kev": true,
+     "kev_due": null,
+     "poc": [
+      {
+       "url": "https://github.com/ikow/php2shell-poc",
+       "name": "ikow/php2shell-poc",
+       "stars": 2003,
+       "created": "2026-10-21"
+      },
+      {
+       "url": "https://github.com/eness/php2shell-CVE-2026-109618-CVE-2026-109619-PoC",
+       "name": "eness/php2shell-CVE-2026-109618-CVE-2026-109619-PoC",
+       "stars": 1098,
+       "created": "2026-10-21"
+      },
+      {
+       "url": "https://github.com/assetnote/php2shell-scanner",
+       "name": "assetnote/php2shell-scanner",
+       "stars": 1031,
+       "created": "2026-10-22"
+      }
+     ],
+     "sigmahq_rules": 2
+    },
+    {
+     "id": "CVE-2026-109619",
+     "cvss": 9.2,
+     "severity": "CRITICAL",
+     "products": [
+      "php php",
+      "siemens ruggedcom ape1808 firmware",
+      "paloaltonetworks pan-os",
+      "paloaltonetworks panorama virtual appliance",
+      "siemens amis ts"
+     ],
+     "epss": 0.99999,
+     "percentile": 0.99999,
+     "in_kev": true,
+     "kev_due": null,
+     "poc": [
+      {
+       "url": "https://github.com/aarsaputra/php2shell",
+       "name": "aarsaputra/php2shell",
+       "stars": 160,
+       "created": "2026-10-23"
+      },
+      {
+       "url": "https://github.com/unlimit0118/CVE-2026-109619-php2shell-poc",
+       "name": "unlimit0118/CVE-2026-109619-php2shell-poc",
+       "stars": 6,
+       "created": "2026-10-21"
+      },
+      {
+       "url": "https://github.com/cozybear-dev/cve-2026-109619",
+       "name": "cozybear-dev/cve-2026-109619",
+       "stars": 4,
+       "created": "2026-10-21"
+      }
+     ],
+     "sigmahq_rules": 2
+    }
+   ],
+   "writeup_status": "refused_or_failed",
+   "writeup": null,
+   "sources": [
+    {
+     "title": "PHP Memory Corruption Log - Potential PHP2Shell Indicators",
+     "url": "https://github.com/SigmaHQ/sigma/blob/master/rules-emerging-threats/2026/Exploits/php2shell/web_error_php_exploit_php2shell_indicators.yml",
+     "source": "SigmaHQ",
+     "kind": "sigma",
+     "published": "2026-12-19T18:20:32+05:45"
+    }
+   ],
+   "detection": {
+    "type": "none",
+    "sigma": {
+     "origin": "sigmahq",
+     "title": "Apache Worker Child Segmentation Fault",
+     "url": "https://github.com/SigmaHQ/sigma/blob/master/rules/web/product/apache/web_apache_segfault.yml",
+     "yaml": "title: Apache Worker Child Segmentation Fault\nid: 1da8ce0b-855d-4004-8860-7d64d42063b1\nstatus: test\ndescription: |\n    Detects an Apache worker process crashing with a segmentation fault. While this can\n    indicate a legitimate PHP or Apache module crash, it has also been observed as the only\n    visible artifact during exploitation of memory corruption vulnerabilities such as\n    CVE-2026-109618/9 (php2shell), where no corresponding PHP error log entry is written.\nreferences:\n    - https://jackalsyn.com/posts/php-up-2026.html\n    - https://github.com/ikow/php2shell-poc\n    - https://web.archive.org/web/20080513101652/http://www.securityfocus.com/infocus/1633\nauthor: Florian Roth (Nextron Systems)\ndate: 2017-02-28\nmodified: 2026-12-19\ntags:\n    - attack.initial-access\n    - attack.impact\n    - attack.t1190\n    - attack.t1499.004\n    - cve.2026-109618\n    - cve.2026-109619\nlogsource:\n    service: apache\n    definition: |\n        Requirements:\n            Apache error log ingestion required.\n            Default paths:\n                - /var/log/apache2/error.log (Debian/Ubuntu)\n                - /var/log/httpd/error_log (RHEL/CentOS).\ndetection:\n    keywords:\n        - 'exit signal Segmentation fault'\n    condition: keywords\nfalsepositives:\n    - Legitimate PHP or Apache module crashes unrelated to exploitation (e.g. PHP extension bugs)\nlevel: high\n",
+     "check": {
+      "status": "upstream",
+      "messages": []
+     },
+     "conversions": {
+      "kql": {
+       "label": "Defender XDR / Sentinel KQL",
+       "query": null,
+       "error": "SigmaTransformationError: Unable to determine table name from rule.  The query table is determined in the following order of priority:\n  1) The value provided to processing pipeline's query_table parameter, if using a Python script.\n  2) If the query_table is already set in the pipeline state, such as from a custom user-defined pipeline if using sigma-cli.\n  3) If the rule's logsource category is "
+      },
+      "spl": {
+       "label": "Splunk SPL",
+       "query": "\"exit signal Segmentation fault\"",
+       "error": null
+      },
+      "elastic": {
+       "label": "Elastic (Lucene, ECS)",
+       "query": "*exit\\ signal\\ Segmentation\\ fault*",
+       "error": null
+      }
+     }
+    },
+    "hunting_steps": [],
+    "hunting_queries": [],
+    "notes": [
+     "2 SigmaHQ rules reference this CVE; showing the first."
+    ]
+   }
+  },
+  {
+   "id": "story-2",
+   "rank": 2,
+   "score": 41,
+   "factors": {
+    "exploitation": 0,
+    "prevalence": 18,
+    "platform": 20,
+    "new_kev": 0,
+    "epss": 0,
+    "cvss": 0,
+    "sources": 3,
+    "chatter": 0,
+    "in_kev": false,
+    "epss_max": 0.0026,
+    "cvss_max": 0
+   },
+   "title": "Chromium CVE-2026-147884: Out of bounds read in ANGLE in Google Chrome on on Windows",
+   "labels": {
+    "category": "vulnerability",
+    "exploitation": "none_known",
+    "prevalence": "widespread",
+    "platform": "windows",
+    "vendor": "",
+    "product": ""
+   },
+   "cves": [
+    {
+     "id": "CVE-2026-147884",
+     "cvss": 4.7,
+     "severity": "MEDIUM",
+     "products": [],
+     "epss": 0.00257,
+     "percentile": 0.1806,
+     "in_kev": false,
+     "kev_due": null,
+     "poc": [],
+     "sigmahq_rules": 0
+    }
+   ],
+   "writeup_status": "refused_or_failed",
+   "writeup": null,
+   "sources": [
+    {
+     "title": "Chromium CVE-2026-147884: Out of bounds read in ANGLE in Google Chrome on on Windows",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147884",
+     "source": "MSRC Security Update Guide",
+     "kind": "advisory",
+     "published": "2026-12-19T05:43:51Z"
+    }
+   ],
+   "detection": {
+    "type": "none",
+    "sigma": null,
+    "hunting_steps": [],
+    "hunting_queries": [],
+    "notes": []
+   }
+  }
+ ],
+ "more_stories": [
+  {
+   "title": "Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware",
+   "score": 11,
+   "cves": [],
+   "sources": [
+    {
+     "title": "Fake fixes in OpenAI Codex, Claude Code GitHub Issues push malware",
+     "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
+     "source": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "Konami breach impacts up to 2.24 million accounts dating back to 2003",
+   "score": 11,
+   "cves": [],
+   "sources": [
+    {
+     "title": "Konami breach impacts up to 2.24 million accounts dating back to 2003",
+     "url": "https://www.bleepingcomputer.com/news/security/konami-breach-impacts-up-to-224-million-accounts-dating-back-to-2003/",
+     "source": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "Fresh Acronis cPanel Backup Plugin Flaws Exploited in Attacks",
+   "score": 11,
+   "cves": [],
+   "sources": [
+    {
+     "title": "Fresh Acronis cPanel Backup Plugin Flaws Exploited in Attacks",
+     "url": "https://www.securityweek.com/fresh-acronis-cpanel-backup-plugin-flaws-exploited-in-attacks/",
+     "source": "SecurityWeek"
+    }
+   ]
+  },
+  {
+   "title": "Russian Jailed in US for Role in ICS Hacking Spree",
+   "score": 11,
+   "cves": [],
+   "sources": [
+    {
+     "title": "Russian Jailed in US for Role in ICS Hacking Spree",
+     "url": "https://www.securityweek.com/russian-jailed-in-us-for-role-in-ics-hacking-spree/",
+     "source": "SecurityWeek"
+    }
+   ]
+  },
+  {
+   "title": "Chromium CVE-2026-153233: Use after free in Canvas in Google Chrome",
+   "score": 11,
+   "cves": [
+    "CVE-2026-153233"
+   ],
+   "sources": [
+    {
+     "title": "Chromium CVE-2026-153233: Use after free in Canvas in Google Chrome",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153233",
+     "source": "MSRC Security Update Guide"
+    }
+   ]
+  },
+  {
+   "title": "Chromium CVE-2026-153128: Use after free in SidePanel in Google Chrome",
+   "score": 11,
+   "cves": [
+    "CVE-2026-153128"
+   ],
+   "sources": [
+    {
+     "title": "Chromium CVE-2026-153128: Use after free in SidePanel in Google Chrome",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153128",
+     "source": "MSRC Security Update Guide"
+    }
+   ]
+  },
+  {
+   "title": "Chromium CVE-2026-153311: Information leak in Paint in Google Chrome",
+   "score": 11,
+   "cves": [
+    "CVE-2026-153311"
+   ],
+   "sources": [
+    {
+     "title": "Chromium CVE-2026-153311: Information leak in Paint in Google Chrome",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-153311",
+     "source": "MSRC Security Update Guide"
+    }
+   ]
+  },
+  {
+   "title": "Chromium CVE-2026-147895: Use after free in Loader in Google Chrome",
+   "score": 11,
+   "cves": [
+    "CVE-2026-147895"
+   ],
+   "sources": [
+    {
+     "title": "Chromium CVE-2026-147895: Use after free in Loader in Google Chrome",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147895",
+     "source": "MSRC Security Update Guide"
+    }
+   ]
+  },
+  {
+   "title": "Chromium CVE-2026-147986: Information leak in Paint in Google Chrome",
+   "score": 11,
+   "cves": [
+    "CVE-2026-147986"
+   ],
+   "sources": [
+    {
+     "title": "Chromium CVE-2026-147986: Information leak in Paint in Google Chrome",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-147986",
+     "source": "MSRC Security Update Guide"
+    }
+   ]
+  },
+  {
+   "title": "Chromium CVE-2026-148009: Incorrect authorization in Paint in Google Chrome",
+   "score": 11,
+   "cves": [
+    "CVE-2026-148009"
+   ],
+   "sources": [
+    {
+     "title": "Chromium CVE-2026-148009: Incorrect authorization in Paint in Google Chrome",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-148009",
+     "source": "MSRC Security Update Guide"
+    }
+   ]
+  },
+  {
+   "title": "Chromium CVE-2026-148081: Incorrect authorization in Paint in Google Chrome",
+   "score": 11,
+   "cves": [
+    "CVE-2026-148081"
+   ],
+   "sources": [
+    {
+     "title": "Chromium CVE-2026-148081: Incorrect authorization in Paint in Google Chrome",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-148081",
+     "source": "MSRC Security Update Guide"
+    }
+   ]
+  },
+  {
+   "title": "Suspicious Web Server Child Process - Linux",
+   "score": 8,
+   "cves": [],
+   "sources": [
+    {
+     "title": "Suspicious Web Server Child Process - Linux",
+     "url": "https://github.com/SigmaHQ/sigma/blob/master/rules/linux/process_creation/proc_creation_lnx_susp_webserver_child_process.yml",
+     "source": "SigmaHQ"
+    }
+   ]
+  }
+ ],
+ "kev_new": [],
+ "early_signals": [],
+ "explainer": null,
+ "good_news": [],
+ "explainer_status": "refused_or_failed",
+ "sources_status": {
+  "CISA KEV": "ok 0",
+  "NVD": "ok 0",
+  "BleepingComputer": "ok 2",
+  "The Record": "ok 0",
+  "The DFIR Report": "ok 0",
+  "Cisco Talos": "ok 0",
+  "Unit 42": "ok 0",
+  "Microsoft Security Blog": "ok 0",
+  "SANS ISC": "ok 0",
+  "Huntress": "ok 0",
+  "watchTowr Labs": "ok 0",
+  "Rapid7": "ok 0",
+  "SecurityWeek": "ok 2",
+  "Krebs on Security": "ok 0",
+  "CISA Advisories": "ok 0",
+  "MSRC Security Update Guide": "ok 8",
+  "Bluesky": "ok 0",
+  "Mastodon": "ok 22",
+  "r/netsec": "error FetchError: 404 https://www.reddit.com/r/netsec/new/.rss",
+  "Hacker News": "ok 0",
+  "SigmaHQ new rules": "ok 2",
+  "EPSS": "ok 29"
+ },
+ "stats": {
+  "items": {
+   "news": 4,
+   "advisory": 8,
+   "kev": 0,
+   "nvd": 0,
+   "social": 22,
+   "sigma": 2
+  },
+  "stories_found": 14,
+  "kql_parser": "available",
+  "receipts": {
+   "status": "ran",
+   "engine": "Kusto emulator 1.0.9810.23682",
+   "baseline_events": 1338,
+   "baseline_seed": 20261110
+  }
+ }
+}
