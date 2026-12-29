@@ -1,0 +1,1456 @@
+{
+ "schema": 1,
+ "date": "2026-12-29",
+ "generated_at": "2026-12-29T14:50:04Z",
+ "generator": "intel-brief 0.1.0",
+ "models": {
+  "triage": "claude-haiku-5-5",
+  "writeup": "claude-opus-5-5",
+  "triage_method": "model"
+ },
+ "window": {
+  "since": "2026-12-28T05:00:00+00:00",
+  "until": "2026-12-29T05:00:00+00:00"
+ },
+ "stories": [
+  {
+   "id": "story-1",
+   "rank": 1,
+   "score": 85,
+   "factors": {
+    "exploitation": 40,
+    "prevalence": 8,
+    "platform": 20,
+    "new_kev": 10,
+    "epss": 0,
+    "cvss": 0,
+    "sources": 3,
+    "chatter": 4,
+    "in_kev": true,
+    "epss_max": 0.0881,
+    "cvss_max": 0
+   },
+   "title": "CISA adds exploited SonicWall SMA1000, Movable Type and Rocket RTE Web flaws to KEV",
+   "labels": {
+    "category": "vulnerability",
+    "exploitation": "confirmed_in_wild",
+    "prevalence": "unknown",
+    "platform": "edge_device",
+    "vendor": "",
+    "product": ""
+   },
+   "cves": [
+    {
+     "id": "CVE-2026-152654",
+     "cvss": 9.8,
+     "severity": "CRITICAL",
+     "products": [
+      "sonicwall sma8200v",
+      "sonicwall sma7210 firmware",
+      "sonicwall sma6210 firmware"
+     ],
+     "epss": 0.02665,
+     "percentile": 0.86638,
+     "in_kev": true,
+     "kev_due": "2026-12-31",
+     "poc": [
+      {
+       "url": "https://github.com/0x45dd/CVE-2026-152654",
+       "name": "0x45dd/CVE-2026-152654",
+       "stars": 0,
+       "created": "2026-12-19"
+      }
+     ],
+     "sigmahq_rules": 0
+    },
+    {
+     "id": "CVE-2026-139968",
+     "cvss": 9.3,
+     "severity": "CRITICAL",
+     "products": [
+      "sixapart movable type"
+     ],
+     "epss": 0.08812,
+     "percentile": 0.95464,
+     "in_kev": true,
+     "kev_due": "2026-12-31",
+     "poc": [
+      {
+       "url": "https://github.com/al4n4n/achilles-heel",
+       "name": "al4n4n/achilles-heel",
+       "stars": 21,
+       "created": "2026-11-15"
+      },
+      {
+       "url": "https://github.com/foxcornlab/movabletype-scanner",
+       "name": "foxcornlab/movabletype-scanner",
+       "stars": 0,
+       "created": "2026-12-02"
+      }
+     ],
+     "sigmahq_rules": 0
+    },
+    {
+     "id": "CVE-2026-155261",
+     "cvss": 6.9,
+     "severity": "MEDIUM",
+     "products": [
+      "rocketsoftware rocket terminal emulator"
+     ],
+     "epss": 0.01396,
+     "percentile": 0.74061,
+     "in_kev": true,
+     "kev_due": "2026-12-31",
+     "poc": [],
+     "sigmahq_rules": 0
+    }
+   ],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "On 28 December 2026 CISA added three vulnerabilities to its Known Exploited Vulnerabilities catalog, citing evidence of active exploitation. CISA describes CVE-2026-152654 as an authentication bypass in the SonicWall SMA1000 management console REST API. A remote unauthenticated attacker who can reach the management interface can read the appliance configuration and change security settings, and may take over the underlying OS if SSH is reachable. CISA also lists CVE-2026-139968, an unauthenticated code injection flaw in Six Apart Movable Type that allows arbitrary Perl execution, and CVE-2026-155261, a missing-authentication flaw in Rocket Terminal Emulator Web Edition (RTE Web) that lets an attacker use the application as a WebSocket-based TCP proxy into otherwise unreachable networks.",
+    "why_it_matters": "All three are confirmed exploited, and CISA set a remediation due date of 31 December 2026 for federal agencies. Public proof-of-concept code is reported for the SonicWall (CVSS 9.8, EPSS 2.7%) and Movable Type (CVSS 9.3, EPSS 8.8%) flaws. An exposed SMA1000 management interface puts your remote-access edge at risk, and RTE Web can be abused to pivot into internal segments, so internet-facing instances need immediate attention and a check for prior compromise.",
+    "affected_versions": [
+     "SonicWall SMA1000 appliances, including SMA 6210, SMA 7210 and SMA 8200v (version ranges not stated)",
+     "Six Apart Movable Type (version ranges not stated)",
+     "Rocket Software Rocket Terminal Emulator Web Edition (RTE Web) (version ranges not stated)"
+    ],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "Restrict SonicWall SMA1000 management console and SSH access to trusted admin networks only, then apply SonicWall's fix or mitigations per its advisory.",
+     "Review SMA1000 configuration and admin settings for unauthorized changes, and rotate appliance admin and any stored credentials if compromise is suspected.",
+     "Patch or take offline internet-facing Movable Type instances, and inspect web server hosts for unexpected child processes, new files and web shells.",
+     "Apply Rocket Software's mitigations for RTE Web, block it from internet exposure, and review its outbound connections for proxying into internal hosts.",
+     "Perform forensic triage on any exposed asset before and after patching, in line with CISA's guidance on checking for compromise that predates the patch."
+    ],
+    "confidence": "high",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+     "source": "CISA Advisories",
+     "kind": "advisory",
+     "published": "2026-12-28T12:00:00Z"
+    },
+    {
+     "title": "CVE-2026-152654: SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654",
+     "source": "CISA KEV",
+     "kind": "kev",
+     "published": "2026-12-28T00:00:00Z"
+    },
+    {
+     "title": "CVE-2026-139968: Six Apart Movable Type Code Injection Vulnerability",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139968",
+     "source": "CISA KEV",
+     "kind": "kev",
+     "published": "2026-12-28T00:00:00Z"
+    },
+    {
+     "title": "CVE-2026-155261: Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155261",
+     "source": "CISA KEV",
+     "kind": "kev",
+     "published": "2026-12-28T00:00:00Z"
+    }
+   ],
+   "detection": {
+    "type": "behavioral",
+    "sigma": {
+     "origin": "ai",
+     "title": "Shell or Download Utility Spawned by Movable Type Perl CGI Script",
+     "url": null,
+     "yaml": "title: Shell or Download Utility Spawned by Movable Type Perl CGI Script\nid: 3ebbd9a6-15b2-5d4c-b51a-d894e461761b\nstatus: experimental\ndescription: Detects a shell, scripting interpreter or download tool launched by a Movable Type CGI script. This behavior is consistent with exploitation of the Movable Type Perl code injection flaw CVE-2026-139968, which CISA lists as exploited. AI-generated, untested.\nreferences:\n- https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog\n- https://nvd.nist.gov/vuln/detail/CVE-2026-152654\n- https://nvd.nist.gov/vuln/detail/CVE-2026-139968\n- https://nvd.nist.gov/vuln/detail/CVE-2026-155261\nauthor: intel-brief (AI-generated, untested)\ndate: '2026-12-29'\ntags:\n- attack.t1190\n- attack.execution\n- attack.t1059.004\n- cve.2026-152654\n- cve.2026-139968\n- cve.2026-155261\nlogsource:\n  product: linux\n  category: process_creation\ndetection:\n  selection_parent:\n    ParentCommandLine|contains:\n    - mt.cgi\n    - mt-xmlrpc.cgi\n    - mt-data-api.cgi\n    - mt-search.cgi\n    - mt-comments.cgi\n    - mt-atom.cgi\n    - mt-ftsearch.cgi\n  selection_child:\n    Image|endswith:\n    - /sh\n    - /bash\n    - /dash\n    - /zsh\n    - /curl\n    - /wget\n    - /nc\n    - /ncat\n    - /python\n    - /python3\n    - /base64\n    - /id\n    - /whoami\n    - /uname\n  condition: selection_parent and selection_child\nfalsepositives:\n- Movable Type plugins or administrative scripts that legitimately invoke shell commands\nlevel: high\n",
+     "check": {
+      "status": "pass",
+      "messages": [
+       "No rule errors found.",
+       "No condition errors found.",
+       "No validation issues found.",
+       "Parsing Sigma rules",
+       "Checking Sigma rules"
+      ]
+     },
+     "conversions": {
+      "kql": {
+       "label": "Defender XDR / Sentinel KQL",
+       "query": "DeviceProcessEvents\n| where (InitiatingProcessCommandLine contains \"mt.cgi\" or InitiatingProcessCommandLine contains \"mt-xmlrpc.cgi\" or InitiatingProcessCommandLine contains \"mt-data-api.cgi\" or InitiatingProcessCommandLine contains \"mt-search.cgi\" or InitiatingProcessCommandLine contains \"mt-comments.cgi\" or InitiatingProcessCommandLine contains \"mt-atom.cgi\" or InitiatingProcessCommandLine contains \"mt-ftsearch.cgi\") and (FolderPath endswith \"/sh\" or FolderPath endswith \"/bash\" or FolderPath endswith \"/dash\" or FolderPath endswith \"/zsh\" or FolderPath endswith \"/curl\" or FolderPath endswith \"/wget\" or FolderPath endswith \"/nc\" or FolderPath endswith \"/ncat\" or FolderPath endswith \"/python\" or FolderPath endswith \"/python3\" or FolderPath endswith \"/base64\" or FolderPath endswith \"/id\" or FolderPath endswith \"/whoami\" or FolderPath endswith \"/uname\")",
+       "error": null,
+       "validation": {
+        "status": "pass",
+        "messages": []
+       },
+       "receipt": {
+        "engine": "ran",
+        "baseline": {
+         "events": 500,
+         "hits": 0,
+         "tables": [
+          "DeviceProcessEvents"
+         ]
+        },
+        "cases": {
+         "status": "pass",
+         "positive": 41,
+         "positive_fired": 41,
+         "negative": 4,
+         "negative_fired": 0,
+         "disagreements": [],
+         "skipped": 0
+        }
+       }
+      },
+      "spl": {
+       "label": "Splunk SPL",
+       "query": "ParentCommandLine IN (\"*mt.cgi*\", \"*mt-xmlrpc.cgi*\", \"*mt-data-api.cgi*\", \"*mt-search.cgi*\", \"*mt-comments.cgi*\", \"*mt-atom.cgi*\", \"*mt-ftsearch.cgi*\") Image IN (\"*/sh\", \"*/bash\", \"*/dash\", \"*/zsh\", \"*/curl\", \"*/wget\", \"*/nc\", \"*/ncat\", \"*/python\", \"*/python3\", \"*/base64\", \"*/id\", \"*/whoami\", \"*/uname\")",
+       "error": null
+      },
+      "elastic": {
+       "label": "Elastic (Lucene, ECS)",
+       "query": "(ParentCommandLine:(*mt.cgi* OR *mt\\-xmlrpc.cgi* OR *mt\\-data\\-api.cgi* OR *mt\\-search.cgi* OR *mt\\-comments.cgi* OR *mt\\-atom.cgi* OR *mt\\-ftsearch.cgi*)) AND (Image:(*\\/sh OR *\\/bash OR *\\/dash OR *\\/zsh OR *\\/curl OR *\\/wget OR *\\/nc OR *\\/ncat OR *\\/python OR *\\/python3 OR *\\/base64 OR *\\/id OR *\\/whoami OR *\\/uname))",
+       "error": null
+      }
+     }
+    },
+    "hunting_steps": [
+     "Use vulnerability management data to find devices reporting the three CVEs, and inventory SonicWall SMA1000, Movable Type and Rocket RTE Web assets outside Defender coverage.",
+     "Check whether SMA1000 management interfaces or SSH are reachable from the internet, and review appliance logs for unauthenticated REST API access and configuration changes.",
+     "On Movable Type hosts, hunt for Perl CGI processes spawning shells, interpreters or download tools, and for new files in web directories.",
+     "On RTE Web hosts, review outbound network connections from the RTE Web service to internal addresses or unusual ports that could indicate proxying.",
+     "Investigate any hits for follow-on activity such as credential access, new accounts or lateral movement from the affected host."
+    ],
+    "hunting_queries": [
+     {
+      "title": "Devices exposed to the three newly KEV-listed CVEs",
+      "kql": "DeviceTvmSoftwareVulnerabilities | where CveId in (\"CVE-2026-152654\", \"CVE-2026-139968\", \"CVE-2026-155261\") | project DeviceName, OSPlatform, SoftwareVendor, SoftwareName, SoftwareVersion, CveId, VulnerabilitySeverityLevel",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 0,
+        "hits": 0,
+        "tables": [
+         "DeviceTvmSoftwareVulnerabilities"
+        ]
+       }
+      }
+     },
+     {
+      "title": "Movable Type CGI scripts spawning shells or download tools",
+      "kql": "DeviceProcessEvents | where Timestamp > ago(30d) | where InitiatingProcessCommandLine has_any (\"mt.cgi\", \"mt-xmlrpc.cgi\", \"mt-data-api.cgi\", \"mt-search.cgi\", \"mt-comments.cgi\", \"mt-atom.cgi\") | where FileName in~ (\"sh\", \"bash\", \"dash\", \"zsh\", \"curl\", \"wget\", \"nc\", \"ncat\", \"python\", \"python3\", \"base64\", \"whoami\", \"id\", \"uname\", \"cmd.exe\", \"powershell.exe\") | project Timestamp, DeviceName, AccountName, InitiatingProcessCommandLine, FileName, ProcessCommandLine",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 500,
+        "hits": 0,
+        "tables": [
+         "DeviceProcessEvents"
+        ]
+       }
+      }
+     },
+     {
+      "title": "Inventory of Rocket Terminal Emulator and Movable Type installs",
+      "kql": "DeviceTvmSoftwareInventory | where SoftwareName has_any (\"terminal_emulator\", \"rocket\", \"movable_type\", \"movabletype\") or SoftwareVendor has_any (\"rocket\", \"sixapart\") | project DeviceName, OSPlatform, SoftwareVendor, SoftwareName, SoftwareVersion",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 48,
+        "hits": 0,
+        "tables": [
+         "DeviceTvmSoftwareInventory"
+        ]
+       }
+      }
+     }
+    ],
+    "notes": []
+   }
+  },
+  {
+   "id": "story-2",
+   "rank": 2,
+   "score": 72,
+   "factors": {
+    "exploitation": 40,
+    "prevalence": 18,
+    "platform": 8,
+    "new_kev": 0,
+    "epss": 0,
+    "cvss": 0,
+    "sources": 6,
+    "chatter": 0,
+    "in_kev": false,
+    "epss_max": 0.0,
+    "cvss_max": 0
+   },
+   "title": "Blackboard confirms security breach caused global outage of its Learning Management System",
+   "labels": {
+    "category": "breach",
+    "exploitation": "confirmed_in_wild",
+    "prevalence": "widespread",
+    "platform": "cloud_saas",
+    "vendor": "Blackboard",
+    "product": "Learning Management System"
+   },
+   "cves": [],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "Blackboard has confirmed that a security breach affecting some customer environments led it to take its Learning Management System service offline, according to BleepingComputer. SecurityWeek reports the outage hit customers in the Americas, Europe, the Middle East, Africa and Asia Pacific, as well as the company's US government cloud. The sources do not say how attackers got in, what data was accessed, or which customers were affected.",
+    "why_it_matters": "Organizations that use Blackboard LMS, especially those that federate it with Entra ID through SSO or connect it to other systems through integrations and API keys, may have exposed accounts, tokens or student and staff data. The breach is confirmed, but the attack vector and the scope of data exposure have not been disclosed. Defenders can therefore only review their trust relationships with the platform and watch for any follow-on abuse.",
+    "affected_versions": [],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "Track Blackboard's official incident communications and confirm with your account contact whether your tenant was among the affected environments.",
+     "Inventory Blackboard integrations (SSO enterprise apps, LTI tools, API keys, service accounts) and rotate any secrets or credentials shared with the platform.",
+     "Review Entra ID sign-in and audit logs for the Blackboard enterprise application, looking for unusual consent grants, token use or sign-in locations.",
+     "Warn staff and students about phishing that uses the outage or breach as a lure, and watch for Blackboard-themed email.",
+     "Prepare for data-breach notification obligations in case Blackboard reports that student or staff data was taken."
+    ],
+    "confidence": "medium",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "Blackboard Breach Triggers Global Learning Platform Outage",
+     "url": "https://www.securityweek.com/blackboard-breach-triggers-global-learning-platform-outage/",
+     "source": "SecurityWeek",
+     "kind": "news",
+     "published": "2026-12-28T09:04:53Z"
+    },
+    {
+     "title": "Blackboard confirms security breach behind global LMS outage",
+     "url": "https://www.bleepingcomputer.com/news/security/blackboard-confirms-security-breach-behind-global-lms-outage/",
+     "source": "BleepingComputer",
+     "kind": "news",
+     "published": "2026-12-28T21:37:41Z"
+    }
+   ],
+   "detection": {
+    "type": "hunting_only",
+    "sigma": null,
+    "hunting_steps": [
+     "Find the Blackboard enterprise application in Entra ID and list the users, groups and permissions assigned to it.",
+     "Review recent Blackboard-related activity in cloud app logs for unexpected actions or access from unfamiliar IP addresses.",
+     "Hunt for inbound email that uses Blackboard-themed lures, particularly messages from lookalike sender domains.",
+     "Check for logons to Blackboard-linked service accounts outside expected patterns."
+    ],
+    "hunting_queries": [
+     {
+      "title": "Blackboard-related cloud app activity",
+      "kql": "CloudAppEvents | where Timestamp > ago(14d) | where Application has \"Blackboard\" or tostring(RawEventData) has \"Blackboard\" | summarize Events=count(), IPs=make_set(IPAddress, 20) by AccountDisplayName, ActionType | order by Events desc",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 30,
+        "hits": 0,
+        "tables": [
+         "CloudAppEvents"
+        ]
+       }
+      }
+     },
+     {
+      "title": "Blackboard-themed inbound email possibly used as phishing lure",
+      "kql": "EmailEvents | where Timestamp > ago(14d) | where EmailDirection == \"Inbound\" | where Subject has \"Blackboard\" | summarize Count=count() by SenderFromDomain, Subject, ThreatTypes, DeliveryAction | order by Count desc",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 40,
+        "hits": 0,
+        "tables": [
+         "EmailEvents"
+        ]
+       }
+      }
+     }
+    ],
+    "notes": []
+   }
+  },
+  {
+   "id": "story-3",
+   "rank": 3,
+   "score": 58,
+   "factors": {
+    "exploitation": 40,
+    "prevalence": 4,
+    "platform": 8,
+    "new_kev": 0,
+    "epss": 0,
+    "cvss": 0,
+    "sources": 6,
+    "chatter": 0,
+    "in_kev": false,
+    "epss_max": 0.0,
+    "cvss_max": 0
+   },
+   "title": "Mistral AI discloses breach of Vibe sandboxes, asks users to rotate credentials",
+   "labels": {
+    "category": "breach",
+    "exploitation": "confirmed_in_wild",
+    "prevalence": "niche",
+    "platform": "cloud_saas",
+    "vendor": "Mistral AI",
+    "product": "Vibe"
+   },
+   "cves": [],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "BleepingComputer reports that Mistral AI notified customers that attackers accessed their Vibe sandboxes in early November and asked users to rotate their credentials. According to SecurityWeek, an intruder reached some Vibe sandboxes, which may have exposed customer source code, files and session histories. The sources do not say how the attacker got in, how many customers were affected, or which credentials were at risk.",
+    "why_it_matters": "Developers who used Vibe sandboxes may have left API keys, cloud tokens, repository credentials or service account secrets in source code, files or session histories, and the sources say these may have been exposed. Stolen secrets of this kind can lead to follow-on access to Microsoft 365, Entra ID, Azure or code repositories that standard endpoint telemetry will not catch. The access happened in early November, so any misuse of exposed secrets could already be weeks old.",
+    "affected_versions": [],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "Identify which teams and accounts in your organization used Mistral Vibe and check whether your organization received a breach notification from Mistral AI.",
+     "Rotate Mistral credentials and any secrets that may have existed in Vibe sandboxes, including API keys, cloud and Entra ID service principal secrets, repository tokens, and passwords in code, files or session histories.",
+     "Review sign-in and audit logs since early November for use of the affected secrets from unfamiliar IP addresses, locations or user agents, focusing on service principals and developer accounts.",
+     "Run secret scanning on repositories that were worked on in Vibe so you can list the credentials that need rotation.",
+     "Watch for phishing that impersonates Mistral AI breach notifications."
+    ],
+    "confidence": "medium",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "Mistral AI Discloses Security Breach Affecting Vibe Users",
+     "url": "https://www.securityweek.com/mistral-ai-discloses-security-breach-affecting-vibe-users/",
+     "source": "SecurityWeek",
+     "kind": "news",
+     "published": "2026-12-28T12:15:22Z"
+    },
+    {
+     "title": "Mistral AI discloses breach, asks users to rotate credentials",
+     "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+     "source": "BleepingComputer",
+     "kind": "news",
+     "published": "2026-12-28T15:45:22Z"
+    }
+   ],
+   "detection": {
+    "type": "hunting_only",
+    "sigma": null,
+    "hunting_steps": [
+     "Build a list of users and service accounts that used Mistral Vibe, using SaaS discovery or proxy logs.",
+     "Find every credential or token those users could have placed in Vibe sandboxes, and confirm each one has been rotated.",
+     "Review Entra ID and M365 activity since 1 November 2026 for sign-ins by those accounts and related service principals from new IPs or countries.",
+     "Look for unusual mailbox, file download or admin activity by developer accounts in CloudAppEvents."
+    ],
+    "hunting_queries": [
+     {
+      "title": "Devices and users contacting Mistral AI services",
+      "kql": "DeviceNetworkEvents | where Timestamp > ago(60d) | where RemoteUrl has \"mistral.ai\" | summarize Connections=count(), FirstSeen=min(Timestamp), LastSeen=max(Timestamp) by DeviceName, InitiatingProcessAccountName, InitiatingProcessFileName | order by Connections desc",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 300,
+        "hits": 0,
+        "tables": [
+         "DeviceNetworkEvents"
+        ]
+       }
+      }
+     },
+     {
+      "title": "Developer account cloud activity from new IPs since November",
+      "kql": "CloudAppEvents | where Timestamp > ago(60d) | where isnotempty(IPAddress) | summarize Events=count(), FirstSeen=min(Timestamp), Countries=make_set(CountryCode, 10) by AccountDisplayName, IPAddress | where FirstSeen > ago(55d) | order by FirstSeen desc",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 30,
+        "hits": 27,
+        "tables": [
+         "CloudAppEvents"
+        ]
+       }
+      }
+     }
+    ],
+    "notes": []
+   }
+  },
+  {
+   "id": "story-4",
+   "rank": 4,
+   "score": 50,
+   "factors": {
+    "exploitation": 40,
+    "prevalence": 4,
+    "platform": 0,
+    "new_kev": 0,
+    "epss": 0,
+    "cvss": 0,
+    "sources": 6,
+    "chatter": 0,
+    "in_kev": false,
+    "epss_max": 0.0,
+    "cvss_max": 0
+   },
+   "title": "Springer Nature takes systems offline after cyberattack detected on 24 December 2026",
+   "labels": {
+    "category": "breach",
+    "exploitation": "confirmed_in_wild",
+    "prevalence": "niche",
+    "platform": "other",
+    "vendor": "Springer Nature",
+    "product": ""
+   },
+   "cves": [],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "BleepingComputer reports that academic publisher Springer Nature took some systems and digital platforms offline while investigating a cyberattack it detected on Christmas Eve, 24 December 2026. The Record reports that the incident disrupted access to hundreds of scientific journals. In a Sunday press release, Springer Nature said it had no evidence that research records were affected. The sources do not name the attacker, the initial access vector, or whether ransomware was involved.",
+    "why_it_matters": "No technical indicators, exploited vulnerability, or attacker tradecraft have been published, so defenders have nothing specific to hunt for. The practical exposure is third-party: organizations that rely on Springer Nature platforms for journal access, publishing workflows, or integrated accounts may see service disruption. Phishing that impersonates the publisher, or references the incident, is also a common follow-on risk.",
+    "affected_versions": [],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "Treat Springer Nature as an affected third party in vendor risk tracking and watch for official updates on scope and data exposure.",
+     "Warn research and library staff to expect phishing that impersonates Springer Nature or cites the incident, and to verify any account-reset or payment requests out of band.",
+     "If staff use Springer Nature accounts with passwords shared with corporate credentials, encourage them to change those passwords.",
+     "Review any integrations, SSO federation, or API connections with Springer Nature platforms and be ready to suspend them if the publisher reports credential or data exposure."
+    ],
+    "confidence": "medium",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "Academic publishing giant Springer Nature hit by cyberattack",
+     "url": "https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/",
+     "source": "BleepingComputer",
+     "kind": "news",
+     "published": "2026-12-28T12:23:41Z"
+    },
+    {
+     "title": "Cyberattack disrupts access to hundreds of scientific journals",
+     "url": "https://therecord.media/cyberattack-disrupts-access-to-science-journals",
+     "source": "The Record",
+     "kind": "news",
+     "published": "2026-12-28T18:59:00Z"
+    }
+   ],
+   "detection": {
+    "type": "none",
+    "sigma": null,
+    "hunting_steps": [],
+    "hunting_queries": [],
+    "notes": []
+   }
+  },
+  {
+   "id": "story-5",
+   "rank": 5,
+   "score": 48,
+   "factors": {
+    "exploitation": 0,
+    "prevalence": 25,
+    "platform": 20,
+    "new_kev": 0,
+    "epss": 0,
+    "cvss": 0,
+    "sources": 3,
+    "chatter": 0,
+    "in_kev": false,
+    "epss_max": 0.0265,
+    "cvss_max": 0
+   },
+   "title": "Microsoft revises acknowledgements on 76 advisories; changes are informational only",
+   "labels": {
+    "category": "vulnerability",
+    "exploitation": "none_known",
+    "prevalence": "ubiquitous",
+    "platform": "windows",
+    "vendor": "Microsoft",
+    "product": "Windows"
+   },
+   "cves": [
+    {
+     "id": "CVE-2026-122920",
+     "cvss": 7.8,
+     "severity": "HIGH",
+     "products": [
+      "microsoft windows 11 24h2",
+      "microsoft windows 11 25h2",
+      "microsoft windows 11 26h1",
+      "microsoft windows 11 26h2",
+      "microsoft windows server 2025"
+     ],
+     "epss": 0.00358,
+     "percentile": 0.30938,
+     "in_kev": false,
+     "kev_due": null,
+     "poc": [],
+     "sigmahq_rules": 0
+    },
+    {
+     "id": "CVE-2026-69918",
+     "cvss": 8.8,
+     "severity": "HIGH",
+     "products": [
+      "microsoft windows 10 1607",
+      "microsoft windows 10 1809",
+      "microsoft windows 10 21h2",
+      "microsoft windows 10 22h2",
+      "microsoft windows 11 23h2"
+     ],
+     "epss": 0.00407,
+     "percentile": 0.36487,
+     "in_kev": false,
+     "kev_due": null,
+     "poc": [],
+     "sigmahq_rules": 0
+    },
+    {
+     "id": "CVE-2026-70127",
+     "cvss": 8.1,
+     "severity": "HIGH",
+     "products": [
+      "microsoft windows 10 1607",
+      "microsoft windows 10 1809",
+      "microsoft windows server 2012",
+      "microsoft windows server 2016",
+      "microsoft windows server 2019"
+     ],
+     "epss": 0.00818,
+     "percentile": 0.59025,
+     "in_kev": false,
+     "kev_due": null,
+     "poc": [],
+     "sigmahq_rules": 0
+    },
+    {
+     "id": "CVE-2026-70252",
+     "cvss": 7.0,
+     "severity": "HIGH",
+     "products": [
+      "microsoft windows 10 1607",
+      "microsoft windows 10 1809",
+      "microsoft windows 10 21h2",
+      "microsoft windows 10 22h2",
+      "microsoft windows 11 23h2"
+     ],
+     "epss": 0.00279,
+     "percentile": 0.21091,
+     "in_kev": false,
+     "kev_due": null,
+     "poc": [],
+     "sigmahq_rules": 0
+    },
+    {
+     "id": "CVE-2026-72934",
+     "cvss": null,
+     "severity": "",
+     "products": [],
+     "epss": 0.003,
+     "percentile": 0.23673,
+     "in_kev": false,
+     "kev_due": null,
+     "poc": [],
+     "sigmahq_rules": 0
+    },
+    {
+     "id": "CVE-2026-83650",
+     "cvss": null,
+     "severity": "",
+     "products": [],
+     "epss": 0.00353,
+     "percentile": 0.30339,
+     "in_kev": false,
+     "kev_due": null,
+     "poc": [],
+     "sigmahq_rules": 0
+    }
+   ],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "On 28 December 2026 the MSRC Security Update Guide revised 76 existing advisories, spanning Windows components such as Kernel, DNS Server, DHCP Server, RRAS, Netlogon, Schannel, NFS and Print Spooler, plus Office Word and PowerShell. Microsoft describes each revision as an acknowledgement update and an informational change only. No new fixes, changed version ranges or exploitation details were published.",
+    "why_it_matters": "These revisions add no new risk and require no new patching. Microsoft reports no known exploitation, none of the CVEs are in CISA KEV, and none have public proof-of-concept code. The highest EPSS score is 0.8%, for the Windows DNS Server RCE CVE-2026-70127 (CVSS 8.1). Use this update only as a reminder to confirm that the original security updates for these CVEs are deployed, especially on DNS, DHCP, RRAS and domain controller servers.",
+    "affected_versions": [],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "No new action is required for the acknowledgement change itself.",
+     "Verify through Defender Vulnerability Management that the original updates for these CVEs are installed, prioritizing servers running DNS, DHCP, RRAS, NFS and Netlogon (domain controllers).",
+     "Treat any device still missing these updates as a normal patch-compliance gap and remediate it in the next cycle."
+    ],
+    "confidence": "high",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "CVE-2026-122920 Windows Kernel Elevation of Privilege Vulnerability",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122920",
+     "source": "MSRC Security Update Guide",
+     "kind": "advisory",
+     "published": "2026-12-28T16:00:00Z"
+    },
+    {
+     "title": "CVE-2026-69918 Windows Core Messaging Elevation of Privilege Vulnerability",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-69918",
+     "source": "MSRC Security Update Guide",
+     "kind": "advisory",
+     "published": "2026-12-28T16:00:00Z"
+    },
+    {
+     "title": "CVE-2026-70127 Windows Domain Name Service Remote Code Execution Vulnerability",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70127",
+     "source": "MSRC Security Update Guide",
+     "kind": "advisory",
+     "published": "2026-12-28T16:00:00Z"
+    },
+    {
+     "title": "CVE-2026-85809 Windows Routing and Remote Access Service (RRAS) Remote Code Execution Vulnerability",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-85809",
+     "source": "MSRC Security Update Guide",
+     "kind": "advisory",
+     "published": "2026-12-28T16:00:00Z"
+    },
+    {
+     "title": "CVE-2026-70167 Windows Domain Name Service Remote Code Execution Vulnerability",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-70167",
+     "source": "MSRC Security Update Guide",
+     "kind": "advisory",
+     "published": "2026-12-28T16:00:00Z"
+    },
+    {
+     "title": "CVE-2026-88115 Windows Server for NFS Remote Code Execution Vulnerability",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-88115",
+     "source": "MSRC Security Update Guide",
+     "kind": "advisory",
+     "published": "2026-12-28T16:00:00Z"
+    },
+    {
+     "title": "CVE-2026-72982 Windows Netlogon Remote Code Execution Vulnerability",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-72982",
+     "source": "MSRC Security Update Guide",
+     "kind": "advisory",
+     "published": "2026-12-28T16:00:00Z"
+    },
+    {
+     "title": "CVE-2026-72940 Windows Schannel Remote Code Execution Vulnerability",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-72940",
+     "source": "MSRC Security Update Guide",
+     "kind": "advisory",
+     "published": "2026-12-28T16:00:00Z"
+    }
+   ],
+   "detection": {
+    "type": "none",
+    "sigma": null,
+    "hunting_steps": [],
+    "hunting_queries": [],
+    "notes": []
+   }
+  },
+  {
+   "id": "story-6",
+   "rank": 6,
+   "score": 48,
+   "factors": {
+    "exploitation": 0,
+    "prevalence": 25,
+    "platform": 20,
+    "new_kev": 0,
+    "epss": 0,
+    "cvss": 0,
+    "sources": 3,
+    "chatter": 0,
+    "in_kev": false,
+    "epss_max": 0.0,
+    "cvss_max": 0
+   },
+   "title": "Microsoft to switch off SMTP basic authentication in Exchange Online by default from late January 2027",
+   "labels": {
+    "category": "policy",
+    "exploitation": "none_known",
+    "prevalence": "ubiquitous",
+    "platform": "m365_entra",
+    "vendor": "Microsoft",
+    "product": "Exchange Online"
+   },
+   "cves": [],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "According to BleepingComputer, Microsoft has told customers it will begin disabling SMTP basic authentication (SMTP AUTH with username and password) for Exchange Online by default in late January 2027. The report does not give exact tenant rollout dates, opt-out or re-enable options, or which client and device scenarios are exempt.",
+    "why_it_matters": "Devices and applications that still send mail through Exchange Online with basic SMTP AUTH, such as scanners, printers, line-of-business apps and scripts, may stop sending mail when the change reaches a tenant. Basic authentication is also a common target for password spraying and credential stuffing, so finding and retiring it reduces attack surface as well as avoiding outages. No exploitation is involved; this is a policy change with a deadline.",
+    "affected_versions": [
+     "Exchange Online SMTP AUTH using basic authentication"
+    ],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "Inventory every account, device and application that authenticates to Exchange Online SMTP with basic auth, using sign-in logs filtered to legacy authentication clients.",
+     "Move those senders to OAuth 2.0 SMTP AUTH, a connector-based relay, or another supported sending method before late January 2027.",
+     "Disable SMTP AUTH on mailboxes and at the tenant level wherever it is not needed, and block legacy authentication with Conditional Access.",
+     "Review recent legacy SMTP AUTH sign-ins for password spraying or logins from unexpected locations, and rotate credentials on any service account that shows them.",
+     "Watch Microsoft's official announcements for exact rollout dates and any exception process."
+    ],
+    "confidence": "medium",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "Microsoft to disable Exchange Online basic auth by default in January",
+     "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-will-disable-exchange-online-basic-auth-in-january/",
+     "source": "BleepingComputer",
+     "kind": "news",
+     "published": "2026-12-28T14:39:18Z"
+    }
+   ],
+   "detection": {
+    "type": "hunting_only",
+    "sigma": null,
+    "hunting_steps": [
+     "Query Entra ID sign-in data (AADSignInEventsBeta in Defender XDR, or SigninLogs in Sentinel) for client app value 'Authenticated SMTP' to list accounts still using basic SMTP AUTH.",
+     "Group by account, source IP and application to separate legitimate service senders from unexpected use.",
+     "Look for many failed Authenticated SMTP sign-ins across multiple accounts from a single IP, which suggests password spraying.",
+     "Check successful legacy SMTP sign-ins for accounts that do not normally send through SMTP and investigate them as possible compromise."
+    ],
+    "hunting_queries": [
+     {
+      "title": "Accounts using legacy Authenticated SMTP sign-ins",
+      "kql": "AADSignInEventsBeta\n| where Timestamp > ago(30d)\n| where ClientAppUsed == \"Authenticated SMTP\"\n| summarize SignIns = count(), Failures = countif(ErrorCode != 0), SourceIPs = make_set(IPAddress, 20), FirstSeen = min(Timestamp), LastSeen = max(Timestamp) by AccountUpn\n| order by SignIns desc",
+      "validation": {
+       "status": "fail",
+       "messages": [
+        "Error KS204: The name 'AADSignInEventsBeta' does not refer to any known table, tabular variable or function."
+       ]
+      },
+      "receipt": {
+       "engine": "error",
+       "message": "General_BadRequest: Request is invalid and cannot be executed."
+      }
+     },
+     {
+      "title": "Possible password spraying via Authenticated SMTP",
+      "kql": "AADSignInEventsBeta\n| where Timestamp > ago(7d)\n| where ClientAppUsed == \"Authenticated SMTP\" and ErrorCode != 0\n| summarize TargetedAccounts = dcount(AccountUpn), Attempts = count() by IPAddress, bin(Timestamp, 1h)\n| where TargetedAccounts >= 5\n| order by TargetedAccounts desc",
+      "validation": {
+       "status": "fail",
+       "messages": [
+        "Error KS204: The name 'AADSignInEventsBeta' does not refer to any known table, tabular variable or function."
+       ]
+      },
+      "receipt": {
+       "engine": "error",
+       "message": "General_BadRequest: Request is invalid and cannot be executed."
+      }
+     }
+    ],
+    "notes": []
+   }
+  },
+  {
+   "id": "story-7",
+   "rank": 7,
+   "score": 48,
+   "factors": {
+    "exploitation": 0,
+    "prevalence": 25,
+    "platform": 20,
+    "new_kev": 0,
+    "epss": 0,
+    "cvss": 0,
+    "sources": 3,
+    "chatter": 0,
+    "in_kev": false,
+    "epss_max": 0.0,
+    "cvss_max": 0
+   },
+   "title": "Microsoft Teams adds admin control to customize blocked file extension list",
+   "labels": {
+    "category": "other",
+    "exploitation": "none_known",
+    "prevalence": "ubiquitous",
+    "platform": "m365_entra",
+    "vendor": "Microsoft",
+    "product": "Teams"
+   },
+   "cves": [],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "BleepingComputer reports that Microsoft Teams now allows administrators to modify the list of file extensions that Teams treats as commonly associated with security threats, so organizations can align blocking with their own security requirements. The source gives only a brief summary and does not detail rollout timing, licensing requirements, default extension lists, or where the setting lives in the admin tooling.",
+    "why_it_matters": "Teams chats and channels are a known delivery path for malicious files, including external-tenant phishing that pushes executables and scripts. A customizable blocklist lets defenders cut off risky file types such as scripts, shortcuts and installers at the collaboration layer instead of relying only on endpoint controls. This is a hardening feature, not a vulnerability, and no exploitation is associated with it.",
+    "affected_versions": [],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "Check the Teams admin center and Microsoft documentation for the new file extension blocking setting and confirm whether it has reached your tenant.",
+     "Review the default blocked extension list and add file types your organization has no business need to exchange in Teams, such as script, shortcut, disk image and installer formats, after testing against business workflows.",
+     "Align the Teams blocklist with existing Exchange Online attachment filtering and Defender for Office 365 Safe Attachments policies so file-type controls are consistent across mail and chat.",
+     "Review external access and guest settings for Teams to limit unsolicited file sharing from untrusted tenants."
+    ],
+    "confidence": "medium",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "Microsoft Teams now lets admins block custom file extensions",
+     "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-teams-now-lets-admins-block-custom-file-extensions/",
+     "source": "BleepingComputer",
+     "kind": "news",
+     "published": "2026-12-28T13:28:56Z"
+    }
+   ],
+   "detection": {
+    "type": "none",
+    "sigma": null,
+    "hunting_steps": [],
+    "hunting_queries": [],
+    "notes": []
+   }
+  },
+  {
+   "id": "story-8",
+   "rank": 8,
+   "score": 47,
+   "factors": {
+    "exploitation": 40,
+    "prevalence": 4,
+    "platform": 0,
+    "new_kev": 0,
+    "epss": 0,
+    "cvss": 0,
+    "sources": 3,
+    "chatter": 0,
+    "in_kev": false,
+    "epss_max": 0.0,
+    "cvss_max": 0
+   },
+   "title": "Japan's Digital Agency discloses My Number Portal breach, suspends some online services",
+   "labels": {
+    "category": "breach",
+    "exploitation": "confirmed_in_wild",
+    "prevalence": "niche",
+    "platform": "other",
+    "vendor": "Digital Agency",
+    "product": "My Number Portal"
+   },
+   "cves": [],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "According to BleepingComputer, Japan's Digital Agency has disclosed unauthorized access to government application systems connected to the My Number Portal. The incident may have exposed data belonging to about 300,000 people, and some online services have been suspended. The sources do not say how the attackers got in, which systems were affected, or who is responsible.",
+    "why_it_matters": "This is a breach of a Japanese government citizen portal, not a vulnerability in products that most SOCs run, so there is nothing to patch and nothing direct to detect on Windows, M365 or edge devices. The main risk for organizations is follow-on phishing or fraud that uses the exposed personal data, especially against staff or customers in Japan.",
+    "affected_versions": [],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "If you have staff or customers in Japan, warn them about phishing and fraud that impersonate the Digital Agency or the My Number Portal.",
+     "Watch the Digital Agency's official notices for any technical details or indicators, and reassess if any are published.",
+     "Check whether your organization uses My Number Portal integrations or government application systems, and confirm with the relevant teams whether any of your data may be affected."
+    ],
+    "confidence": "medium",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "Japan suspends some online services after My Number Portal breach",
+     "url": "https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/",
+     "source": "BleepingComputer",
+     "kind": "news",
+     "published": "2026-12-28T22:51:08Z"
+    }
+   ],
+   "detection": {
+    "type": "none",
+    "sigma": null,
+    "hunting_steps": [],
+    "hunting_queries": [],
+    "notes": []
+   }
+  },
+  {
+   "id": "story-9",
+   "rank": 9,
+   "score": 47,
+   "factors": {
+    "exploitation": 40,
+    "prevalence": 4,
+    "platform": 0,
+    "new_kev": 0,
+    "epss": 0,
+    "cvss": 0,
+    "sources": 3,
+    "chatter": 0,
+    "in_kev": false,
+    "epss_max": 0.0,
+    "cvss_max": 0
+   },
+   "title": "University of Arizona shuts most campus systems and delays winter classes after cyberattack",
+   "labels": {
+    "category": "breach",
+    "exploitation": "confirmed_in_wild",
+    "prevalence": "niche",
+    "platform": "other",
+    "vendor": "University of Arizona",
+    "product": ""
+   },
+   "cves": [],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "The Record reports that a cyberattack forced the University of Arizona to take most of its campus systems offline and postpone winter classes. The report does not name the attacker, the initial access method, the malware involved, or whether data was stolen or encrypted. No CVEs, indicators of compromise, or technical details have been published so far.",
+    "why_it_matters": "A broad shutdown of campus systems is typical of a disruptive intrusion such as ransomware. Without technical details, there is nothing specific for defenders to hunt or patch yet. The incident is mainly relevant to education-sector teams and to organizations that share vendors, federated identity, or network connections with the university.",
+    "affected_versions": [],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "If your organization has trust relationships with the University of Arizona (federated identity, VPN links, shared vendors), review and temporarily restrict those connections until the university publishes more detail.",
+     "Watch for follow-up disclosures from the university or researchers that name the threat actor, entry vector, or indicators, and hunt for those once they are released.",
+     "Be alert to phishing that uses the incident as a lure, for example fake university notices sent to students, staff, or partners."
+    ],
+    "confidence": "medium",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "University of Arizona delays classes after cyberattack",
+     "url": "https://therecord.media/arizona-cyberattack-university-ai",
+     "source": "The Record",
+     "kind": "news",
+     "published": "2026-12-28T19:15:00Z"
+    }
+   ],
+   "detection": {
+    "type": "none",
+    "sigma": null,
+    "hunting_steps": [],
+    "hunting_queries": [],
+    "notes": []
+   }
+  },
+  {
+   "id": "story-10",
+   "rank": 10,
+   "score": 47,
+   "factors": {
+    "exploitation": 40,
+    "prevalence": 4,
+    "platform": 0,
+    "new_kev": 0,
+    "epss": 0,
+    "cvss": 0,
+    "sources": 3,
+    "chatter": 0,
+    "in_kev": false,
+    "epss_max": 0.0,
+    "cvss_max": 0
+   },
+   "title": "Vodafone reports cyberattack on its digital business; limited customer data accessed",
+   "labels": {
+    "category": "breach",
+    "exploitation": "confirmed_in_wild",
+    "prevalence": "niche",
+    "platform": "other",
+    "vendor": "Vodafone",
+    "product": ""
+   },
+   "cves": [],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "According to SecurityWeek, UK telecommunications company Vodafone says its digital business was hit by a cyberattack. Vodafone said limited information about some customers was accessed and that affected customers were notified by email. The sources give no details on the attack method, the threat actor, the data types involved, or the number of customers affected.",
+    "why_it_matters": "No technical details, CVEs or indicators have been published, so there is nothing specific to hunt for in Windows, M365 or edge telemetry. The main practical risk for organisations that use Vodafone services is follow-on phishing or social engineering that uses the exposed customer details or imitates Vodafone's breach-notification emails.",
+    "affected_versions": [],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "Check whether your organisation is a Vodafone customer and whether it received a breach notification email, and confirm that notification through a known Vodafone contact channel rather than links in the email.",
+     "Warn users, especially those who manage telecom accounts, about phishing and phone-based social engineering that impersonates Vodafone or references the incident.",
+     "Watch for SIM-swap or account-change attempts on corporate mobile lines and require strong verification on telecom account changes.",
+     "Track Vodafone's updates for disclosed data types or indicators and reassess if technical details are released."
+    ],
+    "confidence": "medium",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "UK Telecommunications Company Vodafone Says Digital Business Hit by a Cyberattack",
+     "url": "https://www.securityweek.com/uk-telecommunications-company-vodafone-says-digital-business-hit-by-a-cyberattack/",
+     "source": "SecurityWeek",
+     "kind": "news",
+     "published": "2026-12-28T09:57:23Z"
+    }
+   ],
+   "detection": {
+    "type": "none",
+    "sigma": null,
+    "hunting_steps": [],
+    "hunting_queries": [],
+    "notes": []
+   }
+  }
+ ],
+ "more_stories": [
+  {
+   "title": "Unit 42 reports attackers abusing RMM tools such as ScreenConnect and AnyDesk to deploy malware",
+   "score": 41,
+   "cves": [],
+   "sources": [
+    {
+     "title": "Abuse With RMMs: The Needle in a Haystack",
+     "url": "https://unit42.paloaltonetworks.com/rmm-abuse-threat-hunting/",
+     "source": "Unit 42"
+    }
+   ]
+  },
+  {
+   "title": "HaloPSA unauthenticated flaws reportedly exploited; self-hosted users urged to go offline",
+   "score": 40,
+   "cves": [
+    "CVE-2026-160777",
+    "CVE-2026-160778"
+   ],
+   "sources": [
+    {
+     "title": "CVE-2026-160777 (CRITICAL 9.3)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160777",
+     "source": "NVD"
+    },
+    {
+     "title": "CVE-2026-160778 (CRITICAL 9.2)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160778",
+     "source": "NVD"
+    },
+    {
+     "title": "HaloPSA urges self-hosted users to go offline amid zero-day attacks",
+     "url": "https://www.bleepingcomputer.com/news/security/halopsa-urges-self-hosted-users-to-go-offline-amid-zero-day-attacks/",
+     "source": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "Anthropic disables Claude Desktop device-fingerprinting module after privacy backlash",
+   "score": 27,
+   "cves": [],
+   "sources": [
+    {
+     "title": "Anthropic removes Claude app system scanner after privacy backlash",
+     "url": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/",
+     "source": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "Papercut SMTP flaw exposes stored SMTP passwords via unauthenticated logs endpoint",
+   "score": 24,
+   "cves": [
+    "CVE-2026-161359"
+   ],
+   "sources": [
+    {
+     "title": "CVE-2026-161359 (HIGH 8.7)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161359",
+     "source": "NVD"
+    }
+   ]
+  },
+  {
+   "title": "SOGo SQL injection allows unauthenticated session key attack and database access",
+   "score": 9,
+   "cves": [
+    "CVE-2026-160954"
+   ],
+   "sources": [
+    {
+     "title": "CVE-2026-160954 (CRITICAL 9.3)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160954",
+     "source": "NVD"
+    }
+   ]
+  },
+  {
+   "title": "TimeTracker SAML login flaw allows unauthenticated session for accounts without 2FA",
+   "score": 9,
+   "cves": [
+    "CVE-2026-161356"
+   ],
+   "sources": [
+    {
+     "title": "CVE-2026-161356 (CRITICAL 9.3)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161356",
+     "source": "NVD"
+    }
+   ]
+  },
+  {
+   "title": "Tunarr flaw lets unauthenticated attackers rebind media sources and capture access tokens",
+   "score": 9,
+   "cves": [
+    "CVE-2026-161355"
+   ],
+   "sources": [
+    {
+     "title": "CVE-2026-161355 (CRITICAL 9.2)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161355",
+     "source": "NVD"
+    }
+   ]
+  },
+  {
+   "title": "Unmark SQL injection allows unauthenticated database read and account takeover",
+   "score": 9,
+   "cves": [
+    "CVE-2026-161347"
+   ],
+   "sources": [
+    {
+     "title": "CVE-2026-161347 (CRITICAL 9.3)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161347",
+     "source": "NVD"
+    }
+   ]
+  },
+  {
+   "title": "madong-admin missing authorization exposes stored secrets and storage credentials",
+   "score": 4,
+   "cves": [
+    "CVE-2026-160839"
+   ],
+   "sources": [
+    {
+     "title": "CVE-2026-160839 (HIGH 8.7)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160839",
+     "source": "NVD"
+    }
+   ]
+  },
+  {
+   "title": "MikoPBX unauthenticated path traversal allows reading arbitrary appliance files",
+   "score": 4,
+   "cves": [
+    "CVE-2026-160790"
+   ],
+   "sources": [
+    {
+     "title": "CVE-2026-160790 (HIGH 8.7)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160790",
+     "source": "NVD"
+    }
+   ]
+  },
+  {
+   "title": "NanoClaw path traversal lets remote senders write arbitrary files on the host",
+   "score": 4,
+   "cves": [
+    "CVE-2026-160881"
+   ],
+   "sources": [
+    {
+     "title": "CVE-2026-160881 (HIGH 8.7)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160881",
+     "source": "NVD"
+    }
+   ]
+  },
+  {
+   "title": "MCPHub Desktop updater signing key committed publicly, enabling signed malicious updates",
+   "score": 4,
+   "cves": [
+    "CVE-2026-161333"
+   ],
+   "sources": [
+    {
+     "title": "CVE-2026-161333 (HIGH 7.7)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161333",
+     "source": "NVD"
+    }
+   ]
+  },
+  {
+   "title": "NewsBlur authorization bypass exposes private saved stories and folder feeds",
+   "score": 4,
+   "cves": [
+    "CVE-2026-161354"
+   ],
+   "sources": [
+    {
+     "title": "CVE-2026-161354 (HIGH 8.7)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-161354",
+     "source": "NVD"
+    }
+   ]
+  },
+  {
+   "title": "TranslateBooksWithLLMs path traversal allows unauthenticated directory deletion",
+   "score": 4,
+   "cves": [
+    "CVE-2026-160960"
+   ],
+   "sources": [
+    {
+     "title": "CVE-2026-160960 (HIGH 8.8)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160960",
+     "source": "NVD"
+    }
+   ]
+  }
+ ],
+ "kev_new": [
+  {
+   "cve": "CVE-2026-152654",
+   "vendor": "SonicWall",
+   "product": "SMA1000 Appliances",
+   "name": "SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+   "date_added": "2026-12-28",
+   "due_date": "2026-12-31",
+   "ransomware": "Unknown",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654"
+  },
+  {
+   "cve": "CVE-2026-139968",
+   "vendor": "Six Apart",
+   "product": "Movable Type",
+   "name": "Six Apart Movable Type Code Injection Vulnerability",
+   "date_added": "2026-12-28",
+   "due_date": "2026-12-31",
+   "ransomware": "Unknown",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139968"
+  },
+  {
+   "cve": "CVE-2026-155261",
+   "vendor": "Rocket Software",
+   "product": "Rocket Terminal Emulator",
+   "name": "Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability",
+   "date_added": "2026-12-28",
+   "due_date": "2026-12-31",
+   "ransomware": "Unknown",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155261"
+  }
+ ],
+ "early_signals": [],
+ "explainer": {
+  "concept": "SMTP AUTH basic authentication: the legacy login path that skips MFA",
+  "dek": "SMTP AUTH with basic authentication lets a mail client or device send email through Exchange Online using only a username and password, with no way to require a second factor.",
+  "why_today": "Microsoft plans to start disabling SMTP basic authentication in Exchange Online by default in late January 2027. Analysts need to know what will break, why attackers have relied on this path, and how to find who still uses it.",
+  "related_story_ids": [
+   "story-6"
+  ],
+  "parts": [
+   {
+    "heading": "How it works",
+    "paragraphs": [
+     "SMTP AUTH is the authenticated submission mode clients use to send mail, normally to smtp.office365.com on port 587 with STARTTLS. With basic authentication, the client sends the mailbox username and password, only lightly encoded, inside the TLS session. The server either accepts or rejects that pair. There is no interactive step, so Entra ID cannot prompt for MFA or evaluate most sign-in risk signals the way it does for modern OAuth-based logins.",
+     "Microsoft retired basic authentication for most Exchange Online protocols, including EWS, POP, IMAP, ActiveSync and remote PowerShell, in 2022. SMTP AUTH was left out because so many printers, scanners, line-of-business applications and scripts depended on it. That exception is what the upcoming default change addresses. The alternative is SMTP AUTH using OAuth 2.0, and many older devices and apps cannot do it."
+    ]
+   },
+   {
+    "heading": "What an attacker gains",
+    "paragraphs": [
+     "Any protocol that accepts a bare password is a natural target for password spraying and credential stuffing. A correct guess works immediately, even on an account that has MFA for interactive sign-ins, unless Conditional Access or tenant settings block legacy authentication. Attackers also use basic auth to check credentials quietly: a success confirms the password without triggering an MFA prompt the user might report.",
+     "Once an attacker can authenticate to SMTP AUTH, they can send mail as that mailbox from anywhere. That supports internal phishing and business email compromise from a trusted sender. Shared service accounts used by devices are especially attractive, because they often have old passwords, are excluded from MFA, and nobody watches their sign-ins."
+    ]
+   },
+   {
+    "heading": "What it looks like in telemetry",
+    "paragraphs": [
+     "In Entra ID sign-in logs, SMTP basic auth shows up with the client app value Authenticated SMTP. Conditional Access groups it under the Other clients (legacy authentication) condition. In Microsoft Sentinel, the SigninLogs table exposes this in the ClientAppUsed field. Filtering on it, together with result codes, source IP and user agent, separates expected device traffic from spraying.",
+     "Patterns worth investigating include many failed Authenticated SMTP attempts against different users from one IP or ASN, and a successful legacy sign-in for a user who normally only signs in interactively. Also look at a device service account authenticating from an IP outside your known egress ranges, and a burst of outbound mail from a mailbox right after a legacy sign-in."
+    ]
+   },
+   {
+    "heading": "How to prevent abuse",
+    "paragraphs": [
+     "Exchange Online controls SMTP AUTH at two levels: an organization-wide transport setting and a per-mailbox setting, where the per-mailbox value overrides the organization value. The recommended posture is to disable it for the organization and enable it only on the specific mailboxes that need it. Separately, a Conditional Access policy that blocks legacy authentication clients, or security defaults in smaller tenants, stops basic auth sign-ins at the identity layer.",
+     "For devices and applications that cannot move to OAuth, the usual options are a connector-based SMTP relay restricted to your own IP addresses or certificate, or a dedicated sending service. Microsoft has not yet published every detail of the January change, including exemptions and re-enable options, so build the inventory now rather than waiting for things to break."
+    ]
+   }
+  ],
+  "takeaways": [
+   "Query SigninLogs for ClientAppUsed equal to Authenticated SMTP over the last 30 days and list every user, application and source IP still using it.",
+   "Check the organization-wide SMTP AUTH setting and per-mailbox overrides in Exchange Online, and disable SMTP AUTH everywhere except an explicit, documented allow list.",
+   "Deploy or verify a Conditional Access policy that blocks legacy authentication clients, run it in report-only mode first, and review exclusions.",
+   "Move printers, scanners and applications to OAuth SMTP AUTH or an IP- or certificate-restricted connector relay before late January 2027, and rotate passwords on any shared service mailboxes they used.",
+   "Alert on repeated failed Authenticated SMTP sign-ins across many accounts from one source, and on any successful legacy sign-in for an account not on the allow list."
+  ],
+  "unsupported_cves": [],
+  "model": "claude-opus-5-5"
+ },
+ "good_news": [
+  {
+   "headline": "Microsoft Teams lets admins customize the list of blocked file extensions",
+   "summary": "BleepingComputer reports that Microsoft Teams now allows administrators to modify the list of file extensions it treats as commonly associated with security threats. Organizations can align Teams file blocking with their own security requirements. The report does not detail rollout timing, licensing, or where the setting lives.",
+   "kind": "new_defense",
+   "sources": [
+    {
+     "title": "Microsoft Teams now lets admins block custom file extensions",
+     "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-teams-now-lets-admins-block-custom-file-extensions/",
+     "source": "BleepingComputer",
+     "published": "2026-12-28T13:28:56Z"
+    }
+   ],
+   "unsupported_cves": [],
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "explainer_status": "ok",
+ "sources_status": {
+  "CISA KEV": "ok 3",
+  "NVD": "ok 19",
+  "BleepingComputer": "ok 8",
+  "The Record": "ok 2",
+  "The DFIR Report": "ok 0",
+  "Cisco Talos": "ok 0",
+  "Unit 42": "ok 1",
+  "Microsoft Security Blog": "ok 0",
+  "SANS ISC": "ok 0",
+  "Huntress": "ok 1",
+  "watchTowr Labs": "ok 0",
+  "Rapid7": "ok 0",
+  "SecurityWeek": "ok 4",
+  "Krebs on Security": "ok 0",
+  "CISA Advisories": "ok 1",
+  "MSRC Security Update Guide": "ok 76",
+  "Bluesky": "ok 0",
+  "Mastodon": "ok 29",
+  "r/netsec": "error FetchError: 404 https://www.reddit.com/r/netsec/new/.rss",
+  "Hacker News": "ok 3",
+  "SigmaHQ new rules": "ok 0",
+  "EPSS": "ok 118"
+ },
+ "stats": {
+  "items": {
+   "news": 16,
+   "advisory": 77,
+   "kev": 3,
+   "nvd": 19,
+   "social": 32,
+   "sigma": 0
+  },
+  "stories_found": 24,
+  "kql_parser": "available",
+  "receipts": {
+   "status": "ran",
+   "engine": "Kusto emulator 1.0.9810.23682",
+   "baseline_events": 1338,
+   "baseline_seed": 20261110
+  }
+ }
+}
