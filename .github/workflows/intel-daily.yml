@@ -159,6 +159,13 @@ jobs:
           VERDICT: ${{ steps.gates.outputs.verdict }}
         run: |
           branch="intel/edition-$DATE"
+          # The repository ruleset refuses force-pushes and deletions on every
+          # branch, so a branch left by an earlier run of this date can be
+          # neither replaced nor removed. Give the re-run a branch of its own.
+          existing=$(git ls-remote --heads origin "refs/heads/$branch")
+          if [ -n "$existing" ]; then
+            branch="$branch-r$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          fi
           git config user.name "intel-brief bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branch"
@@ -169,8 +176,7 @@ jobs:
             exit 1
           fi
           git commit -m "Intel brief edition $DATE"
-          # Bot-owned branch: a same-day re-run replaces it.
-          git push --force origin "$branch"
+          git push origin "$branch"
           python - "$DATE" > "$RUNNER_TEMP/pr-body.md" <<'EOF'
           import json, sys
           d = sys.argv[1]
@@ -209,12 +215,21 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           BRANCH: ${{ steps.pr.outputs.branch }}
+          DATE: ${{ steps.date.outputs.date }}
         run: |
           # No --delete-branch: that branch is checked out here, so gh's local
           # cleanup can fail and make a successful publish look broken.
           if out=$(gh pr merge "$BRANCH" --squash 2>&1); then
             echo "::notice::Published $BRANCH to intel.brycemaxheimer.com."
             git push origin --delete "$BRANCH" || true
+            # A held pull request for the same date is now superseded.
+            gh pr list --state open --limit 200 --json number,headRefName \
+              --jq '.[] | select(.headRefName == "intel/edition-" + env.DATE
+                        or (.headRefName | startswith("intel/edition-" + env.DATE + "-r")))
+                        | select(.headRefName != env.BRANCH) | .number' \
+              | while read -r old; do
+                  gh pr close "$old" --comment "Superseded: a rebuilt $DATE edition was published from $BRANCH." || true
+                done || true
           else
             echo "$out"
             # `main` is a protected branch. If its rules require an approving
