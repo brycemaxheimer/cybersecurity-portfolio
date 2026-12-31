@@ -1,0 +1,1793 @@
+{
+ "schema": 1,
+ "date": "2026-12-31",
+ "generated_at": "2026-12-31T17:53:09Z",
+ "generator": "intel-brief 0.1.0",
+ "models": {
+  "triage": "claude-haiku-5-5",
+  "writeup": "claude-opus-5-5",
+  "triage_method": "model"
+ },
+ "window": {
+  "since": "2026-12-30T05:00:00+00:00",
+  "until": "2026-12-31T05:00:00+00:00"
+ },
+ "stories": [
+  {
+   "id": "story-1",
+   "rank": 1,
+   "score": 92,
+   "factors": {
+    "exploitation": 40,
+    "prevalence": 18,
+    "platform": 20,
+    "new_kev": 10,
+    "epss": 0,
+    "cvss": 0,
+    "sources": 0,
+    "chatter": 4,
+    "in_kev": true,
+    "epss_max": 0.0389,
+    "cvss_max": 0
+   },
+   "title": "CISA adds four PaperCut NG/MF flaws to KEV, including unauthenticated token access",
+   "labels": {
+    "category": "vulnerability",
+    "exploitation": "confirmed_in_wild",
+    "prevalence": "widespread",
+    "platform": "windows",
+    "vendor": "PaperCut",
+    "product": "PaperCut NG/MF"
+   },
+   "cves": [
+    {
+     "id": "CVE-2026-94182",
+     "cvss": 9.3,
+     "severity": "CRITICAL",
+     "products": [
+      "papercut papercut mf",
+      "papercut papercut ng"
+     ],
+     "epss": 0.01693,
+     "percentile": 0.78588,
+     "in_kev": true,
+     "kev_due": "2027-01-02",
+     "poc": [
+      {
+       "url": "https://github.com/hashgraph-online/cve-2026-94182-papercut-release-station-token",
+       "name": "hashgraph-online/cve-2026-94182-papercut-release-station-token",
+       "stars": 0,
+       "created": "2026-12-11"
+      },
+      {
+       "url": "https://github.com/safebyte-sbc/papercut-cve-2026-94182",
+       "name": "safebyte-sbc/papercut-cve-2026-94182",
+       "stars": 0,
+       "created": "2026-12-13"
+      }
+     ],
+     "sigmahq_rules": 0
+    },
+    {
+     "id": "CVE-2026-160616",
+     "cvss": 7.1,
+     "severity": "HIGH",
+     "products": [
+      "papercut papercut mf",
+      "papercut papercut ng"
+     ],
+     "epss": 0.00983,
+     "percentile": 0.6426,
+     "in_kev": true,
+     "kev_due": "2027-01-13",
+     "poc": [],
+     "sigmahq_rules": 0
+    },
+    {
+     "id": "CVE-2026-160618",
+     "cvss": 5.9,
+     "severity": "MEDIUM",
+     "products": [
+      "papercut papercut mf",
+      "papercut papercut ng"
+     ],
+     "epss": 0.01024,
+     "percentile": 0.65452,
+     "in_kev": true,
+     "kev_due": "2027-01-13",
+     "poc": [],
+     "sigmahq_rules": 0
+    },
+    {
+     "id": "CVE-2026-160619",
+     "cvss": 9.2,
+     "severity": "CRITICAL",
+     "products": [
+      "papercut papercut mf",
+      "papercut papercut ng"
+     ],
+     "epss": 0.03891,
+     "percentile": 0.90877,
+     "in_kev": true,
+     "kev_due": "2027-01-02",
+     "poc": [
+      {
+       "url": "https://github.com/foxcornlab/papercut-scanner",
+       "name": "foxcornlab/papercut-scanner",
+       "stars": 0,
+       "created": "2026-12-29"
+      },
+      {
+       "url": "https://github.com/koalstingkdelaney-gif/ghostcorp-papercut-mitigation",
+       "name": "koalstingkdelaney-gif/ghostcorp-papercut-mitigation",
+       "stars": 0,
+       "created": "2026-12-31"
+      }
+     ],
+     "sigmahq_rules": 0
+    }
+   ],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "On 30 December 2026 CISA added four PaperCut NG/MF vulnerabilities to its Known Exploited Vulnerabilities catalog. CISA describes CVE-2026-94182 (CVSS 9.3) as a weak authentication flaw in the Release Station XML-RPC function that lets an unauthenticated remote attacker obtain a valid token. CVE-2026-160616 (CVSS 7.1) lets a low-privileged authenticated user change restricted configuration and security settings through an external API. CVE-2026-160618 (CVSS 5.9) lets a privileged attacker write content to locations writable by the Application Server account, and CVE-2026-160619 (CVSS 9.2) is a deserialization flaw that leads to code execution with Application Server privileges when a crafted file is placed in a sensitive location; CISA attributes the last two to PaperCut MF specifically, and affected and fixed versions are not stated.",
+    "why_it_matters": "Taken together, the flaws describe a plausible path from unauthenticated access to code execution on the PaperCut Application Server, which typically runs on Windows servers with broad network reach; CISA confirms exploitation and public proof-of-concept code exists for CVE-2026-94182 and CVE-2026-160619. KEV due dates are 2 January 2027 for the two critical CVEs and 13 January 2027 for the other two, and EPSS scores range from 1.0% to 3.9%. Any PaperCut server reachable from the internet or from broad user segments should be treated as urgent.",
+    "affected_versions": [
+     "PaperCut NG/MF (specific affected versions not stated by the sources)"
+    ],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "Apply PaperCut's vendor-recommended updates and mitigations for all four CVEs before 2 January 2027; follow PaperCut's advisory for the exact fixed releases.",
+     "Remove internet exposure of PaperCut Application Server and Release Station interfaces and restrict access to the management and XML-RPC endpoints to trusted hosts.",
+     "Hunt on PaperCut servers for child processes spawned by the Application Server and for unexpected files written by it, especially since exploitation is confirmed.",
+     "Review PaperCut configuration and security settings, admin accounts and API keys for unauthorized changes, and rotate credentials and tokens if tampering is suspected.",
+     "If compromise is suspected, follow CISA's forensic triage guidance and preserve PaperCut application logs before remediation."
+    ],
+    "confidence": "medium",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "CVE-2026-94182: PaperCut NG/MF Weak Authentication Vulnerability",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-94182",
+     "source": "CISA KEV",
+     "kind": "kev",
+     "published": "2026-12-30T00:00:00Z"
+    },
+    {
+     "title": "CVE-2026-160616: PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160616",
+     "source": "CISA KEV",
+     "kind": "kev",
+     "published": "2026-12-30T00:00:00Z"
+    },
+    {
+     "title": "CVE-2026-160618: PaperCut MF External Control of File Name or Path Vulnerability",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160618",
+     "source": "CISA KEV",
+     "kind": "kev",
+     "published": "2026-12-30T00:00:00Z"
+    },
+    {
+     "title": "CVE-2026-160619: PaperCut MF Deserialization of Untrusted Data Vulnerability",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160619",
+     "source": "CISA KEV",
+     "kind": "kev",
+     "published": "2026-12-30T00:00:00Z"
+    }
+   ],
+   "detection": {
+    "type": "behavioral",
+    "sigma": {
+     "origin": "ai",
+     "title": "Suspicious Child Process Spawned by PaperCut Application Server",
+     "url": null,
+     "yaml": "title: Suspicious Child Process Spawned by PaperCut Application Server\nid: 94f69488-9e1c-51ab-9c78-bdf429e4e282\nstatus: experimental\ndescription: Detects shells, script hosts and common download or execution utilities launched by the PaperCut NG/MF Application Server, which may indicate code execution following exploitation of PaperCut flaws such as CVE-2026-160619. AI-generated, untested.\nreferences:\n- https://nvd.nist.gov/vuln/detail/CVE-2026-94182\n- https://nvd.nist.gov/vuln/detail/CVE-2026-160616\n- https://nvd.nist.gov/vuln/detail/CVE-2026-160618\n- https://nvd.nist.gov/vuln/detail/CVE-2026-160619\nauthor: intel-brief (AI-generated, untested)\ndate: '2026-12-31'\ntags:\n- attack.t1190\n- attack.execution\n- attack.t1059\n- cve.2026-94182\n- cve.2026-160616\n- cve.2026-160618\n- cve.2026-160619\nlogsource:\n  product: windows\n  category: process_creation\ndetection:\n  selection_parent:\n    ParentImage|endswith: \\pc-app.exe\n  selection_parent_java:\n    ParentImage|contains:\n    - \\PaperCut MF\\\n    - \\PaperCut NG\\\n    ParentImage|endswith:\n    - \\java.exe\n    - \\javaw.exe\n  selection_child:\n    Image|endswith:\n    - \\cmd.exe\n    - \\powershell.exe\n    - \\pwsh.exe\n    - \\wscript.exe\n    - \\cscript.exe\n    - \\mshta.exe\n    - \\rundll32.exe\n    - \\regsvr32.exe\n    - \\certutil.exe\n    - \\bitsadmin.exe\n    - \\curl.exe\n    - \\whoami.exe\n    - \\net.exe\n    - \\net1.exe\n    - \\nltest.exe\n  condition: 1 of selection_parent* and selection_child\nfalsepositives:\n- Administrator-configured PaperCut scripts or integrations that legitimately invoke shell commands; baseline and exclude known command lines\nlevel: high\n",
+     "check": {
+      "status": "pass",
+      "messages": [
+       "No rule errors found.",
+       "No condition errors found.",
+       "No validation issues found.",
+       "Parsing Sigma rules",
+       "Checking Sigma rules"
+      ]
+     },
+     "conversions": {
+      "kql": {
+       "label": "Defender XDR / Sentinel KQL",
+       "query": "DeviceProcessEvents\n| where (InitiatingProcessFolderPath endswith \"\\\\pc-app.exe\" or ((InitiatingProcessFolderPath contains \"\\\\PaperCut MF\\\\\" or InitiatingProcessFolderPath contains \"\\\\PaperCut NG\\\\\") and (InitiatingProcessFolderPath endswith \"\\\\java.exe\" or InitiatingProcessFolderPath endswith \"\\\\javaw.exe\"))) and (FolderPath endswith \"\\\\cmd.exe\" or FolderPath endswith \"\\\\powershell.exe\" or FolderPath endswith \"\\\\pwsh.exe\" or FolderPath endswith \"\\\\wscript.exe\" or FolderPath endswith \"\\\\cscript.exe\" or FolderPath endswith \"\\\\mshta.exe\" or FolderPath endswith \"\\\\rundll32.exe\" or FolderPath endswith \"\\\\regsvr32.exe\" or FolderPath endswith \"\\\\certutil.exe\" or FolderPath endswith \"\\\\bitsadmin.exe\" or FolderPath endswith \"\\\\curl.exe\" or FolderPath endswith \"\\\\whoami.exe\" or FolderPath endswith \"\\\\net.exe\" or FolderPath endswith \"\\\\net1.exe\" or FolderPath endswith \"\\\\nltest.exe\")",
+       "error": null,
+       "validation": {
+        "status": "pass",
+        "messages": []
+       },
+       "receipt": {
+        "engine": "ran",
+        "baseline": {
+         "events": 500,
+         "hits": 0,
+         "tables": [
+          "DeviceProcessEvents"
+         ]
+        },
+        "cases": {
+         "status": "pass",
+         "positive": 19,
+         "positive_fired": 19,
+         "negative": 5,
+         "negative_fired": 0,
+         "disagreements": [],
+         "skipped": 0
+        }
+       }
+      },
+      "spl": {
+       "label": "Splunk SPL",
+       "query": "ParentImage=\"*\\\\pc-app.exe\" OR (ParentImage IN (\"*\\\\PaperCut MF\\\\*\", \"*\\\\PaperCut NG\\\\*\") ParentImage IN (\"*\\\\java.exe\", \"*\\\\javaw.exe\")) Image IN (\"*\\\\cmd.exe\", \"*\\\\powershell.exe\", \"*\\\\pwsh.exe\", \"*\\\\wscript.exe\", \"*\\\\cscript.exe\", \"*\\\\mshta.exe\", \"*\\\\rundll32.exe\", \"*\\\\regsvr32.exe\", \"*\\\\certutil.exe\", \"*\\\\bitsadmin.exe\", \"*\\\\curl.exe\", \"*\\\\whoami.exe\", \"*\\\\net.exe\", \"*\\\\net1.exe\", \"*\\\\nltest.exe\")",
+       "error": null
+      },
+      "elastic": {
+       "label": "Elastic (Lucene, ECS)",
+       "query": "(process.parent.executable.caseless:*\\\\pc\\-app.exe OR ((process.parent.executable.caseless:(*\\\\PaperCut\\ MF\\\\* OR *\\\\PaperCut\\ NG\\\\*)) AND (process.parent.executable.caseless:(*\\\\java.exe OR *\\\\javaw.exe)))) AND (process.executable.caseless:(*\\\\cmd.exe OR *\\\\powershell.exe OR *\\\\pwsh.exe OR *\\\\wscript.exe OR *\\\\cscript.exe OR *\\\\mshta.exe OR *\\\\rundll32.exe OR *\\\\regsvr32.exe OR *\\\\certutil.exe OR *\\\\bitsadmin.exe OR *\\\\curl.exe OR *\\\\whoami.exe OR *\\\\net.exe OR *\\\\net1.exe OR *\\\\nltest.exe))",
+       "error": null
+      }
+     }
+    },
+    "hunting_steps": [
+     "Inventory all PaperCut NG/MF Application Servers and confirm their version and internet exposure.",
+     "Search process telemetry on those servers for cmd, PowerShell, script hosts or LOLBins spawned by pc-app.exe or the bundled Java runtime.",
+     "Review file writes by the Application Server process for new executables, scripts, archives or serialized objects outside normal data and log paths.",
+     "Check inbound network connections to PaperCut servers from external or unusual internal addresses, focusing on the period since the KEV listing.",
+     "Audit PaperCut admin logs for configuration or security-setting changes made by non-admin accounts or via the API."
+    ],
+    "hunting_queries": [
+     {
+      "title": "Shells and LOLBins spawned by PaperCut Application Server",
+      "kql": "DeviceProcessEvents | where Timestamp > ago(30d) | where InitiatingProcessFileName =~ \"pc-app.exe\" or (InitiatingProcessFolderPath has \"papercut\" and InitiatingProcessFileName in~ (\"java.exe\",\"javaw.exe\")) | where FileName in~ (\"cmd.exe\",\"powershell.exe\",\"pwsh.exe\",\"wscript.exe\",\"cscript.exe\",\"mshta.exe\",\"rundll32.exe\",\"regsvr32.exe\",\"certutil.exe\",\"bitsadmin.exe\",\"curl.exe\",\"whoami.exe\",\"net.exe\",\"net1.exe\",\"nltest.exe\") | project Timestamp, DeviceName, AccountName, InitiatingProcessFileName, InitiatingProcessFolderPath, FileName, ProcessCommandLine",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 500,
+        "hits": 0,
+        "tables": [
+         "DeviceProcessEvents"
+        ]
+       }
+      }
+     },
+     {
+      "title": "Suspicious file writes by PaperCut Application Server",
+      "kql": "DeviceFileEvents | where Timestamp > ago(30d) | where InitiatingProcessFileName =~ \"pc-app.exe\" or (InitiatingProcessFolderPath has \"papercut\" and InitiatingProcessFileName in~ (\"java.exe\",\"javaw.exe\")) | where ActionType in (\"FileCreated\",\"FileModified\") | where FileName endswith \".exe\" or FileName endswith \".dll\" or FileName endswith \".ps1\" or FileName endswith \".bat\" or FileName endswith \".cmd\" or FileName endswith \".vbs\" or FileName endswith \".jsp\" or FileName endswith \".jar\" or FileName endswith \".ser\" | project Timestamp, DeviceName, InitiatingProcessFileName, FolderPath, FileName, SHA256",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 150,
+        "hits": 0,
+        "tables": [
+         "DeviceFileEvents"
+        ]
+       }
+      }
+     },
+     {
+      "title": "Devices exposed to the PaperCut KEV CVEs",
+      "kql": "DeviceTvmSoftwareVulnerabilities | where CveId in (\"CVE-2026-94182\",\"CVE-2026-160616\",\"CVE-2026-160618\",\"CVE-2026-160619\") or SoftwareVendor has \"papercut\" | summarize CVEs = make_set(CveId) by DeviceName, SoftwareName, SoftwareVersion",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 0,
+        "hits": 0,
+        "tables": [
+         "DeviceTvmSoftwareVulnerabilities"
+        ]
+       }
+      }
+     }
+    ],
+    "notes": []
+   }
+  },
+  {
+   "id": "story-2",
+   "rank": 2,
+   "score": 81,
+   "factors": {
+    "exploitation": 40,
+    "prevalence": 18,
+    "platform": 20,
+    "new_kev": 0,
+    "epss": 0,
+    "cvss": 0,
+    "sources": 3,
+    "chatter": 0,
+    "in_kev": false,
+    "epss_max": 0.0,
+    "cvss_max": 0
+   },
+   "title": "CISA adds seven exploited flaws, including SonicWall SMA 1000, to KEV catalog",
+   "labels": {
+    "category": "vulnerability",
+    "exploitation": "confirmed_in_wild",
+    "prevalence": "widespread",
+    "platform": "edge_device",
+    "vendor": "",
+    "product": ""
+   },
+   "cves": [],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "According to SecurityWeek, CISA added seven actively exploited vulnerabilities to its Known Exploited Vulnerabilities catalog on or around 30 December 2026 and urged immediate patching. The affected products named are GLPI, Carel boss, Nu.Validator, Movable Type, SonicWall SMA 1000 and Rocket software. The available reporting does not list CVE identifiers, affected versions, fixed versions or KEV due dates, and does not say which of the products accounts for two of the seven flaws.",
+    "why_it_matters": "KEV listing means CISA has evidence of exploitation in the wild. The SonicWall SMA 1000 remote access appliance is the most relevant item for edge-device defenders, and GLPI and Movable Type are commonly internet-facing web applications. Because CVE and version details are missing from the reporting, teams need to pull the KEV entries and vendor advisories directly before they can confirm exposure.",
+    "affected_versions": [],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "Review the CISA KEV catalog entries added around 30 December 2026 to get the CVE IDs, required actions and due dates for each of the seven flaws.",
+     "Inventory any SonicWall SMA 1000 appliances, apply the fixes in SonicWall's advisory, and restrict management interfaces to trusted networks.",
+     "Identify internet-facing GLPI, Movable Type, Nu.Validator, Carel boss and Rocket deployments and patch or isolate them according to the vendor guidance.",
+     "Review SMA 1000 appliance logs and VPN session records for unusual administrative logins or sessions from unfamiliar sources since late December 2026.",
+     "On web servers hosting GLPI or Movable Type, look for newly written script files and web server processes spawning command shells."
+    ],
+    "confidence": "low",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "CISA Urges Immediate Patching of Seven Exploited Vulnerabilities",
+     "url": "https://www.securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities/",
+     "source": "SecurityWeek",
+     "kind": "news",
+     "published": "2026-12-30T17:34:33Z"
+    }
+   ],
+   "detection": {
+    "type": "hunting_only",
+    "sigma": null,
+    "hunting_steps": [
+     "Obtain the CVE IDs for the seven new KEV entries from CISA and the vendor advisories.",
+     "Use Defender Vulnerability Management to find devices running GLPI, Movable Type or other named software and match them against those CVEs.",
+     "Inventory SonicWall SMA 1000 appliances from asset records, since agent-based tools will not see them, and confirm their firmware against SonicWall's fixed releases.",
+     "On Windows hosts running the affected web applications, hunt for web server processes launching shells or scripting engines.",
+     "Check endpoints for outbound connections to SMA 1000 appliances that come from unexpected internal hosts, and review appliance admin access."
+    ],
+    "hunting_queries": [
+     {
+      "title": "Devices with GLPI, Movable Type or SonicWall software vulnerabilities",
+      "kql": "DeviceTvmSoftwareVulnerabilities\n| where SoftwareName has_any (\"glpi\", \"movable\", \"sonicwall\", \"validator\")\n| summarize CVEs = make_set(CveId), Devices = dcount(DeviceId) by SoftwareVendor, SoftwareName, SoftwareVersion\n| order by Devices desc",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 0,
+        "hits": 0,
+        "tables": [
+         "DeviceTvmSoftwareVulnerabilities"
+        ]
+       }
+      }
+     },
+     {
+      "title": "Web server processes spawning shells on application hosts",
+      "kql": "DeviceProcessEvents\n| where Timestamp > ago(14d)\n| where InitiatingProcessFileName in~ (\"w3wp.exe\", \"httpd.exe\", \"php-cgi.exe\", \"php.exe\", \"nginx.exe\", \"perl.exe\")\n| where FileName in~ (\"cmd.exe\", \"powershell.exe\", \"pwsh.exe\", \"whoami.exe\", \"certutil.exe\", \"bitsadmin.exe\")\n| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessCommandLine, FileName, ProcessCommandLine, AccountName",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 500,
+        "hits": 0,
+        "tables": [
+         "DeviceProcessEvents"
+        ]
+       }
+      }
+     }
+    ],
+    "notes": []
+   }
+  },
+  {
+   "id": "story-3",
+   "rank": 3,
+   "score": 78,
+   "factors": {
+    "exploitation": 40,
+    "prevalence": 4,
+    "platform": 20,
+    "new_kev": 10,
+    "epss": 0,
+    "cvss": 0,
+    "sources": 0,
+    "chatter": 4,
+    "in_kev": true,
+    "epss_max": 0.0167,
+    "cvss_max": 0
+   },
+   "title": "CISA adds three chainable Trellix HX Console flaws to KEV as actively exploited",
+   "labels": {
+    "category": "vulnerability",
+    "exploitation": "confirmed_in_wild",
+    "prevalence": "niche",
+    "platform": "windows",
+    "vendor": "Trellix",
+    "product": "HX Console"
+   },
+   "cves": [
+    {
+     "id": "CVE-2026-107105",
+     "cvss": 9.2,
+     "severity": "CRITICAL",
+     "products": [
+      "trellix endpoint security hx server"
+     ],
+     "epss": 0.01399,
+     "percentile": 0.74177,
+     "in_kev": true,
+     "kev_due": "2027-01-02",
+     "poc": [],
+     "sigmahq_rules": 0
+    },
+    {
+     "id": "CVE-2026-13403",
+     "cvss": 10.0,
+     "severity": "CRITICAL",
+     "products": [
+      "trellix endpoint security hx server"
+     ],
+     "epss": 0.0167,
+     "percentile": 0.78287,
+     "in_kev": true,
+     "kev_due": "2027-01-02",
+     "poc": [],
+     "sigmahq_rules": 0
+    },
+    {
+     "id": "CVE-2026-107101",
+     "cvss": 9.2,
+     "severity": "CRITICAL",
+     "products": [
+      "trellix endpoint security hx server"
+     ],
+     "epss": 0.01346,
+     "percentile": 0.73158,
+     "in_kev": true,
+     "kev_due": "2027-01-02",
+     "poc": [],
+     "sigmahq_rules": 0
+    }
+   ],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "On 30 December 2026, CISA added three critical Trellix HX Console vulnerabilities to its Known Exploited Vulnerabilities catalog, meaning they are being exploited in the wild. CISA describes CVE-2026-107101 as an authentication bypass through improper Host header validation that exposes protected information. It describes CVE-2026-107105 as an authorization bypass that lets an unauthenticated attacker upload arbitrary files to the security-content update directory, and CVE-2026-13403 as a server-side request forgery in an unauthenticated PDF generation endpoint that allows arbitrary command execution. CISA says the three flaws can be chained, but the sources do not name affected or fixed versions, and no public proof-of-concept is reported.",
+    "why_it_matters": "The HX Console manages Trellix endpoint agents, so an attacker who controls it may be able to tamper with security content pushed to endpoints and blind or abuse your EDR fleet. The flaws are rated CVSS 9.2 to 10.0 and are confirmed exploited, although EPSS is only 1.3% to 1.7%. Federal agencies must act by 2 January 2027, and CISA's guidance also calls for forensic triage, so assume compromise checks are needed and not just patching.",
+    "affected_versions": [
+     "Trellix HX Console (Trellix Endpoint Security HX server); specific versions not stated by CISA"
+    ],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "Apply Trellix's mitigations or updates for CVE-2026-107101, CVE-2026-107105 and CVE-2026-13403 now, following vendor instructions; the KEV due date is 2 January 2027.",
+     "Remove internet exposure of the HX Console management interface and restrict access to administrative networks only until patched.",
+     "Perform forensic triage on HX Console appliances: review web access logs for unauthenticated requests to the PDF generation endpoint, unusual Host header values, and unexpected files in the security-content update directory.",
+     "Hunt across managed endpoints for anomalous child processes or file writes by the Trellix/FireEye HX agent that could indicate malicious content pushed from a compromised console.",
+     "Rotate HX Console administrative credentials and API keys if any compromise indicators are found, and confirm with Trellix whether CISA's suggestion to discontinue use applies where no mitigation exists."
+    ],
+    "confidence": "medium",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "CVE-2026-107105: Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107105",
+     "source": "CISA KEV",
+     "kind": "kev",
+     "published": "2026-12-30T00:00:00Z"
+    },
+    {
+     "title": "CVE-2026-13403: Trellix HX Console Server-Side Request Forgery Vulnerability",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-13403",
+     "source": "CISA KEV",
+     "kind": "kev",
+     "published": "2026-12-30T00:00:00Z"
+    },
+    {
+     "title": "CVE-2026-107101: Trellix HX Console Authentication Bypass by Spoofing Vulnerability",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107101",
+     "source": "CISA KEV",
+     "kind": "kev",
+     "published": "2026-12-30T00:00:00Z"
+    }
+   ],
+   "detection": {
+    "type": "hunting_only",
+    "sigma": null,
+    "hunting_steps": [
+     "Inventory all Trellix HX Console servers and determine which are reachable from the internet or broad internal networks.",
+     "Check vulnerability management data for the three CVEs on any onboarded HX servers.",
+     "Pull HX Console web server logs and look for unauthenticated requests to the PDF generation endpoint and requests with unexpected Host headers since at least December 2026.",
+     "Compare the contents of the security-content update directory against known-good vendor content and flag unexpected files.",
+     "On endpoints running the HX agent, review child processes and file writes by the agent for shells, scripting engines or unsigned binaries.",
+     "Escalate any anomaly to incident response and treat the console and its pushed content as potentially compromised."
+    ],
+    "hunting_queries": [
+     {
+      "title": "Devices with the Trellix HX Console CVEs per Defender vulnerability management",
+      "kql": "DeviceTvmSoftwareVulnerabilities | where CveId in (\"CVE-2026-107105\", \"CVE-2026-13403\", \"CVE-2026-107101\") | project DeviceName, OSPlatform, SoftwareVendor, SoftwareName, SoftwareVersion, CveId, VulnerabilitySeverityLevel",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 0,
+        "hits": 0,
+        "tables": [
+         "DeviceTvmSoftwareVulnerabilities"
+        ]
+       }
+      }
+     },
+     {
+      "title": "Shells or script engines spawned by the HX endpoint agent",
+      "kql": "DeviceProcessEvents | where Timestamp > ago(30d) | where InitiatingProcessFileName =~ \"xagt.exe\" | where FileName in~ (\"cmd.exe\", \"powershell.exe\", \"pwsh.exe\", \"rundll32.exe\", \"mshta.exe\", \"wscript.exe\", \"cscript.exe\", \"regsvr32.exe\") | project Timestamp, DeviceName, InitiatingProcessFileName, FileName, ProcessCommandLine, AccountName | order by Timestamp desc",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 500,
+        "hits": 0,
+        "tables": [
+         "DeviceProcessEvents"
+        ]
+       }
+      }
+     },
+     {
+      "title": "Executable or script files written by the HX endpoint agent",
+      "kql": "DeviceFileEvents | where Timestamp > ago(30d) | where InitiatingProcessFileName =~ \"xagt.exe\" | where FileName endswith \".exe\" or FileName endswith \".dll\" or FileName endswith \".ps1\" or FileName endswith \".bat\" or FileName endswith \".vbs\" | summarize Count = count(), Devices = dcount(DeviceName) by FileName, FolderPath, SHA256 | order by Devices asc",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 150,
+        "hits": 0,
+        "tables": [
+         "DeviceFileEvents"
+        ]
+       }
+      }
+     }
+    ],
+    "notes": []
+   }
+  },
+  {
+   "id": "story-4",
+   "rank": 4,
+   "score": 68,
+   "factors": {
+    "exploitation": 40,
+    "prevalence": 18,
+    "platform": 0,
+    "new_kev": 10,
+    "epss": 0,
+    "cvss": 0,
+    "sources": 0,
+    "chatter": 0,
+    "in_kev": true,
+    "epss_max": 0.0221,
+    "cvss_max": 0
+   },
+   "title": "CISA adds exploited VMware vCenter sendmail workflow command injection (CVE-2026-149566) to KEV",
+   "labels": {
+    "category": "vulnerability",
+    "exploitation": "confirmed_in_wild",
+    "prevalence": "widespread",
+    "platform": "other",
+    "vendor": "Broadcom",
+    "product": "VMware vCenter"
+   },
+   "cves": [
+    {
+     "id": "CVE-2026-149566",
+     "cvss": 7.2,
+     "severity": "HIGH",
+     "products": [
+      "vmware vcenter server",
+      "vmware cloud foundation",
+      "vmware telco cloud infrastructure",
+      "vmware telco cloud platform"
+     ],
+     "epss": 0.02206,
+     "percentile": 0.83692,
+     "in_kev": true,
+     "kev_due": "2027-01-02",
+     "poc": [],
+     "sigmahq_rules": 0
+    }
+   ],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "CISA added CVE-2026-149566 to its Known Exploited Vulnerabilities catalog on 30 December 2026, describing it as an OS command injection flaw in the sendmail workflow of Broadcom VMware vCenter. According to CISA, an authenticated attacker with administrative privileges and network access can use it to run arbitrary commands on the vCenter appliance. The flaw is rated CVSS 7.2 and affects vCenter Server, VMware Cloud Foundation, Telco Cloud Infrastructure and Telco Cloud Platform. The sources do not list affected or fixed version numbers and give no details about who is exploiting it.",
+    "why_it_matters": "vCenter controls the whole virtualization estate, so command execution on it gives an attacker a path to every hosted Windows server and domain controller, and it is a favored ransomware target. Exploitation is confirmed in the wild, the KEV due date is 2 January 2027 and EPSS is 2.2%, so treat this as urgent despite the admin-privilege requirement, since stolen or reused vCenter admin credentials are common. No public proof-of-concept is reported.",
+    "affected_versions": [
+     "VMware vCenter Server (versions not stated)",
+     "VMware Cloud Foundation (versions not stated)",
+     "VMware Telco Cloud Infrastructure (versions not stated)",
+     "VMware Telco Cloud Platform (versions not stated)"
+    ],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "Apply Broadcom's fix or mitigations for CVE-2026-149566 on all vCenter Server and Cloud Foundation instances before the KEV due date of 2 January 2027.",
+     "Confirm vCenter management interfaces are not reachable from the internet and restrict access to dedicated admin hosts or jump servers.",
+     "Review and rotate vCenter administrator and SSO credentials, remove unused admin accounts, and enforce MFA through the identity source where supported.",
+     "Review vCenter logs for unexpected changes to email (SMTP/sendmail) settings and for unusual administrative sessions, following CISA's forensic triage guidance.",
+     "Check ESXi hosts and VMs managed by vCenter for unauthorized snapshots, new local accounts or powered-off VMs that could indicate follow-on activity."
+    ],
+    "confidence": "medium",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "CVE-2026-149566: Broadcom VMware vCenter OS Command Injection Vulnerability",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149566",
+     "source": "CISA KEV",
+     "kind": "kev",
+     "published": "2026-12-30T00:00:00Z"
+    }
+   ],
+   "detection": {
+    "type": "hunting_only",
+    "sigma": null,
+    "hunting_steps": [
+     "Inventory all vCenter Server, Cloud Foundation and Telco Cloud deployments and record their build numbers against Broadcom's advisory.",
+     "Use Defender Vulnerability Management to list any devices flagged for CVE-2026-149566.",
+     "Identify which internal hosts connect to vCenter management ports and flag any that are not approved admin workstations or jump servers.",
+     "On the vCenter appliance, review logs for changes to mail/SMTP configuration and for administrative logins from unexpected sources or at unusual times.",
+     "Look for outbound connections from vCenter to unfamiliar external addresses, which may indicate command execution or data staging.",
+     "If compromise is suspected, collect appliance logs and preserve forensic images before patching or rebuilding."
+    ],
+    "hunting_queries": [
+     {
+      "title": "Devices with CVE-2026-149566 per Defender Vulnerability Management",
+      "kql": "DeviceTvmSoftwareVulnerabilities\n| where CveId == \"CVE-2026-149566\"\n| project DeviceName, OSPlatform, SoftwareVendor, SoftwareName, SoftwareVersion, VulnerabilitySeverityLevel, RecommendedSecurityUpdate",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 0,
+        "hits": 0,
+        "tables": [
+         "DeviceTvmSoftwareVulnerabilities"
+        ]
+       }
+      }
+     },
+     {
+      "title": "Endpoints connecting to vCenter management HTTPS",
+      "kql": "let vcenterHosts = dynamic([\"vcenter\"]);\nDeviceNetworkEvents\n| where Timestamp > ago(14d)\n| where RemotePort == 443\n| where RemoteUrl has_any (vcenterHosts)\n| summarize Connections = count(), FirstSeen = min(Timestamp), LastSeen = max(Timestamp) by DeviceName, InitiatingProcessAccountName, InitiatingProcessFileName, RemoteUrl, RemoteIP\n| order by Connections asc",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 300,
+        "hits": 0,
+        "tables": [
+         "DeviceNetworkEvents"
+        ]
+       }
+      }
+     }
+    ],
+    "notes": []
+   }
+  },
+  {
+   "id": "story-5",
+   "rank": 5,
+   "score": 55,
+   "factors": {
+    "exploitation": 40,
+    "prevalence": 4,
+    "platform": 8,
+    "new_kev": 0,
+    "epss": 0,
+    "cvss": 0,
+    "sources": 3,
+    "chatter": 0,
+    "in_kev": false,
+    "epss_max": 0.0,
+    "cvss_max": 0
+   },
+   "title": "ezTaxReturn reports data breach affecting 2.6 million people",
+   "labels": {
+    "category": "breach",
+    "exploitation": "confirmed_in_wild",
+    "prevalence": "niche",
+    "platform": "cloud_saas",
+    "vendor": "ezTaxReturn",
+    "product": ""
+   },
+   "cves": [],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "SecurityWeek reports that ezTaxReturn, an online service for preparing and filing US federal and state tax returns, suffered a data breach affecting about 2.6 million people. The available reporting does not describe how attackers got in, when the intrusion happened, or which categories of personal or tax data were exposed.",
+    "why_it_matters": "This is a third-party consumer SaaS breach, not a flaw in Windows, Microsoft 365 or edge devices, so there is nothing direct to patch or detect in most corporate environments. Tax-preparation data is useful for identity theft and convincing tax-themed phishing, so employees affected by the breach may become targets of follow-on social engineering, particularly during tax season.",
+    "affected_versions": [],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "Warn users to expect tax-themed phishing and fraud attempts that may reference ezTaxReturn or tax refunds, and remind them how to report suspicious messages.",
+     "Watch for the vendor's official breach notification to learn which data types were exposed before deciding whether any further action is needed.",
+     "If the organization has any business relationship with ezTaxReturn, review what data was shared with it and follow its guidance on credential resets."
+    ],
+    "confidence": "low",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "ezTaxReturn Data Breach Impacts 2.6 Million People",
+     "url": "https://www.securityweek.com/eztaxreturn-data-breach-impacts-2-6-million-people/",
+     "source": "SecurityWeek",
+     "kind": "news",
+     "published": "2026-12-30T07:23:20Z"
+    }
+   ],
+   "detection": {
+    "type": "none",
+    "sigma": null,
+    "hunting_steps": [],
+    "hunting_queries": [],
+    "notes": []
+   }
+  },
+  {
+   "id": "story-6",
+   "rank": 6,
+   "score": 55,
+   "factors": {
+    "exploitation": 40,
+    "prevalence": 4,
+    "platform": 8,
+    "new_kev": 0,
+    "epss": 0,
+    "cvss": 0,
+    "sources": 3,
+    "chatter": 0,
+    "in_kev": false,
+    "epss_max": 0.0,
+    "cvss_max": 0
+   },
+   "title": "Coinbase says Christmas Day theft incident did not affect customer funds",
+   "labels": {
+    "category": "breach",
+    "exploitation": "confirmed_in_wild",
+    "prevalence": "niche",
+    "platform": "cloud_saas",
+    "vendor": "Coinbase",
+    "product": ""
+   },
+   "cves": [],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "According to BleepingComputer, Coinbase says attackers behind a cryptocurrency theft incident on Christmas Day did not steal any customer funds. The available reporting gives no details on how the attackers got in, which systems or wallets were involved, how much was taken, or whether any customer data was exposed. Coinbase has not published technical indicators in the sources provided.",
+    "why_it_matters": "This is a breach at a cloud cryptocurrency service with no stated link to Windows, Microsoft 365 or edge device vulnerabilities, so direct exposure in most enterprise environments is limited. The main risk is opportunistic phishing and social engineering that uses the incident as a lure against employees who hold Coinbase accounts. There is nothing specific for defenders to hunt for until Coinbase or other sources publish technical details.",
+    "affected_versions": [],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "Warn users that phishing emails, texts and calls impersonating Coinbase support often follow publicized incidents, and remind them never to share credentials, recovery phrases or MFA codes.",
+     "If your organization holds corporate crypto assets on Coinbase, review account activity, API keys and withdrawal allowlists, and confirm that strong phishing-resistant MFA is enforced.",
+     "Watch for further disclosures from Coinbase that include root cause or indicators, and reassess whether hunting is warranted."
+    ],
+    "confidence": "low",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "Coinbase says Christmas Day hack didn't affect customer funds",
+     "url": "https://www.bleepingcomputer.com/news/security/coinbase-says-december-crypto-theft-didnt-affect-customers/",
+     "source": "BleepingComputer",
+     "kind": "news",
+     "published": "2026-12-30T09:16:32Z"
+    }
+   ],
+   "detection": {
+    "type": "none",
+    "sigma": null,
+    "hunting_steps": [],
+    "hunting_queries": [],
+    "notes": []
+   }
+  },
+  {
+   "id": "story-7",
+   "rank": 7,
+   "score": 51,
+   "factors": {
+    "exploitation": 40,
+    "prevalence": 8,
+    "platform": 0,
+    "new_kev": 0,
+    "epss": 0,
+    "cvss": 0,
+    "sources": 3,
+    "chatter": 0,
+    "in_kev": true,
+    "epss_max": 0.0389,
+    "cvss_max": 0
+   },
+   "title": "CISA adds eight exploited flaws in Trellix HX, PaperCut NG/MF and VMware vCenter to KEV",
+   "labels": {
+    "category": "vulnerability",
+    "exploitation": "confirmed_in_wild",
+    "prevalence": "unknown",
+    "platform": "other",
+    "vendor": "",
+    "product": ""
+   },
+   "cves": [
+    {
+     "id": "CVE-2026-13403",
+     "cvss": 10.0,
+     "severity": "CRITICAL",
+     "products": [
+      "trellix endpoint security hx server"
+     ],
+     "epss": 0.0167,
+     "percentile": 0.78287,
+     "in_kev": true,
+     "kev_due": "2027-01-02",
+     "poc": [],
+     "sigmahq_rules": 0
+    },
+    {
+     "id": "CVE-2026-94182",
+     "cvss": 9.3,
+     "severity": "CRITICAL",
+     "products": [
+      "papercut papercut mf",
+      "papercut papercut ng"
+     ],
+     "epss": 0.01693,
+     "percentile": 0.78588,
+     "in_kev": true,
+     "kev_due": "2027-01-02",
+     "poc": [
+      {
+       "url": "https://github.com/hashgraph-online/cve-2026-94182-papercut-release-station-token",
+       "name": "hashgraph-online/cve-2026-94182-papercut-release-station-token",
+       "stars": 0,
+       "created": "2026-12-11"
+      },
+      {
+       "url": "https://github.com/safebyte-sbc/papercut-cve-2026-94182",
+       "name": "safebyte-sbc/papercut-cve-2026-94182",
+       "stars": 0,
+       "created": "2026-12-13"
+      }
+     ],
+     "sigmahq_rules": 0
+    },
+    {
+     "id": "CVE-2026-107101",
+     "cvss": 9.2,
+     "severity": "CRITICAL",
+     "products": [
+      "trellix endpoint security hx server"
+     ],
+     "epss": 0.01346,
+     "percentile": 0.73158,
+     "in_kev": true,
+     "kev_due": "2027-01-02",
+     "poc": [],
+     "sigmahq_rules": 0
+    },
+    {
+     "id": "CVE-2026-107105",
+     "cvss": 9.2,
+     "severity": "CRITICAL",
+     "products": [
+      "trellix endpoint security hx server"
+     ],
+     "epss": 0.01399,
+     "percentile": 0.74177,
+     "in_kev": true,
+     "kev_due": "2027-01-02",
+     "poc": [],
+     "sigmahq_rules": 0
+    },
+    {
+     "id": "CVE-2026-149566",
+     "cvss": 7.2,
+     "severity": "HIGH",
+     "products": [
+      "vmware vcenter server",
+      "vmware cloud foundation",
+      "vmware telco cloud infrastructure",
+      "vmware telco cloud platform"
+     ],
+     "epss": 0.02206,
+     "percentile": 0.83692,
+     "in_kev": true,
+     "kev_due": "2027-01-02",
+     "poc": [],
+     "sigmahq_rules": 0
+    },
+    {
+     "id": "CVE-2026-160616",
+     "cvss": 7.1,
+     "severity": "HIGH",
+     "products": [
+      "papercut papercut mf",
+      "papercut papercut ng"
+     ],
+     "epss": 0.00983,
+     "percentile": 0.6426,
+     "in_kev": true,
+     "kev_due": "2027-01-13",
+     "poc": [],
+     "sigmahq_rules": 0
+    }
+   ],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "On 30 December 2026, CISA added eight vulnerabilities to its Known Exploited Vulnerabilities catalog, citing evidence of active exploitation. Three affect the Trellix HX Console (Endpoint Security HX Server): a server-side request forgery (CVE-2026-13403, CVSS 10.0) and two authentication bypasses (CVE-2026-107101 and CVE-2026-107105, both CVSS 9.2). Four affect PaperCut: two in NG/MF covering weak authentication (CVE-2026-94182, CVSS 9.3) and insufficiently granular access control (CVE-2026-160616), and two in PaperCut MF covering external control of a file name or path (CVE-2026-160618) and deserialization of untrusted data (CVE-2026-160619). The eighth is an OS command injection in Broadcom VMware vCenter Server (CVE-2026-149566, CVSS 7.2), which also affects Cloud Foundation and Telco Cloud products. CISA did not name threat actors or give affected or fixed versions.",
+    "why_it_matters": "PaperCut servers often run on Windows. The Trellix HX console manages endpoint security, and vCenter controls virtualization infrastructure, so compromise of any of them gives an attacker broad reach into the environment. A public proof of concept exists for the PaperCut weak-authentication flaw (CVE-2026-94182). EPSS scores range from 1.0% to 2.2%, but exploitation is already confirmed. Federal agencies must remediate most of these by 2 January 2027 and CVE-2026-160616 by 13 January 2027; the sources do not give due dates for CVE-2026-160618 or CVE-2026-160619.",
+    "affected_versions": [
+     "Trellix Endpoint Security HX Server (HX Console): CVE-2026-13403, CVE-2026-107101, CVE-2026-107105; versions not stated",
+     "PaperCut NG and PaperCut MF: CVE-2026-94182, CVE-2026-160616; versions not stated",
+     "PaperCut MF: CVE-2026-160618, CVE-2026-160619; versions not stated",
+     "VMware vCenter Server, VMware Cloud Foundation, VMware Telco Cloud Infrastructure, VMware Telco Cloud Platform: CVE-2026-149566; versions not stated"
+    ],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "Inventory PaperCut NG/MF servers, Trellix HX consoles and vCenter instances, and remove internet exposure of their management and admin interfaces immediately.",
+     "Apply the vendor fixes from the PaperCut, Trellix and Broadcom advisories, starting with internet-facing systems. Most items have a federal due date of 2 January 2027.",
+     "Because exploitation is confirmed, review these systems for signs of compromise that predate patching: unexpected admin accounts, configuration changes, and unusual child processes or outbound connections.",
+     "On Trellix HX consoles, review admin audit logs for logins or actions that did not come from known administrators, and rotate console credentials and API keys.",
+     "On vCenter, review shell and API activity logs for unexpected command execution, and rotate privileged vSphere credentials if anything looks suspicious."
+    ],
+    "confidence": "medium",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "CISA Adds Eight Known Exploited Vulnerabilities to Catalog",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog",
+     "source": "CISA Advisories",
+     "kind": "advisory",
+     "published": "2026-12-30T12:00:00Z"
+    }
+   ],
+   "detection": {
+    "type": "hunting_only",
+    "sigma": null,
+    "hunting_steps": [
+     "Use Defender Vulnerability Management to list devices that report any of the eight CVEs.",
+     "Find PaperCut NG/MF servers that accept inbound connections from public IP addresses on the PaperCut web ports.",
+     "On PaperCut servers, look for command interpreters or LOLBins spawned by PaperCut processes since mid-December 2026.",
+     "Check the Trellix HX console and vCenter appliance logs outside Defender for authentication anomalies and unexpected command execution, since these appliances usually lack Defender sensors.",
+     "Escalate any suspicious findings as a potential compromise and investigate before or alongside patching."
+    ],
+    "hunting_queries": [
+     {
+      "title": "Devices exposed to the eight newly added KEV CVEs",
+      "kql": "DeviceTvmSoftwareVulnerabilities | where CveId in~ ('CVE-2026-13403','CVE-2026-94182','CVE-2026-107101','CVE-2026-107105','CVE-2026-149566','CVE-2026-160616','CVE-2026-160618','CVE-2026-160619') | summarize CVEs = make_set(CveId) by DeviceName, SoftwareVendor, SoftwareName, SoftwareVersion",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 0,
+        "hits": 0,
+        "tables": [
+         "DeviceTvmSoftwareVulnerabilities"
+        ]
+       }
+      }
+     },
+     {
+      "title": "Suspicious child processes spawned by PaperCut server processes",
+      "kql": "DeviceProcessEvents | where Timestamp > ago(30d) | where InitiatingProcessFolderPath has 'PaperCut' | where FileName in~ ('cmd.exe','powershell.exe','pwsh.exe','rundll32.exe','mshta.exe','certutil.exe','bitsadmin.exe','wscript.exe','cscript.exe') | project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, FileName, ProcessCommandLine, AccountName",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 500,
+        "hits": 0,
+        "tables": [
+         "DeviceProcessEvents"
+        ]
+       }
+      }
+     },
+     {
+      "title": "Internet-sourced inbound connections to PaperCut web ports",
+      "kql": "DeviceNetworkEvents | where Timestamp > ago(14d) | where ActionType == 'InboundConnectionAccepted' | where LocalPort in (9191, 9192) | where RemoteIPType == 'Public' | summarize Connections = count(), RemoteIPs = make_set(RemoteIP, 50) by DeviceName, LocalPort",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 300,
+        "hits": 0,
+        "tables": [
+         "DeviceNetworkEvents"
+        ]
+       }
+      }
+     }
+    ],
+    "notes": []
+   }
+  },
+  {
+   "id": "story-8",
+   "rank": 8,
+   "score": 51,
+   "factors": {
+    "exploitation": 40,
+    "prevalence": 8,
+    "platform": 0,
+    "new_kev": 0,
+    "epss": 0,
+    "cvss": 0,
+    "sources": 3,
+    "chatter": 0,
+    "in_kev": false,
+    "epss_max": 0.0,
+    "cvss_max": 0
+   },
+   "title": "Apache Software Foundation discloses breach of internal systems and backups, resets credentials",
+   "labels": {
+    "category": "breach",
+    "exploitation": "confirmed_in_wild",
+    "prevalence": "unknown",
+    "platform": "other",
+    "vendor": "Apache Software Foundation",
+    "product": ""
+   },
+   "cves": [],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "BleepingComputer reports that the Apache Software Foundation disclosed a security breach in which attackers gained access to its internal systems and backups during an incident in early December 2026. According to the report, the ASF reset credentials in response. The available reporting does not say how the attackers got in, which systems or data were affected, or whether any software releases or source repositories were touched.",
+    "why_it_matters": "Most organizations run Apache projects on servers and edge-facing systems, so any compromise of the foundation's infrastructure raises supply-chain questions. The sources do not report tampered releases or affected downstream users, so there is no confirmed direct impact on customer environments yet. The main exposure is staff who hold ASF accounts, such as committers and project members, and builds that pull Apache artifacts without checking signatures.",
+    "affected_versions": [],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "Find out whether any staff hold ASF accounts (committers, PMC members, Jira or wiki users) and have them confirm their credentials were reset and their ASF passwords are not reused on corporate or Microsoft 365 accounts.",
+     "Verify the PGP signatures and checksums of Apache artifacts pulled into build pipelines and server images since early December 2026, using keys obtained from trusted channels.",
+     "Watch the ASF's official security announcements for scope details, especially any statement about releases, repositories or signing keys, and reassess once they are published.",
+     "Treat unexpected emails that appear to come from ASF projects or reference the breach as possible phishing, since breach news is often used as a lure."
+    ],
+    "confidence": "low",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "Apache Software Foundation discloses breach, resets credentials",
+     "url": "https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/",
+     "source": "BleepingComputer",
+     "kind": "news",
+     "published": "2026-12-30T13:58:29Z"
+    }
+   ],
+   "detection": {
+    "type": "none",
+    "sigma": null,
+    "hunting_steps": [],
+    "hunting_queries": [],
+    "notes": []
+   }
+  },
+  {
+   "id": "story-9",
+   "rank": 9,
+   "score": 51,
+   "factors": {
+    "exploitation": 40,
+    "prevalence": 8,
+    "platform": 0,
+    "new_kev": 0,
+    "epss": 0,
+    "cvss": 0,
+    "sources": 3,
+    "chatter": 0,
+    "in_kev": false,
+    "epss_max": 0.0,
+    "cvss_max": 0
+   },
+   "title": "SynkLoader fake IT support campaign exfiltrated over 43GB from one organization in about 80 minutes",
+   "labels": {
+    "category": "malware",
+    "exploitation": "confirmed_in_wild",
+    "prevalence": "unknown",
+    "platform": "other",
+    "vendor": "",
+    "product": "SynkLoader"
+   },
+   "cves": [],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "BleepingComputer reports that an attacker running fake IT support campaigns with variants of the SynkLoader malware exfiltrated more than 43GB of data from a single organization. According to the report, the transfer to cloud storage took about 80 minutes. The available reporting does not name the victim, the initial contact channel, the tools used for exfiltration, or any indicators of compromise.",
+    "why_it_matters": "Fake IT support lures target users directly, so patching does not help. Success depends on whether staff will accept unsolicited help-desk contact and run remote access or loader tooling. The short window between compromise and large-scale exfiltration means detection and response need to happen within minutes, not days. Exploitation is confirmed in the wild, but the scale of the campaign is unknown and no CVE is involved.",
+    "affected_versions": [],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "Remind users and help-desk staff that IT support will not contact them unsolicited via chat or phone to request remote access, and give them a clear way to verify and report such contacts.",
+     "Restrict or disable external chat and calling from unknown tenants in Microsoft Teams where the business allows it.",
+     "Limit remote assistance tools such as Quick Assist to approved support staff, and block unapproved remote monitoring and management tools.",
+     "Alert on large or unusual outbound transfers to cloud storage services from user workstations, and make sure response playbooks can isolate a host within minutes.",
+     "Watch for published SynkLoader indicators from the original research and add them to blocklists once available."
+    ],
+    "confidence": "low",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "Fake IT support hackers moved 44 GB of data to the cloud in 80 minutes",
+     "url": "https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes/",
+     "source": "BleepingComputer",
+     "kind": "news",
+     "published": "2026-12-30T15:26:18Z"
+    }
+   ],
+   "detection": {
+    "type": "hunting_only",
+    "sigma": null,
+    "hunting_steps": [
+     "Review recent launches of remote assistance and remote access tools on user workstations, especially where no help-desk ticket exists.",
+     "For any suspicious remote session, check the same host for new executables written to user-writable folders shortly afterwards, which may indicate loader delivery.",
+     "Look for workstations making an unusually high number of connections to cloud storage or file-transfer endpoints, a possible sign of bulk exfiltration.",
+     "Correlate any hits with Teams or phone contact from external parties posing as IT support, and interview the user.",
+     "If compromise is confirmed, isolate the host, reset the user's credentials and sessions, and scope which data stores the account could reach."
+    ],
+    "hunting_queries": [
+     {
+      "title": "Remote assistance tool launches on endpoints",
+      "kql": "DeviceProcessEvents | where Timestamp > ago(14d) | where FileName in~ ('quickassist.exe','AnyDesk.exe','TeamViewer.exe','ScreenConnect.ClientService.exe','rustdesk.exe') | project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName | order by Timestamp desc",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 500,
+        "hits": 0,
+        "tables": [
+         "DeviceProcessEvents"
+        ]
+       }
+      }
+     },
+     {
+      "title": "Executables written to user folders shortly after remote assistance session",
+      "kql": "let ra = DeviceProcessEvents | where Timestamp > ago(14d) | where FileName in~ ('quickassist.exe','AnyDesk.exe','TeamViewer.exe','rustdesk.exe') | project DeviceId, RaTime = Timestamp; DeviceFileEvents | where Timestamp > ago(14d) | where ActionType == 'FileCreated' | where FileName endswith '.exe' or FileName endswith '.dll' | where FolderPath has_any ('\\AppData\\','\\Users\\Public\\','\\Temp\\') | join kind=inner ra on DeviceId | where Timestamp between (RaTime .. RaTime + 2h) | project Timestamp, DeviceName, FolderPath, FileName, SHA256, InitiatingProcessFileName, RaTime",
+      "validation": {
+       "status": "fail",
+       "messages": [
+        "Error KS001: Missing: '",
+        "Error KS005: Expected: )",
+        "Error KS002: Unexpected: \\",
+        "Error KS198: The incomplete fragment is unexpected.",
+        "Error KS002: Unexpected: \\",
+        "Error KS002: Unexpected: \\",
+        "Error KS002: Unexpected: \\",
+        "Error KS002: Unexpected: \\",
+        "Error KS002: Unexpected: \\",
+        "Error KS002: Unexpected: \\"
+       ]
+      },
+      "receipt": {
+       "engine": "error",
+       "message": "General_BadRequest: Request is invalid and cannot be executed."
+      }
+     },
+     {
+      "title": "Hosts with unusually high connection counts to a single remote domain",
+      "kql": "DeviceNetworkEvents | where Timestamp > ago(7d) | where ActionType == 'ConnectionSuccess' and isnotempty(RemoteUrl) | summarize Connections = count(), Processes = make_set(InitiatingProcessFileName, 10) by DeviceName, RemoteUrl, bin(Timestamp, 1h) | where Connections > 500 | order by Connections desc",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 300,
+        "hits": 0,
+        "tables": [
+         "DeviceNetworkEvents"
+        ]
+       }
+      }
+     }
+    ],
+    "notes": []
+   }
+  },
+  {
+   "id": "story-10",
+   "rank": 10,
+   "score": 51,
+   "factors": {
+    "exploitation": 40,
+    "prevalence": 8,
+    "platform": 0,
+    "new_kev": 0,
+    "epss": 0,
+    "cvss": 0,
+    "sources": 3,
+    "chatter": 0,
+    "in_kev": false,
+    "epss_max": 0.0,
+    "cvss_max": 0
+   },
+   "title": "Oscar Health reports three data breaches affecting 8.1 million people",
+   "labels": {
+    "category": "breach",
+    "exploitation": "confirmed_in_wild",
+    "prevalence": "unknown",
+    "platform": "other",
+    "vendor": "Oscar Health",
+    "product": ""
+   },
+   "cves": [],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "SecurityWeek reports that Oscar Health disclosed three separate incidents that together affect about 8.1 million people. According to SecurityWeek, the stolen data includes contact information, Social Security numbers and health insurance details. The sources do not describe how the attackers got in, which systems were involved, or when each incident happened.",
+    "why_it_matters": "No technical details, vulnerabilities or indicators have been published, so there is nothing specific to search for in Windows, Microsoft 365 or edge-device telemetry. The main risk to most organizations is secondary: stolen Social Security numbers and insurance details can fuel targeted phishing, identity fraud and helpdesk social engineering against employees who are Oscar Health members.",
+    "affected_versions": [],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "If Oscar Health is a vendor or benefits provider, ask for incident details, including attack vector, affected data and any indicators, through your third-party risk process.",
+     "Warn employees and helpdesk staff about phishing and vishing that uses health insurance or breach-notification themes, and tighten identity verification for password and MFA resets.",
+     "Watch for follow-up reporting that names an attack vector or indicators before planning any hunting."
+    ],
+    "confidence": "medium",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "Oscar Health Data Breaches Impact 8.1 Million People",
+     "url": "https://www.securityweek.com/oscar-health-data-breach-impacts-8-1-million-people/",
+     "source": "SecurityWeek",
+     "kind": "news",
+     "published": "2026-12-30T09:06:43Z"
+    }
+   ],
+   "detection": {
+    "type": "none",
+    "sigma": null,
+    "hunting_steps": [],
+    "hunting_queries": [],
+    "notes": []
+   }
+  }
+ ],
+ "more_stories": [
+  {
+   "title": "Wyoming becomes fourth state to declare cyber emergency in December",
+   "score": 51,
+   "cves": [],
+   "sources": [
+    {
+     "title": "Wyoming Becomes Fourth State to Declare Cyber Emergency in December",
+     "url": "https://www.securityweek.com/wyoming-becomes-fourth-state-to-declare-cyber-emergency-in-december/",
+     "source": "SecurityWeek"
+    }
+   ]
+  },
+  {
+   "title": "Microsoft updates advisories for Windows UPnP and Remote Desktop Client spoofing CVEs",
+   "score": 48,
+   "cves": [
+    "CVE-2026-142746",
+    "CVE-2026-145337"
+   ],
+   "sources": [
+    {
+     "title": "CVE-2026-142746 Windows Universal Plug and Play (UPnP) Device Host Information Disclosure Vulnerability",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142746",
+     "source": "MSRC Security Update Guide"
+    },
+    {
+     "title": "CVE-2026-145337 Remote Desktop Client Spoofing Vulnerability",
+     "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145337",
+     "source": "MSRC Security Update Guide"
+    }
+   ]
+  },
+  {
+   "title": "Tenda AC6 and AC18 router stack buffer overflows with public exploits",
+   "score": 42,
+   "cves": [
+    "CVE-2026-162192",
+    "CVE-2026-162415",
+    "CVE-2026-162554"
+   ],
+   "sources": [
+    {
+     "title": "CVE-2026-162192 (HIGH 8.5)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162192",
+     "source": "NVD"
+    },
+    {
+     "title": "CVE-2026-162415 (HIGH 7.7)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162415",
+     "source": "NVD"
+    },
+    {
+     "title": "CVE-2026-162554 (HIGH 7.7)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162554",
+     "source": "NVD"
+    }
+   ]
+  },
+  {
+   "title": "TOTOLINK A3700R and EX200 router flaws with public exploits",
+   "score": 42,
+   "cves": [
+    "CVE-2026-162178",
+    "CVE-2026-162179",
+    "CVE-2026-162416"
+   ],
+   "sources": [
+    {
+     "title": "CVE-2026-162178 (HIGH 8.6)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162178",
+     "source": "NVD"
+    },
+    {
+     "title": "CVE-2026-162179 (HIGH 7.7)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162179",
+     "source": "NVD"
+    },
+    {
+     "title": "CVE-2026-162416 (HIGH 7.7)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162416",
+     "source": "NVD"
+    }
+   ]
+  },
+  {
+   "title": "Princess Cruises customers targeted by phishing using real booking data",
+   "score": 39,
+   "cves": [],
+   "sources": [
+    {
+     "title": "Princess Cruises phishing emails use real customer booking data",
+     "url": "https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/",
+     "source": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "26-year-old glibc flaw allows local root on most major Linux distributions",
+   "score": 36,
+   "cves": [],
+   "sources": [
+    {
+     "title": "26-year-old Linux glibc flaw gives hackers root on most distros",
+     "url": "https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/",
+     "source": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "BunkerBuster Linux kernel flaw lets remote attackers bypass IPv6 host firewall rules",
+   "score": 36,
+   "cves": [],
+   "sources": [
+    {
+     "title": "New BunkerBuster Linux kernel flaw lets attackers bypass firewalls",
+     "url": "https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/",
+     "source": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "ByteDance UI-TARS AI agent flaw reported exploited; fix never pushed to NPM",
+   "score": 35,
+   "cves": [],
+   "sources": [
+    {
+     "title": "Critical ByteDance AI Agent Vulnerability Exploited in Attacks",
+     "url": "https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/",
+     "source": "SecurityWeek"
+    }
+   ]
+  },
+  {
+   "title": "MikoPBX flaws allow root command execution via stored XSS and dialplan injection",
+   "score": 17,
+   "cves": [
+    "CVE-2026-162910",
+    "CVE-2026-162911"
+   ],
+   "sources": [
+    {
+     "title": "CVE-2026-162910 (CRITICAL 9.4)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162910",
+     "source": "NVD"
+    },
+    {
+     "title": "CVE-2026-162911 (CRITICAL 9.3)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162911",
+     "source": "NVD"
+    }
+   ]
+  },
+  {
+   "title": "BaaRai ARTEX 0.7.x flaws allow sandbox escape, code execution and credential exposure",
+   "score": 12,
+   "cves": [
+    "CVE-2026-162819",
+    "CVE-2026-162826",
+    "CVE-2026-162806"
+   ],
+   "sources": [
+    {
+     "title": "CVE-2026-162819 (CRITICAL 9.3)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162819",
+     "source": "NVD"
+    },
+    {
+     "title": "CVE-2026-162826 (CRITICAL 9.3)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162826",
+     "source": "NVD"
+    },
+    {
+     "title": "CVE-2026-162806 (HIGH 8.3)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162806",
+     "source": "NVD"
+    }
+   ]
+  },
+  {
+   "title": "Asterisk chan_iax2 out-of-bounds write lets unauthenticated remote attackers crash service",
+   "score": 12,
+   "cves": [
+    "CVE-2026-162887"
+   ],
+   "sources": [
+    {
+     "title": "CVE-2026-162887 (HIGH 8.8)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162887",
+     "source": "NVD"
+    }
+   ]
+  },
+  {
+   "title": "OAuth2 Proxy skip-auth path inconsistency allows unauthenticated access to protected resources",
+   "score": 9,
+   "cves": [
+    "CVE-2026-162896"
+   ],
+   "sources": [
+    {
+     "title": "CVE-2026-162896 (CRITICAL 9.3)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162896",
+     "source": "NVD"
+    }
+   ]
+  },
+  {
+   "title": "SOGo filter bypass allows XSS via HTML mail that reads and sends mail as recipient",
+   "score": 4,
+   "cves": [
+    "CVE-2026-162589"
+   ],
+   "sources": [
+    {
+     "title": "CVE-2026-162589 (HIGH 8.6)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162589",
+     "source": "NVD"
+    }
+   ]
+  }
+ ],
+ "kev_new": [
+  {
+   "cve": "CVE-2026-107105",
+   "vendor": "Trellix",
+   "product": "Trellix HX Console",
+   "name": "Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+   "date_added": "2026-12-30",
+   "due_date": "2027-01-02",
+   "ransomware": "Unknown",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107105"
+  },
+  {
+   "cve": "CVE-2026-149566",
+   "vendor": "Broadcom",
+   "product": "VMware vCenter",
+   "name": "Broadcom VMware vCenter OS Command Injection Vulnerability",
+   "date_added": "2026-12-30",
+   "due_date": "2027-01-02",
+   "ransomware": "Unknown",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149566"
+  },
+  {
+   "cve": "CVE-2026-13403",
+   "vendor": "Trellix",
+   "product": "Trellix HX Console",
+   "name": "Trellix HX Console Server-Side Request Forgery Vulnerability",
+   "date_added": "2026-12-30",
+   "due_date": "2027-01-02",
+   "ransomware": "Unknown",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-13403"
+  },
+  {
+   "cve": "CVE-2026-107101",
+   "vendor": "Trellix",
+   "product": "Trellix HX Console",
+   "name": "Trellix HX Console Authentication Bypass by Spoofing Vulnerability",
+   "date_added": "2026-12-30",
+   "due_date": "2027-01-02",
+   "ransomware": "Unknown",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-107101"
+  },
+  {
+   "cve": "CVE-2026-94182",
+   "vendor": "PaperCut",
+   "product": "PaperCut NG/MF",
+   "name": "PaperCut NG/MF Weak Authentication Vulnerability",
+   "date_added": "2026-12-30",
+   "due_date": "2027-01-02",
+   "ransomware": "Unknown",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-94182"
+  },
+  {
+   "cve": "CVE-2026-160616",
+   "vendor": "PaperCut",
+   "product": "PaperCut NG/MF",
+   "name": "PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability",
+   "date_added": "2026-12-30",
+   "due_date": "2027-01-13",
+   "ransomware": "Unknown",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160616"
+  },
+  {
+   "cve": "CVE-2026-160618",
+   "vendor": "PaperCut",
+   "product": "NG/MF",
+   "name": "PaperCut MF External Control of File Name or Path Vulnerability",
+   "date_added": "2026-12-30",
+   "due_date": "2027-01-13",
+   "ransomware": "Unknown",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160618"
+  },
+  {
+   "cve": "CVE-2026-160619",
+   "vendor": "PaperCut",
+   "product": "MF",
+   "name": "PaperCut MF Deserialization of Untrusted Data Vulnerability",
+   "date_added": "2026-12-30",
+   "due_date": "2027-01-02",
+   "ransomware": "Unknown",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160619"
+  }
+ ],
+ "early_signals": [
+  {
+   "cve": "CVE-2026-136270",
+   "authors": 3,
+   "platforms": [
+    "Hacker News",
+    "Mastodon"
+   ],
+   "posts": [
+    {
+     "url": "https://infosec.exchange/@pentestit/117879151036503262",
+     "platform": "Mastodon",
+     "account": "@pentestit",
+     "published": "2026-12-31T04:58:20Z"
+    },
+    {
+     "url": "https://infosec.exchange/@geeknik/117878458583392383",
+     "platform": "Mastodon",
+     "account": "@geeknik",
+     "published": "2026-12-31T02:02:14Z"
+    },
+    {
+     "url": "https://news.ycombinator.com/item?id=51126201",
+     "platform": "Hacker News",
+     "account": "@sejje",
+     "published": "2026-12-30T23:34:48Z"
+    }
+   ],
+   "first_seen": "2026-12-30T23:34:48Z",
+   "epss": {
+    "epss": 0.00272,
+    "percentile": 0.20025
+   },
+   "vendor_advisory": false,
+   "nvd": {
+    "cvss": 7.8,
+    "severity": "HIGH",
+    "products": [],
+    "description": "The OUTPUT_CHARSET environment variable is not sanitized and is passed to AT_SECURE programs in the GNU C Library versions from 2.2 to 2.44, which may allow an attacker to pass a crafted value for the environment variable, resulting in a privilege escalation.\n\nThe attacker must have access to influe…"
+   },
+   "poc": [
+    {
+     "url": "https://github.com/oz9un/CVE-2026-136270",
+     "name": "oz9un/CVE-2026-136270",
+     "stars": 15,
+     "created": "2026-12-30"
+    },
+    {
+     "url": "https://github.com/ul0gic/glibc-cve-2026-136270",
+     "name": "ul0gic/glibc-cve-2026-136270",
+     "stars": 12,
+     "created": "2026-12-30"
+    },
+    {
+     "url": "https://github.com/CaptainAI-Labs/CVE-2026-136270",
+     "name": "CaptainAI-Labs/CVE-2026-136270",
+     "stars": 6,
+     "created": "2026-12-30"
+    }
+   ]
+  }
+ ],
+ "explainer": {
+  "concept": "Security management servers as tier-zero targets: when the EDR console becomes the attacker's tool",
+  "dek": "An endpoint security console or similar management server controls software that runs with high privilege on every managed machine, so whoever controls the console can turn that trust against the whole fleet.",
+  "why_today": "CISA says three exploited Trellix HX Console flaws can be chained, including one that lets an unauthenticated attacker upload files to the security-content update directory. That turns the console agents trust into a possible way to reach every managed endpoint.",
+  "related_story_ids": [
+   "story-3",
+   "story-7",
+   "story-1"
+  ],
+  "parts": [
+   {
+    "heading": "Why the console is worth more than any endpoint",
+    "paragraphs": [
+     "EDR and endpoint security platforms use a central server that agents check in with for policy, detection content, updates and, in many products, live response or script execution. Agents run with SYSTEM or root privileges and are built to accept what the server sends. The server is therefore a trusted distribution point into every managed machine.",
+     "Security tools are rarely counted as tier-zero assets the way domain controllers or vCenter are. Yet compromising the console can give an attacker the same reach: code on many hosts, detection content they can alter, and a view of what defenders can see. The same logic applies, with smaller reach, to other management servers whose service account holds broad rights, such as print management servers like PaperCut."
+    ]
+   },
+   {
+    "heading": "What an attacker gains",
+    "paragraphs": [
+     "Exactly what an attacker gains depends on the product and on how agents check content signatures. In general, control of the console can allow several things: tampering with or replacing the detection content and policies sent to agents, using built-in response features to run commands on endpoints, reading collected telemetry to learn what defenders watch, and suppressing or deleting alerts. A file write into a content or update path is especially dangerous if agents or the server act on files found there without independent integrity checks.",
+     "Even when agents verify signed content, the server itself usually holds credentials, integration secrets such as SIEM, directory or ticketing connectors, and network access to many segments. That makes it a strong pivot point. An attacker who lands there may also be able to blind the very tool that would catch the next stage."
+    ]
+   },
+   {
+    "heading": "What it looks like in telemetry",
+    "paragraphs": [
+     "Many security consoles ship as hardened appliances where you cannot install Defender for Endpoint, so visibility depends on network data, the product's own audit log and syslog. Look for unexpected inbound connections to management or web interfaces from outside admin ranges, and unusual outbound connections from the console, especially to the internet or to internal metadata or admin endpoints, which can point to server-side request forgery. Also look for administrative logins at odd times or from new sources.",
+     "On the endpoint side, watch for fleet-wide changes that nobody requested: new policies, exclusions, disabled protections, or scripts and response actions run against many hosts in a short window. A sudden drop in agent telemetry, or agents reporting a changed content version outside the normal release cycle, deserves investigation. In Defender XDR, an unusual parent-child process tree under a third-party agent's process on multiple devices at once is a strong signal."
+    ]
+   },
+   {
+    "heading": "How to reduce the risk",
+    "paragraphs": [
+     "Treat security consoles as tier-zero. Keep their management and web interfaces off the internet and reachable only from privileged admin networks. Require MFA and named accounts for console access. Patch them on the same urgency as edge devices, because attackers clearly see them as targets.",
+     "Forward the console's audit log to Sentinel so changes to policy, exclusions, content and response actions are recorded somewhere the attacker cannot easily erase. Where the vendor supports it, turn on content signature verification and approval workflows for live response and script execution."
+    ]
+   }
+  ],
+  "takeaways": [
+   "Check whether any Trellix HX Console, PaperCut or other security or management server interface is reachable from the internet or from user subnets, and restrict it to admin networks now.",
+   "Apply the vendor fixes for the Trellix HX and PaperCut flaws CISA added on 30 December 2026. Then review console audit logs and content directories for unexpected uploads, policy changes or new admin accounts since before the disclosure.",
+   "Forward security console audit and syslog data to Sentinel and alert on new exclusions, disabled protections, out-of-cycle content changes and bulk live-response or script actions.",
+   "Hunt in Defender XDR for unusual child processes spawned by third-party security agents across multiple devices in a short time window.",
+   "Rotate credentials and integration secrets stored on any console you suspect was exposed, including directory, SIEM and ticketing connectors."
+  ],
+  "unsupported_cves": [],
+  "model": "claude-opus-5-5"
+ },
+ "good_news": [
+  {
+   "headline": "NSA and partner agencies name four cryptographic algorithms organizations should replace now",
+   "summary": "The Record reports that the NSA and several other agencies identified four specific vulnerable cryptologic algorithms and said organizations should replace them with higher-security, post-quantum encryption. BleepingComputer reports the warning covers ECC, DSA and Diffie-Hellman, citing mathematical discoveries by AI labs. Naming specific algorithms gives defenders a concrete migration target instead of general advice.",
+   "kind": "policy",
+   "sources": [
+    {
+     "title": "Intelligence and security agencies specify four cryptologic algorithms that need attention now",
+     "url": "https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades",
+     "source": "The Record",
+     "published": "2026-12-30T22:00:00Z"
+    },
+    {
+     "title": "NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography",
+     "url": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/",
+     "source": "BleepingComputer",
+     "published": "2026-12-30T22:47:28Z"
+    }
+   ],
+   "unsupported_cves": [],
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "explainer_status": "ok",
+ "sources_status": {
+  "CISA KEV": "ok 8",
+  "NVD": "ok 79",
+  "BleepingComputer": "ok 8",
+  "The Record": "ok 1",
+  "The DFIR Report": "ok 0",
+  "Cisco Talos": "ok 0",
+  "Unit 42": "ok 1",
+  "Microsoft Security Blog": "ok 1",
+  "SANS ISC": "ok 1",
+  "Huntress": "ok 1",
+  "watchTowr Labs": "ok 0",
+  "Rapid7": "ok 0",
+  "SecurityWeek": "ok 5",
+  "Krebs on Security": "ok 0",
+  "CISA Advisories": "ok 1",
+  "MSRC Security Update Guide": "ok 2",
+  "Bluesky": "ok 0",
+  "Mastodon": "ok 15",
+  "r/netsec": "error FetchError: 404 https://www.reddit.com/r/netsec/new/.rss",
+  "Hacker News": "ok 6",
+  "SigmaHQ new rules": "ok 0",
+  "EPSS": "ok 99"
+ },
+ "stats": {
+  "items": {
+   "news": 18,
+   "advisory": 3,
+   "kev": 8,
+   "nvd": 79,
+   "social": 21,
+   "sigma": 0
+  },
+  "stories_found": 24,
+  "kql_parser": "available",
+  "receipts": {
+   "status": "ran",
+   "engine": "Kusto emulator 1.0.9810.23682",
+   "baseline_events": 1338,
+   "baseline_seed": 20261110
+  }
+ }
+}

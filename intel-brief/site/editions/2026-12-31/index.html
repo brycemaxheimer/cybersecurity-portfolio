@@ -1,0 +1,1015 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Intel Brief: 31 December 2026</title>
+<meta name="description" content="Threat-intel brief for 31 December 2026: CISA adds four PaperCut NG/MF flaws to KEV, including unauthenticated token access; CISA adds seven exploited flaws, including SonicWall SMA 1000, to KEV catalog; CISA adds three chainable Trellix HX Console flaws to KEV as actively exploited">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#B3141B">
+<link rel="canonical" href="https://intel.brycemaxheimer.com/editions/2026-12-31/"><link rel="alternate" type="application/rss+xml" title="Daily Intel Brief (RSS)" href="https://intel.brycemaxheimer.com/feed.xml">
+<link rel="alternate" type="application/feed+json" title="Daily Intel Brief (JSON Feed)" href="https://intel.brycemaxheimer.com/feed.json">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/LibreFranklin-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/PlayfairDisplay-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap mast-band">
+    <a class="brand" href="../../">Daily Intel Brief</a>
+<div class="mast-meta">
+  <p class="eyebrow">Thursday edition</p>
+  <h1 id="edition-title">31 December 2026</h1>
+</div>
+  </div>
+  <div class="mast-bar">
+    <div class="wrap">
+      <nav aria-label="Site">
+        <a href="../../">Latest</a>
+        <a href="../../archive/">Archive</a>
+        <a href="https://intel.brycemaxheimer.com/feed.xml">RSS</a>
+        <a href="https://intel.brycemaxheimer.com/feed.json">JSON Feed</a>
+        <a href="../../methodology/">Methodology</a>
+      </nav>
+      <p class="mast-dek">Threat intelligence for teams defending Windows, Microsoft 365 and internet-facing edge devices.</p>
+    </div>
+  </div>
+</header>
+<div id="main" class="wrap">
+
+<div class="edition-strip">
+  <dl class="stats" aria-labelledby="edition-title">
+    <div><dd>10</dd><dt>Top stories</dt></div>
+    <div class="crit"><dd>8</dd><dt>New KEV entries</dt></div>
+    <div class="ai"><dd>1</dd><dt>Early signal</dt></div>
+    <div><dd>21<small>/22</small></dd><dt>Sources collected</dt></div>
+  </dl>
+  <section class="provenance" aria-label="How this edition was made">
+  <p><strong>How this edition was made.</strong>
+    Collected from 22 public sources between 30 Dec 05:00 and 31 Dec 05:00 UTC.
+Ranked by Claude Haiku 5.5, summarized by Claude Opus 5.5, and reviewed by a person before publishing.
+    Summaries can be wrong, so check the linked sources before acting. <a href="../../methodology/">Read the methodology</a></p>
+  </section>
+</div>
+
+<div class="layout">
+<main class="main">
+  <div class="section-head" id="stories">
+    <h2>Top stories</h2>
+    <span>Ranked by exploitation, reach and platform</span>
+  </div>
+
+  <article class="story lead-story" id="story-1" aria-labelledby="story-1-h">
+    <div class="story-top">
+      <div class="story-flags">
+        <div class="tags">
+<span class="tag crit-solid">Exploited</span>
+<span class="tag crit">In CISA KEV</span><span class="tag high">Public PoC</span><span class="tag info">Windows</span>        </div>
+        <div class="priority crit" title="Priority score (0-100) computed by code from exploitation, KEV, EPSS, CVSS, product reach and platform">
+          <span class="rank">No. 01</span> · Priority <b>92</b>
+        </div>
+      </div>
+      <h3 id="story-1-h">CISA adds four PaperCut NG/MF flaws to KEV, including unauthenticated token access</h3>
+      <p class="meta">PaperCut PaperCut NG/MF · 4 sources · first reported 30 December 2026</p>
+    </div>
+
+    <dl class="facts">
+      <div><dt>CVE</dt><dd><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-94182">CVE-2026-94182</a></dd></div>
+      <div><dt>CVSS</dt><dd><strong>9.3</strong> <span class="crit">Critical</span></dd></div>
+      <div><dt>EPSS</dt><dd><strong>1.7%</strong> <span class="muted">30-day</span></dd></div>
+      <div class="due"><dt>KEV deadline</dt><dd><strong class="crit">2 January 2027</strong></dd></div>
+      <div><dt>Public PoC</dt><dd><strong class="high">2 repos</strong></dd></div>
+    </dl>
+    <p class="related">Also: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160619">CVE-2026-160619</a> (KEV, due 2 Jan), <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160616">CVE-2026-160616</a> (KEV, due 13 Jan), <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160618">CVE-2026-160618</a> (KEV, due 13 Jan)</p>
+
+    <div class="story-body">
+      <div class="cols2">
+        <section><h4 class="label">What happened</h4><p>On 30 December 2026 CISA added four PaperCut NG/MF vulnerabilities to its Known Exploited Vulnerabilities catalog. CISA describes CVE-2026-94182 (CVSS 9.3) as a weak authentication flaw in the Release Station XML-RPC function that lets an unauthenticated remote attacker obtain a valid token. CVE-2026-160616 (CVSS 7.1) lets a low-privileged authenticated user change restricted configuration and security settings through an external API. CVE-2026-160618 (CVSS 5.9) lets a privileged attacker write content to locations writable by the Application Server account, and CVE-2026-160619 (CVSS 9.2) is a deserialization flaw that leads to code execution with Application Server privileges when a crafted file is placed in a sensitive location; CISA attributes the last two to PaperCut MF specifically, and affected and fixed versions are not stated.</p></section>
+        <section><h4 class="label">Why it matters</h4><p>Taken together, the flaws describe a plausible path from unauthenticated access to code execution on the PaperCut Application Server, which typically runs on Windows servers with broad network reach; CISA confirms exploitation and public proof-of-concept code exists for CVE-2026-94182 and CVE-2026-160619. KEV due dates are 2 January 2027 for the two critical CVEs and 13 January 2027 for the other two, and EPSS scores range from 1.0% to 3.9%. Any PaperCut server reachable from the internet or from broad user segments should be treated as urgent.</p></section>
+      </div>
+      <div class="actions">
+        <h4 class="label">What to do</h4>
+        <ol class="steps"><li>Apply PaperCut&#39;s vendor-recommended updates and mitigations for all four CVEs before 2 January 2027; follow PaperCut&#39;s advisory for the exact fixed releases.</li><li>Remove internet exposure of PaperCut Application Server and Release Station interfaces and restrict access to the management and XML-RPC endpoints to trusted hosts.</li><li>Hunt on PaperCut servers for child processes spawned by the Application Server and for unexpected files written by it, especially since exploitation is confirmed.</li><li>Review PaperCut configuration and security settings, admin accounts and API keys for unauthorized changes, and rotate credentials and tokens if tampering is suspected.</li><li>If compromise is suspected, follow CISA&#39;s forensic triage guidance and preserve PaperCut application logs before remediation.</li></ol>
+      <div class="cols2 versions">
+        <div><div class="k">Affected</div><ul><li>PaperCut NG/MF (specific affected versions not stated by the sources)</li></ul></div>
+        <div><div class="k">Fixed</div><span class="muted">Not stated in the sources</span></div>
+      </div>
+      </div>
+    </div>
+
+    <div class="sources">
+      <h4 class="label">Sources</h4>
+      <ul>
+        <li><span class="pub">CISA KEV</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-94182" rel="noopener noreferrer nofollow">CVE-2026-94182: PaperCut NG/MF Weak Authentication Vulnerability</a><span class="where">nvd.nist.gov · 30 Dec</span></li>
+        <li><span class="pub">CISA KEV</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160616" rel="noopener noreferrer nofollow">CVE-2026-160616: PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability</a><span class="where">nvd.nist.gov · 30 Dec</span></li>
+        <li><span class="pub">CISA KEV</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160618" rel="noopener noreferrer nofollow">CVE-2026-160618: PaperCut MF External Control of File Name or Path Vulnerability</a><span class="where">nvd.nist.gov · 30 Dec</span></li>
+        <li><span class="pub">CISA KEV</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160619" rel="noopener noreferrer nofollow">CVE-2026-160619: PaperCut MF Deserialization of Untrusted Data Vulnerability</a><span class="where">nvd.nist.gov · 30 Dec</span></li>
+      </ul>
+<p class="ai-line">AI-generated summary by Claude Opus 5.5 · source support: medium</p>    </div>
+
+    <details class="poc">
+      <summary>Public proof-of-concept repos (4)</summary>
+      <p class="warn">Links only, not vetted. Public PoC repos are often fake or backdoored. Don't run them on a work machine.</p>
+      <ul><li><a href="https://github.com/hashgraph-online/cve-2026-94182-papercut-release-station-token" rel="noopener noreferrer nofollow">hashgraph-online/cve-2026-94182-papercut-release-station-token</a> <span class="muted">CVE-2026-94182 · 0 stars · created 11 Dec</span></li><li><a href="https://github.com/safebyte-sbc/papercut-cve-2026-94182" rel="noopener noreferrer nofollow">safebyte-sbc/papercut-cve-2026-94182</a> <span class="muted">CVE-2026-94182 · 0 stars · created 13 Dec</span></li><li><a href="https://github.com/foxcornlab/papercut-scanner" rel="noopener noreferrer nofollow">foxcornlab/papercut-scanner</a> <span class="muted">CVE-2026-160619 · 0 stars · created 29 Dec</span></li><li><a href="https://github.com/koalstingkdelaney-gif/ghostcorp-papercut-mitigation" rel="noopener noreferrer nofollow">koalstingkdelaney-gif/ghostcorp-papercut-mitigation</a> <span class="muted">CVE-2026-160619 · 0 stars · created 31 Dec</span></li></ul>
+    </details>
+
+    <section class="detect" aria-label="Detection">
+      <div class="detect-head">
+        <div class="t">Detection
+<span class="tag ai" title="KQL conversion passed labelled synthetic cases on the Kusto engine. Not tested on real attack data.">AI-generated · KQL tested</span>        </div>
+        <span class="why">Sigma rule drafted by Claude Opus 5.5 · passed sigma check</span>
+      </div>
+      <div class="tabs">
+        <input class="tab-input" type="radio" name="fmt-story-1" id="story-1-sigma">
+        <label for="story-1-sigma">Sigma</label>
+        <input class="tab-input" type="radio" name="fmt-story-1" id="story-1-kql" checked>
+        <label for="story-1-kql">Defender KQL</label>
+        <input class="tab-input" type="radio" name="fmt-story-1" id="story-1-spl">
+        <label for="story-1-spl">Splunk SPL</label>
+        <input class="tab-input" type="radio" name="fmt-story-1" id="story-1-elastic">
+        <label for="story-1-elastic">Elastic</label>
+        <input class="tab-input" type="radio" name="fmt-story-1" id="story-1-hunt">
+        <label for="story-1-hunt">Hunting</label>
+        <div class="tab-panels">
+          <div class="tab-panel">
+            <div class="code">
+  <div class="code-bar">
+    <span class="name">Suspicious Child Process Spawned by PaperCut Application Server</span>
+  </div>
+  <pre><code>title: Suspicious Child Process Spawned by PaperCut Application Server
+id: 94f69488-9e1c-51ab-9c78-bdf429e4e282
+status: experimental
+description: Detects shells, script hosts and common download or execution utilities launched by the PaperCut NG/MF Application Server, which may indicate code execution following exploitation of PaperCut flaws such as CVE-2026-160619. AI-generated, untested.
+references:
+- https://nvd.nist.gov/vuln/detail/CVE-2026-94182
+- https://nvd.nist.gov/vuln/detail/CVE-2026-160616
+- https://nvd.nist.gov/vuln/detail/CVE-2026-160618
+- https://nvd.nist.gov/vuln/detail/CVE-2026-160619
+author: intel-brief (AI-generated, untested)
+date: &#39;2026-12-31&#39;
+tags:
+- attack.t1190
+- attack.execution
+- attack.t1059
+- cve.2026-94182
+- cve.2026-160616
+- cve.2026-160618
+- cve.2026-160619
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_parent:
+    ParentImage|endswith: \pc-app.exe
+  selection_parent_java:
+    ParentImage|contains:
+    - \PaperCut MF\
+    - \PaperCut NG\
+    ParentImage|endswith:
+    - \java.exe
+    - \javaw.exe
+  selection_child:
+    Image|endswith:
+    - \cmd.exe
+    - \powershell.exe
+    - \pwsh.exe
+    - \wscript.exe
+    - \cscript.exe
+    - \mshta.exe
+    - \rundll32.exe
+    - \regsvr32.exe
+    - \certutil.exe
+    - \bitsadmin.exe
+    - \curl.exe
+    - \whoami.exe
+    - \net.exe
+    - \net1.exe
+    - \nltest.exe
+  condition: 1 of selection_parent* and selection_child
+falsepositives:
+- Administrator-configured PaperCut scripts or integrations that legitimately invoke shell commands; baseline and exclude known command lines
+level: high
+</code></pre>
+</div>
+
+            <p class="conv-note">AI-generated. Its KQL conversion passed labelled cases built from this rule on the Kusto engine. That checks the conversion only; real attack coverage is untested. Test and tune it in your environment before you deploy it.</p>
+          </div>
+          <div class="tab-panel">
+            <div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR / Sentinel KQL</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+<span class="pass" title="Ran on the Kusto emulator against labelled cases built from the Sigma rule">Labelled cases: pass</span>
+  </div>
+  <pre><code>DeviceProcessEvents
+| where (InitiatingProcessFolderPath endswith &#34;\\pc-app.exe&#34; or ((InitiatingProcessFolderPath contains &#34;\\PaperCut MF\\&#34; or InitiatingProcessFolderPath contains &#34;\\PaperCut NG\\&#34;) and (InitiatingProcessFolderPath endswith &#34;\\java.exe&#34; or InitiatingProcessFolderPath endswith &#34;\\javaw.exe&#34;))) and (FolderPath endswith &#34;\\cmd.exe&#34; or FolderPath endswith &#34;\\powershell.exe&#34; or FolderPath endswith &#34;\\pwsh.exe&#34; or FolderPath endswith &#34;\\wscript.exe&#34; or FolderPath endswith &#34;\\cscript.exe&#34; or FolderPath endswith &#34;\\mshta.exe&#34; or FolderPath endswith &#34;\\rundll32.exe&#34; or FolderPath endswith &#34;\\regsvr32.exe&#34; or FolderPath endswith &#34;\\certutil.exe&#34; or FolderPath endswith &#34;\\bitsadmin.exe&#34; or FolderPath endswith &#34;\\curl.exe&#34; or FolderPath endswith &#34;\\whoami.exe&#34; or FolderPath endswith &#34;\\net.exe&#34; or FolderPath endswith &#34;\\net1.exe&#34; or FolderPath endswith &#34;\\nltest.exe&#34;)</code></pre>
+</div>
+<p class="conv-note receipt">On the Kusto engine it fired on 19 of 19 labelled cases that should match and 0 of 5 that should not. On 500 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
+
+            <p class="conv-note">Converted from the Sigma rule with pySigma (kusto backend, microsoft_xdr pipeline).</p>
+          </div>
+          <div class="tab-panel">
+            <div class="code">
+  <div class="code-bar">
+    <span class="name">Splunk SPL</span>
+  </div>
+  <pre><code>ParentImage=&#34;*\\pc-app.exe&#34; OR (ParentImage IN (&#34;*\\PaperCut MF\\*&#34;, &#34;*\\PaperCut NG\\*&#34;) ParentImage IN (&#34;*\\java.exe&#34;, &#34;*\\javaw.exe&#34;)) Image IN (&#34;*\\cmd.exe&#34;, &#34;*\\powershell.exe&#34;, &#34;*\\pwsh.exe&#34;, &#34;*\\wscript.exe&#34;, &#34;*\\cscript.exe&#34;, &#34;*\\mshta.exe&#34;, &#34;*\\rundll32.exe&#34;, &#34;*\\regsvr32.exe&#34;, &#34;*\\certutil.exe&#34;, &#34;*\\bitsadmin.exe&#34;, &#34;*\\curl.exe&#34;, &#34;*\\whoami.exe&#34;, &#34;*\\net.exe&#34;, &#34;*\\net1.exe&#34;, &#34;*\\nltest.exe&#34;)</code></pre>
+</div>
+
+            <p class="conv-note">Converted from the Sigma rule with pySigma.</p>
+          </div>
+          <div class="tab-panel">
+            <div class="code">
+  <div class="code-bar">
+    <span class="name">Elastic (Lucene, ECS)</span>
+  </div>
+  <pre><code>(process.parent.executable.caseless:*\\pc\-app.exe OR ((process.parent.executable.caseless:(*\\PaperCut\ MF\\* OR *\\PaperCut\ NG\\*)) AND (process.parent.executable.caseless:(*\\java.exe OR *\\javaw.exe)))) AND (process.executable.caseless:(*\\cmd.exe OR *\\powershell.exe OR *\\pwsh.exe OR *\\wscript.exe OR *\\cscript.exe OR *\\mshta.exe OR *\\rundll32.exe OR *\\regsvr32.exe OR *\\certutil.exe OR *\\bitsadmin.exe OR *\\curl.exe OR *\\whoami.exe OR *\\net.exe OR *\\net1.exe OR *\\nltest.exe))</code></pre>
+</div>
+
+            <p class="conv-note">Converted from the Sigma rule with pySigma.</p>
+          </div>
+          <div class="tab-panel">
+<ol class="steps-plain"><li>Inventory all PaperCut NG/MF Application Servers and confirm their version and internet exposure.</li><li>Search process telemetry on those servers for cmd, PowerShell, script hosts or LOLBins spawned by pc-app.exe or the bundled Java runtime.</li><li>Review file writes by the Application Server process for new executables, scripts, archives or serialized objects outside normal data and log paths.</li><li>Check inbound network connections to PaperCut servers from external or unusual internal addresses, focusing on the period since the KEV listing.</li><li>Audit PaperCut admin logs for configuration or security-setting changes made by non-admin accounts or via the API.</li></ol><div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Shells and LOLBins spawned by PaperCut Application Server</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>DeviceProcessEvents | where Timestamp &gt; ago(30d) | where InitiatingProcessFileName =~ &#34;pc-app.exe&#34; or (InitiatingProcessFolderPath has &#34;papercut&#34; and InitiatingProcessFileName in~ (&#34;java.exe&#34;,&#34;javaw.exe&#34;)) | where FileName in~ (&#34;cmd.exe&#34;,&#34;powershell.exe&#34;,&#34;pwsh.exe&#34;,&#34;wscript.exe&#34;,&#34;cscript.exe&#34;,&#34;mshta.exe&#34;,&#34;rundll32.exe&#34;,&#34;regsvr32.exe&#34;,&#34;certutil.exe&#34;,&#34;bitsadmin.exe&#34;,&#34;curl.exe&#34;,&#34;whoami.exe&#34;,&#34;net.exe&#34;,&#34;net1.exe&#34;,&#34;nltest.exe&#34;) | project Timestamp, DeviceName, AccountName, InitiatingProcessFileName, InitiatingProcessFolderPath, FileName, ProcessCommandLine</code></pre>
+</div>
+<p class="conv-note receipt">On 500 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
+<div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Suspicious file writes by PaperCut Application Server</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>DeviceFileEvents | where Timestamp &gt; ago(30d) | where InitiatingProcessFileName =~ &#34;pc-app.exe&#34; or (InitiatingProcessFolderPath has &#34;papercut&#34; and InitiatingProcessFileName in~ (&#34;java.exe&#34;,&#34;javaw.exe&#34;)) | where ActionType in (&#34;FileCreated&#34;,&#34;FileModified&#34;) | where FileName endswith &#34;.exe&#34; or FileName endswith &#34;.dll&#34; or FileName endswith &#34;.ps1&#34; or FileName endswith &#34;.bat&#34; or FileName endswith &#34;.cmd&#34; or FileName endswith &#34;.vbs&#34; or FileName endswith &#34;.jsp&#34; or FileName endswith &#34;.jar&#34; or FileName endswith &#34;.ser&#34; | project Timestamp, DeviceName, InitiatingProcessFileName, FolderPath, FileName, SHA256</code></pre>
+</div>
+<p class="conv-note receipt">On 150 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
+<div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Devices exposed to the PaperCut KEV CVEs</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>DeviceTvmSoftwareVulnerabilities | where CveId in (&#34;CVE-2026-94182&#34;,&#34;CVE-2026-160616&#34;,&#34;CVE-2026-160618&#34;,&#34;CVE-2026-160619&#34;) or SoftwareVendor has &#34;papercut&#34; | summarize CVEs = make_set(CveId) by DeviceName, SoftwareName, SoftwareVersion</code></pre>
+</div>
+<p class="conv-note receipt">The synthetic baseline has no data for its tables. Not tested on real attack data.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+  <article class="story" id="story-2" aria-labelledby="story-2-h">
+    <div class="story-top">
+      <div class="story-flags">
+        <div class="tags">
+<span class="tag crit-solid">Exploited</span>
+<span class="tag info">Edge device</span>        </div>
+        <div class="priority crit" title="Priority score (0-100) computed by code from exploitation, KEV, EPSS, CVSS, product reach and platform">
+          <span class="rank">No. 02</span> · Priority <b>81</b>
+        </div>
+      </div>
+      <h3 id="story-2-h">CISA adds seven exploited flaws, including SonicWall SMA 1000, to KEV catalog</h3>
+      <p class="meta">1 source · first reported 30 December 2026</p>
+    </div>
+
+
+    <div class="story-body">
+      <div class="cols2">
+        <section><h4 class="label">What happened</h4><p>According to SecurityWeek, CISA added seven actively exploited vulnerabilities to its Known Exploited Vulnerabilities catalog on or around 30 December 2026 and urged immediate patching. The affected products named are GLPI, Carel boss, Nu.Validator, Movable Type, SonicWall SMA 1000 and Rocket software. The available reporting does not list CVE identifiers, affected versions, fixed versions or KEV due dates, and does not say which of the products accounts for two of the seven flaws.</p></section>
+        <section><h4 class="label">Why it matters</h4><p>KEV listing means CISA has evidence of exploitation in the wild. The SonicWall SMA 1000 remote access appliance is the most relevant item for edge-device defenders, and GLPI and Movable Type are commonly internet-facing web applications. Because CVE and version details are missing from the reporting, teams need to pull the KEV entries and vendor advisories directly before they can confirm exposure.</p></section>
+      </div>
+      <div class="actions">
+        <h4 class="label">What to do</h4>
+        <ol class="steps"><li>Review the CISA KEV catalog entries added around 30 December 2026 to get the CVE IDs, required actions and due dates for each of the seven flaws.</li><li>Inventory any SonicWall SMA 1000 appliances, apply the fixes in SonicWall&#39;s advisory, and restrict management interfaces to trusted networks.</li><li>Identify internet-facing GLPI, Movable Type, Nu.Validator, Carel boss and Rocket deployments and patch or isolate them according to the vendor guidance.</li><li>Review SMA 1000 appliance logs and VPN session records for unusual administrative logins or sessions from unfamiliar sources since late December 2026.</li><li>On web servers hosting GLPI or Movable Type, look for newly written script files and web server processes spawning command shells.</li></ol>
+      </div>
+    </div>
+
+    <div class="sources">
+      <h4 class="label">Sources</h4>
+      <ul>
+        <li><span class="pub">SecurityWeek</span><a href="https://www.securityweek.com/cisa-urges-immediate-patching-of-seven-exploited-vulnerabilities/" rel="noopener noreferrer nofollow">CISA Urges Immediate Patching of Seven Exploited Vulnerabilities</a><span class="where">securityweek.com · 30 Dec</span></li>
+      </ul>
+<p class="ai-line">AI-generated summary by Claude Opus 5.5 · source support: low</p>    </div>
+
+
+    <section class="detect" aria-label="Detection">
+      <div class="detect-head">
+        <div class="t">Detection
+<span class="tag ai">AI-generated · untested</span>        </div>
+        <span class="why">Hunting only: no endpoint behavior to write a rule against</span>
+      </div>
+      <div class="tabs">
+        <input class="tab-input" type="radio" name="fmt-story-2" id="story-2-hunt" checked>
+        <label for="story-2-hunt">Hunting</label>
+        <div class="tab-panels">
+          <div class="tab-panel">
+<ol class="steps-plain"><li>Obtain the CVE IDs for the seven new KEV entries from CISA and the vendor advisories.</li><li>Use Defender Vulnerability Management to find devices running GLPI, Movable Type or other named software and match them against those CVEs.</li><li>Inventory SonicWall SMA 1000 appliances from asset records, since agent-based tools will not see them, and confirm their firmware against SonicWall&#39;s fixed releases.</li><li>On Windows hosts running the affected web applications, hunt for web server processes launching shells or scripting engines.</li><li>Check endpoints for outbound connections to SMA 1000 appliances that come from unexpected internal hosts, and review appliance admin access.</li></ol><div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Devices with GLPI, Movable Type or SonicWall software vulnerabilities</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>DeviceTvmSoftwareVulnerabilities
+| where SoftwareName has_any (&#34;glpi&#34;, &#34;movable&#34;, &#34;sonicwall&#34;, &#34;validator&#34;)
+| summarize CVEs = make_set(CveId), Devices = dcount(DeviceId) by SoftwareVendor, SoftwareName, SoftwareVersion
+| order by Devices desc</code></pre>
+</div>
+<p class="conv-note receipt">The synthetic baseline has no data for its tables. Not tested on real attack data.</p>
+<div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Web server processes spawning shells on application hosts</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>DeviceProcessEvents
+| where Timestamp &gt; ago(14d)
+| where InitiatingProcessFileName in~ (&#34;w3wp.exe&#34;, &#34;httpd.exe&#34;, &#34;php-cgi.exe&#34;, &#34;php.exe&#34;, &#34;nginx.exe&#34;, &#34;perl.exe&#34;)
+| where FileName in~ (&#34;cmd.exe&#34;, &#34;powershell.exe&#34;, &#34;pwsh.exe&#34;, &#34;whoami.exe&#34;, &#34;certutil.exe&#34;, &#34;bitsadmin.exe&#34;)
+| project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessCommandLine, FileName, ProcessCommandLine, AccountName</code></pre>
+</div>
+<p class="conv-note receipt">On 500 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+  <article class="story" id="story-3" aria-labelledby="story-3-h">
+    <div class="story-top">
+      <div class="story-flags">
+        <div class="tags">
+<span class="tag crit-solid">Exploited</span>
+<span class="tag crit">In CISA KEV</span><span class="tag info">Windows</span>        </div>
+        <div class="priority crit" title="Priority score (0-100) computed by code from exploitation, KEV, EPSS, CVSS, product reach and platform">
+          <span class="rank">No. 03</span> · Priority <b>78</b>
+        </div>
+      </div>
+      <h3 id="story-3-h">CISA adds three chainable Trellix HX Console flaws to KEV as actively exploited</h3>
+      <p class="meta">Trellix HX Console · 3 sources · first reported 30 December 2026</p>
+    </div>
+
+    <dl class="facts">
+      <div><dt>CVE</dt><dd><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-13403">CVE-2026-13403</a></dd></div>
+      <div><dt>CVSS</dt><dd><strong>10.0</strong> <span class="crit">Critical</span></dd></div>
+      <div><dt>EPSS</dt><dd><strong>1.7%</strong> <span class="muted">30-day</span></dd></div>
+      <div class="due"><dt>KEV deadline</dt><dd><strong class="crit">2 January 2027</strong></dd></div>
+      <div><dt>Public PoC</dt><dd>None known</dd></div>
+    </dl>
+    <p class="related">Also: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-107105">CVE-2026-107105</a> (KEV, due 2 Jan), <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-107101">CVE-2026-107101</a> (KEV, due 2 Jan)</p>
+
+    <div class="story-body">
+      <div class="cols2">
+        <section><h4 class="label">What happened</h4><p>On 30 December 2026, CISA added three critical Trellix HX Console vulnerabilities to its Known Exploited Vulnerabilities catalog, meaning they are being exploited in the wild. CISA describes CVE-2026-107101 as an authentication bypass through improper Host header validation that exposes protected information. It describes CVE-2026-107105 as an authorization bypass that lets an unauthenticated attacker upload arbitrary files to the security-content update directory, and CVE-2026-13403 as a server-side request forgery in an unauthenticated PDF generation endpoint that allows arbitrary command execution. CISA says the three flaws can be chained, but the sources do not name affected or fixed versions, and no public proof-of-concept is reported.</p></section>
+        <section><h4 class="label">Why it matters</h4><p>The HX Console manages Trellix endpoint agents, so an attacker who controls it may be able to tamper with security content pushed to endpoints and blind or abuse your EDR fleet. The flaws are rated CVSS 9.2 to 10.0 and are confirmed exploited, although EPSS is only 1.3% to 1.7%. Federal agencies must act by 2 January 2027, and CISA&#39;s guidance also calls for forensic triage, so assume compromise checks are needed and not just patching.</p></section>
+      </div>
+      <div class="actions">
+        <h4 class="label">What to do</h4>
+        <ol class="steps"><li>Apply Trellix&#39;s mitigations or updates for CVE-2026-107101, CVE-2026-107105 and CVE-2026-13403 now, following vendor instructions; the KEV due date is 2 January 2027.</li><li>Remove internet exposure of the HX Console management interface and restrict access to administrative networks only until patched.</li><li>Perform forensic triage on HX Console appliances: review web access logs for unauthenticated requests to the PDF generation endpoint, unusual Host header values, and unexpected files in the security-content update directory.</li><li>Hunt across managed endpoints for anomalous child processes or file writes by the Trellix/FireEye HX agent that could indicate malicious content pushed from a compromised console.</li><li>Rotate HX Console administrative credentials and API keys if any compromise indicators are found, and confirm with Trellix whether CISA&#39;s suggestion to discontinue use applies where no mitigation exists.</li></ol>
+      <div class="cols2 versions">
+        <div><div class="k">Affected</div><ul><li>Trellix HX Console (Trellix Endpoint Security HX server); specific versions not stated by CISA</li></ul></div>
+        <div><div class="k">Fixed</div><span class="muted">Not stated in the sources</span></div>
+      </div>
+      </div>
+    </div>
+
+    <div class="sources">
+      <h4 class="label">Sources</h4>
+      <ul>
+        <li><span class="pub">CISA KEV</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-107105" rel="noopener noreferrer nofollow">CVE-2026-107105: Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability</a><span class="where">nvd.nist.gov · 30 Dec</span></li>
+        <li><span class="pub">CISA KEV</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-13403" rel="noopener noreferrer nofollow">CVE-2026-13403: Trellix HX Console Server-Side Request Forgery Vulnerability</a><span class="where">nvd.nist.gov · 30 Dec</span></li>
+        <li><span class="pub">CISA KEV</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-107101" rel="noopener noreferrer nofollow">CVE-2026-107101: Trellix HX Console Authentication Bypass by Spoofing Vulnerability</a><span class="where">nvd.nist.gov · 30 Dec</span></li>
+      </ul>
+<p class="ai-line">AI-generated summary by Claude Opus 5.5 · source support: medium</p>    </div>
+
+
+    <section class="detect" aria-label="Detection">
+      <div class="detect-head">
+        <div class="t">Detection
+<span class="tag ai">AI-generated · untested</span>        </div>
+        <span class="why">Hunting only: no endpoint behavior to write a rule against</span>
+      </div>
+      <div class="tabs">
+        <input class="tab-input" type="radio" name="fmt-story-3" id="story-3-hunt" checked>
+        <label for="story-3-hunt">Hunting</label>
+        <div class="tab-panels">
+          <div class="tab-panel">
+<ol class="steps-plain"><li>Inventory all Trellix HX Console servers and determine which are reachable from the internet or broad internal networks.</li><li>Check vulnerability management data for the three CVEs on any onboarded HX servers.</li><li>Pull HX Console web server logs and look for unauthenticated requests to the PDF generation endpoint and requests with unexpected Host headers since at least December 2026.</li><li>Compare the contents of the security-content update directory against known-good vendor content and flag unexpected files.</li><li>On endpoints running the HX agent, review child processes and file writes by the agent for shells, scripting engines or unsigned binaries.</li><li>Escalate any anomaly to incident response and treat the console and its pushed content as potentially compromised.</li></ol><div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Devices with the Trellix HX Console CVEs per Defender vulnerability management</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>DeviceTvmSoftwareVulnerabilities | where CveId in (&#34;CVE-2026-107105&#34;, &#34;CVE-2026-13403&#34;, &#34;CVE-2026-107101&#34;) | project DeviceName, OSPlatform, SoftwareVendor, SoftwareName, SoftwareVersion, CveId, VulnerabilitySeverityLevel</code></pre>
+</div>
+<p class="conv-note receipt">The synthetic baseline has no data for its tables. Not tested on real attack data.</p>
+<div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Shells or script engines spawned by the HX endpoint agent</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>DeviceProcessEvents | where Timestamp &gt; ago(30d) | where InitiatingProcessFileName =~ &#34;xagt.exe&#34; | where FileName in~ (&#34;cmd.exe&#34;, &#34;powershell.exe&#34;, &#34;pwsh.exe&#34;, &#34;rundll32.exe&#34;, &#34;mshta.exe&#34;, &#34;wscript.exe&#34;, &#34;cscript.exe&#34;, &#34;regsvr32.exe&#34;) | project Timestamp, DeviceName, InitiatingProcessFileName, FileName, ProcessCommandLine, AccountName | order by Timestamp desc</code></pre>
+</div>
+<p class="conv-note receipt">On 500 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
+<div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Executable or script files written by the HX endpoint agent</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>DeviceFileEvents | where Timestamp &gt; ago(30d) | where InitiatingProcessFileName =~ &#34;xagt.exe&#34; | where FileName endswith &#34;.exe&#34; or FileName endswith &#34;.dll&#34; or FileName endswith &#34;.ps1&#34; or FileName endswith &#34;.bat&#34; or FileName endswith &#34;.vbs&#34; | summarize Count = count(), Devices = dcount(DeviceName) by FileName, FolderPath, SHA256 | order by Devices asc</code></pre>
+</div>
+<p class="conv-note receipt">On 150 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+  <article class="story" id="story-4" aria-labelledby="story-4-h">
+    <div class="story-top">
+      <div class="story-flags">
+        <div class="tags">
+<span class="tag crit-solid">Exploited</span>
+<span class="tag crit">In CISA KEV</span>        </div>
+        <div class="priority crit" title="Priority score (0-100) computed by code from exploitation, KEV, EPSS, CVSS, product reach and platform">
+          <span class="rank">No. 04</span> · Priority <b>68</b>
+        </div>
+      </div>
+      <h3 id="story-4-h">CISA adds exploited VMware vCenter sendmail workflow command injection (<span class="nowrap">CVE-2026-149566</span>) to KEV</h3>
+      <p class="meta">Broadcom VMware vCenter · 1 source · first reported 30 December 2026</p>
+    </div>
+
+    <dl class="facts">
+      <div><dt>CVE</dt><dd><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-149566">CVE-2026-149566</a></dd></div>
+      <div><dt>CVSS</dt><dd><strong>7.2</strong> <span class="high">High</span></dd></div>
+      <div><dt>EPSS</dt><dd><strong>2.2%</strong> <span class="muted">30-day</span></dd></div>
+      <div class="due"><dt>KEV deadline</dt><dd><strong class="crit">2 January 2027</strong></dd></div>
+      <div><dt>Public PoC</dt><dd>None known</dd></div>
+    </dl>
+
+    <div class="story-body">
+      <div class="cols2">
+        <section><h4 class="label">What happened</h4><p>CISA added CVE-2026-149566 to its Known Exploited Vulnerabilities catalog on 30 December 2026, describing it as an OS command injection flaw in the sendmail workflow of Broadcom VMware vCenter. According to CISA, an authenticated attacker with administrative privileges and network access can use it to run arbitrary commands on the vCenter appliance. The flaw is rated CVSS 7.2 and affects vCenter Server, VMware Cloud Foundation, Telco Cloud Infrastructure and Telco Cloud Platform. The sources do not list affected or fixed version numbers and give no details about who is exploiting it.</p></section>
+        <section><h4 class="label">Why it matters</h4><p>vCenter controls the whole virtualization estate, so command execution on it gives an attacker a path to every hosted Windows server and domain controller, and it is a favored ransomware target. Exploitation is confirmed in the wild, the KEV due date is 2 January 2027 and EPSS is 2.2%, so treat this as urgent despite the admin-privilege requirement, since stolen or reused vCenter admin credentials are common. No public proof-of-concept is reported.</p></section>
+      </div>
+      <div class="actions">
+        <h4 class="label">What to do</h4>
+        <ol class="steps"><li>Apply Broadcom&#39;s fix or mitigations for CVE-2026-149566 on all vCenter Server and Cloud Foundation instances before the KEV due date of 2 January 2027.</li><li>Confirm vCenter management interfaces are not reachable from the internet and restrict access to dedicated admin hosts or jump servers.</li><li>Review and rotate vCenter administrator and SSO credentials, remove unused admin accounts, and enforce MFA through the identity source where supported.</li><li>Review vCenter logs for unexpected changes to email (SMTP/sendmail) settings and for unusual administrative sessions, following CISA&#39;s forensic triage guidance.</li><li>Check ESXi hosts and VMs managed by vCenter for unauthorized snapshots, new local accounts or powered-off VMs that could indicate follow-on activity.</li></ol>
+      <div class="cols2 versions">
+        <div><div class="k">Affected</div><ul><li>VMware vCenter Server (versions not stated)</li><li>VMware Cloud Foundation (versions not stated)</li><li>VMware Telco Cloud Infrastructure (versions not stated)</li><li>VMware Telco Cloud Platform (versions not stated)</li></ul></div>
+        <div><div class="k">Fixed</div><span class="muted">Not stated in the sources</span></div>
+      </div>
+      </div>
+    </div>
+
+    <div class="sources">
+      <h4 class="label">Sources</h4>
+      <ul>
+        <li><span class="pub">CISA KEV</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-149566" rel="noopener noreferrer nofollow">CVE-2026-149566: Broadcom VMware vCenter OS Command Injection Vulnerability</a><span class="where">nvd.nist.gov · 30 Dec</span></li>
+      </ul>
+<p class="ai-line">AI-generated summary by Claude Opus 5.5 · source support: medium</p>    </div>
+
+
+    <section class="detect" aria-label="Detection">
+      <div class="detect-head">
+        <div class="t">Detection
+<span class="tag ai">AI-generated · untested</span>        </div>
+        <span class="why">Hunting only: no endpoint behavior to write a rule against</span>
+      </div>
+      <div class="tabs">
+        <input class="tab-input" type="radio" name="fmt-story-4" id="story-4-hunt" checked>
+        <label for="story-4-hunt">Hunting</label>
+        <div class="tab-panels">
+          <div class="tab-panel">
+<ol class="steps-plain"><li>Inventory all vCenter Server, Cloud Foundation and Telco Cloud deployments and record their build numbers against Broadcom&#39;s advisory.</li><li>Use Defender Vulnerability Management to list any devices flagged for CVE-2026-149566.</li><li>Identify which internal hosts connect to vCenter management ports and flag any that are not approved admin workstations or jump servers.</li><li>On the vCenter appliance, review logs for changes to mail/SMTP configuration and for administrative logins from unexpected sources or at unusual times.</li><li>Look for outbound connections from vCenter to unfamiliar external addresses, which may indicate command execution or data staging.</li><li>If compromise is suspected, collect appliance logs and preserve forensic images before patching or rebuilding.</li></ol><div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Devices with CVE-2026-149566 per Defender Vulnerability Management</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>DeviceTvmSoftwareVulnerabilities
+| where CveId == &#34;CVE-2026-149566&#34;
+| project DeviceName, OSPlatform, SoftwareVendor, SoftwareName, SoftwareVersion, VulnerabilitySeverityLevel, RecommendedSecurityUpdate</code></pre>
+</div>
+<p class="conv-note receipt">The synthetic baseline has no data for its tables. Not tested on real attack data.</p>
+<div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Endpoints connecting to vCenter management HTTPS</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>let vcenterHosts = dynamic([&#34;vcenter&#34;]);
+DeviceNetworkEvents
+| where Timestamp &gt; ago(14d)
+| where RemotePort == 443
+| where RemoteUrl has_any (vcenterHosts)
+| summarize Connections = count(), FirstSeen = min(Timestamp), LastSeen = max(Timestamp) by DeviceName, InitiatingProcessAccountName, InitiatingProcessFileName, RemoteUrl, RemoteIP
+| order by Connections asc</code></pre>
+</div>
+<p class="conv-note receipt">On 300 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+  <article class="story" id="story-5" aria-labelledby="story-5-h">
+    <div class="story-top">
+      <div class="story-flags">
+        <div class="tags">
+<span class="tag crit-solid">Exploited</span>
+<span class="tag info">Cloud / SaaS</span><span class="tag">breach</span>        </div>
+        <div class="priority crit" title="Priority score (0-100) computed by code from exploitation, KEV, EPSS, CVSS, product reach and platform">
+          <span class="rank">No. 05</span> · Priority <b>55</b>
+        </div>
+      </div>
+      <h3 id="story-5-h">ezTaxReturn reports data breach affecting 2.6 million people</h3>
+      <p class="meta">ezTaxReturn  · 1 source · first reported 30 December 2026</p>
+    </div>
+
+
+    <div class="story-body">
+      <div class="cols2">
+        <section><h4 class="label">What happened</h4><p>SecurityWeek reports that ezTaxReturn, an online service for preparing and filing US federal and state tax returns, suffered a data breach affecting about 2.6 million people. The available reporting does not describe how attackers got in, when the intrusion happened, or which categories of personal or tax data were exposed.</p></section>
+        <section><h4 class="label">Why it matters</h4><p>This is a third-party consumer SaaS breach, not a flaw in Windows, Microsoft 365 or edge devices, so there is nothing direct to patch or detect in most corporate environments. Tax-preparation data is useful for identity theft and convincing tax-themed phishing, so employees affected by the breach may become targets of follow-on social engineering, particularly during tax season.</p></section>
+      </div>
+      <div class="actions">
+        <h4 class="label">What to do</h4>
+        <ol class="steps"><li>Warn users to expect tax-themed phishing and fraud attempts that may reference ezTaxReturn or tax refunds, and remind them how to report suspicious messages.</li><li>Watch for the vendor&#39;s official breach notification to learn which data types were exposed before deciding whether any further action is needed.</li><li>If the organization has any business relationship with ezTaxReturn, review what data was shared with it and follow its guidance on credential resets.</li></ol>
+      </div>
+    </div>
+
+    <div class="sources">
+      <h4 class="label">Sources</h4>
+      <ul>
+        <li><span class="pub">SecurityWeek</span><a href="https://www.securityweek.com/eztaxreturn-data-breach-impacts-2-6-million-people/" rel="noopener noreferrer nofollow">ezTaxReturn Data Breach Impacts 2.6 Million People</a><span class="where">securityweek.com · 30 Dec</span></li>
+      </ul>
+<p class="ai-line">AI-generated summary by Claude Opus 5.5 · source support: low</p>    </div>
+
+
+  </article>
+  <article class="story" id="story-6" aria-labelledby="story-6-h">
+    <div class="story-top">
+      <div class="story-flags">
+        <div class="tags">
+<span class="tag crit-solid">Exploited</span>
+<span class="tag info">Cloud / SaaS</span><span class="tag">breach</span>        </div>
+        <div class="priority crit" title="Priority score (0-100) computed by code from exploitation, KEV, EPSS, CVSS, product reach and platform">
+          <span class="rank">No. 06</span> · Priority <b>55</b>
+        </div>
+      </div>
+      <h3 id="story-6-h">Coinbase says Christmas Day theft incident did not affect customer funds</h3>
+      <p class="meta">Coinbase  · 1 source · first reported 30 December 2026</p>
+    </div>
+
+
+    <div class="story-body">
+      <div class="cols2">
+        <section><h4 class="label">What happened</h4><p>According to BleepingComputer, Coinbase says attackers behind a cryptocurrency theft incident on Christmas Day did not steal any customer funds. The available reporting gives no details on how the attackers got in, which systems or wallets were involved, how much was taken, or whether any customer data was exposed. Coinbase has not published technical indicators in the sources provided.</p></section>
+        <section><h4 class="label">Why it matters</h4><p>This is a breach at a cloud cryptocurrency service with no stated link to Windows, Microsoft 365 or edge device vulnerabilities, so direct exposure in most enterprise environments is limited. The main risk is opportunistic phishing and social engineering that uses the incident as a lure against employees who hold Coinbase accounts. There is nothing specific for defenders to hunt for until Coinbase or other sources publish technical details.</p></section>
+      </div>
+      <div class="actions">
+        <h4 class="label">What to do</h4>
+        <ol class="steps"><li>Warn users that phishing emails, texts and calls impersonating Coinbase support often follow publicized incidents, and remind them never to share credentials, recovery phrases or MFA codes.</li><li>If your organization holds corporate crypto assets on Coinbase, review account activity, API keys and withdrawal allowlists, and confirm that strong phishing-resistant MFA is enforced.</li><li>Watch for further disclosures from Coinbase that include root cause or indicators, and reassess whether hunting is warranted.</li></ol>
+      </div>
+    </div>
+
+    <div class="sources">
+      <h4 class="label">Sources</h4>
+      <ul>
+        <li><span class="pub">BleepingComputer</span><a href="https://www.bleepingcomputer.com/news/security/coinbase-says-december-crypto-theft-didnt-affect-customers/" rel="noopener noreferrer nofollow">Coinbase says Christmas Day hack didn&#39;t affect customer funds</a><span class="where">bleepingcomputer.com · 30 Dec</span></li>
+      </ul>
+<p class="ai-line">AI-generated summary by Claude Opus 5.5 · source support: low</p>    </div>
+
+
+  </article>
+  <article class="story" id="story-7" aria-labelledby="story-7-h">
+    <div class="story-top">
+      <div class="story-flags">
+        <div class="tags">
+<span class="tag crit-solid">Exploited</span>
+<span class="tag crit">In CISA KEV</span><span class="tag high">Public PoC</span>        </div>
+        <div class="priority crit" title="Priority score (0-100) computed by code from exploitation, KEV, EPSS, CVSS, product reach and platform">
+          <span class="rank">No. 07</span> · Priority <b>51</b>
+        </div>
+      </div>
+      <h3 id="story-7-h">CISA adds eight exploited flaws in Trellix HX, PaperCut NG/MF and VMware vCenter to KEV</h3>
+      <p class="meta">1 source · first reported 30 December 2026</p>
+    </div>
+
+    <dl class="facts">
+      <div><dt>CVE</dt><dd><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-13403">CVE-2026-13403</a></dd></div>
+      <div><dt>CVSS</dt><dd><strong>10.0</strong> <span class="crit">Critical</span></dd></div>
+      <div><dt>EPSS</dt><dd><strong>1.7%</strong> <span class="muted">30-day</span></dd></div>
+      <div class="due"><dt>KEV deadline</dt><dd><strong class="crit">2 January 2027</strong></dd></div>
+      <div><dt>Public PoC</dt><dd>None known</dd></div>
+    </dl>
+    <p class="related">Also: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-94182">CVE-2026-94182</a> (KEV, due 2 Jan), <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-107105">CVE-2026-107105</a> (KEV, due 2 Jan), <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-107101">CVE-2026-107101</a> (KEV, due 2 Jan), <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-149566">CVE-2026-149566</a> (KEV, due 2 Jan), <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160616">CVE-2026-160616</a> (KEV, due 13 Jan)</p>
+
+    <div class="story-body">
+      <div class="cols2">
+        <section><h4 class="label">What happened</h4><p>On 30 December 2026, CISA added eight vulnerabilities to its Known Exploited Vulnerabilities catalog, citing evidence of active exploitation. Three affect the Trellix HX Console (Endpoint Security HX Server): a server-side request forgery (CVE-2026-13403, CVSS 10.0) and two authentication bypasses (CVE-2026-107101 and CVE-2026-107105, both CVSS 9.2). Four affect PaperCut: two in NG/MF covering weak authentication (CVE-2026-94182, CVSS 9.3) and insufficiently granular access control (CVE-2026-160616), and two in PaperCut MF covering external control of a file name or path (CVE-2026-160618) and deserialization of untrusted data (CVE-2026-160619). The eighth is an OS command injection in Broadcom VMware vCenter Server (CVE-2026-149566, CVSS 7.2), which also affects Cloud Foundation and Telco Cloud products. CISA did not name threat actors or give affected or fixed versions.</p></section>
+        <section><h4 class="label">Why it matters</h4><p>PaperCut servers often run on Windows. The Trellix HX console manages endpoint security, and vCenter controls virtualization infrastructure, so compromise of any of them gives an attacker broad reach into the environment. A public proof of concept exists for the PaperCut weak-authentication flaw (CVE-2026-94182). EPSS scores range from 1.0% to 2.2%, but exploitation is already confirmed. Federal agencies must remediate most of these by 2 January 2027 and CVE-2026-160616 by 13 January 2027; the sources do not give due dates for CVE-2026-160618 or CVE-2026-160619.</p></section>
+      </div>
+      <div class="actions">
+        <h4 class="label">What to do</h4>
+        <ol class="steps"><li>Inventory PaperCut NG/MF servers, Trellix HX consoles and vCenter instances, and remove internet exposure of their management and admin interfaces immediately.</li><li>Apply the vendor fixes from the PaperCut, Trellix and Broadcom advisories, starting with internet-facing systems. Most items have a federal due date of 2 January 2027.</li><li>Because exploitation is confirmed, review these systems for signs of compromise that predate patching: unexpected admin accounts, configuration changes, and unusual child processes or outbound connections.</li><li>On Trellix HX consoles, review admin audit logs for logins or actions that did not come from known administrators, and rotate console credentials and API keys.</li><li>On vCenter, review shell and API activity logs for unexpected command execution, and rotate privileged vSphere credentials if anything looks suspicious.</li></ol>
+      <div class="cols2 versions">
+        <div><div class="k">Affected</div><ul><li>Trellix Endpoint Security HX Server (HX Console): CVE-2026-13403, CVE-2026-107101, CVE-2026-107105; versions not stated</li><li>PaperCut NG and PaperCut MF: CVE-2026-94182, CVE-2026-160616; versions not stated</li><li>PaperCut MF: CVE-2026-160618, CVE-2026-160619; versions not stated</li><li>VMware vCenter Server, VMware Cloud Foundation, VMware Telco Cloud Infrastructure, VMware Telco Cloud Platform: CVE-2026-149566; versions not stated</li></ul></div>
+        <div><div class="k">Fixed</div><span class="muted">Not stated in the sources</span></div>
+      </div>
+      </div>
+    </div>
+
+    <div class="sources">
+      <h4 class="label">Sources</h4>
+      <ul>
+        <li><span class="pub">CISA Advisories</span><a href="https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog" rel="noopener noreferrer nofollow">CISA Adds Eight Known Exploited Vulnerabilities to Catalog</a><span class="where">cisa.gov · 30 Dec</span></li>
+      </ul>
+<p class="ai-line">AI-generated summary by Claude Opus 5.5 · source support: medium</p>    </div>
+
+    <details class="poc">
+      <summary>Public proof-of-concept repos (2)</summary>
+      <p class="warn">Links only, not vetted. Public PoC repos are often fake or backdoored. Don't run them on a work machine.</p>
+      <ul><li><a href="https://github.com/hashgraph-online/cve-2026-94182-papercut-release-station-token" rel="noopener noreferrer nofollow">hashgraph-online/cve-2026-94182-papercut-release-station-token</a> <span class="muted">CVE-2026-94182 · 0 stars · created 11 Dec</span></li><li><a href="https://github.com/safebyte-sbc/papercut-cve-2026-94182" rel="noopener noreferrer nofollow">safebyte-sbc/papercut-cve-2026-94182</a> <span class="muted">CVE-2026-94182 · 0 stars · created 13 Dec</span></li></ul>
+    </details>
+
+    <section class="detect" aria-label="Detection">
+      <div class="detect-head">
+        <div class="t">Detection
+<span class="tag ai">AI-generated · untested</span>        </div>
+        <span class="why">Hunting only: no endpoint behavior to write a rule against</span>
+      </div>
+      <div class="tabs">
+        <input class="tab-input" type="radio" name="fmt-story-7" id="story-7-hunt" checked>
+        <label for="story-7-hunt">Hunting</label>
+        <div class="tab-panels">
+          <div class="tab-panel">
+<ol class="steps-plain"><li>Use Defender Vulnerability Management to list devices that report any of the eight CVEs.</li><li>Find PaperCut NG/MF servers that accept inbound connections from public IP addresses on the PaperCut web ports.</li><li>On PaperCut servers, look for command interpreters or LOLBins spawned by PaperCut processes since mid-December 2026.</li><li>Check the Trellix HX console and vCenter appliance logs outside Defender for authentication anomalies and unexpected command execution, since these appliances usually lack Defender sensors.</li><li>Escalate any suspicious findings as a potential compromise and investigate before or alongside patching.</li></ol><div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Devices exposed to the eight newly added KEV CVEs</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>DeviceTvmSoftwareVulnerabilities | where CveId in~ (&#39;CVE-2026-13403&#39;,&#39;CVE-2026-94182&#39;,&#39;CVE-2026-107101&#39;,&#39;CVE-2026-107105&#39;,&#39;CVE-2026-149566&#39;,&#39;CVE-2026-160616&#39;,&#39;CVE-2026-160618&#39;,&#39;CVE-2026-160619&#39;) | summarize CVEs = make_set(CveId) by DeviceName, SoftwareVendor, SoftwareName, SoftwareVersion</code></pre>
+</div>
+<p class="conv-note receipt">The synthetic baseline has no data for its tables. Not tested on real attack data.</p>
+<div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Suspicious child processes spawned by PaperCut server processes</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>DeviceProcessEvents | where Timestamp &gt; ago(30d) | where InitiatingProcessFolderPath has &#39;PaperCut&#39; | where FileName in~ (&#39;cmd.exe&#39;,&#39;powershell.exe&#39;,&#39;pwsh.exe&#39;,&#39;rundll32.exe&#39;,&#39;mshta.exe&#39;,&#39;certutil.exe&#39;,&#39;bitsadmin.exe&#39;,&#39;wscript.exe&#39;,&#39;cscript.exe&#39;) | project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessFolderPath, FileName, ProcessCommandLine, AccountName</code></pre>
+</div>
+<p class="conv-note receipt">On 500 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
+<div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Internet-sourced inbound connections to PaperCut web ports</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>DeviceNetworkEvents | where Timestamp &gt; ago(14d) | where ActionType == &#39;InboundConnectionAccepted&#39; | where LocalPort in (9191, 9192) | where RemoteIPType == &#39;Public&#39; | summarize Connections = count(), RemoteIPs = make_set(RemoteIP, 50) by DeviceName, LocalPort</code></pre>
+</div>
+<p class="conv-note receipt">On 300 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+  <article class="story" id="story-8" aria-labelledby="story-8-h">
+    <div class="story-top">
+      <div class="story-flags">
+        <div class="tags">
+<span class="tag crit-solid">Exploited</span>
+<span class="tag">breach</span>        </div>
+        <div class="priority crit" title="Priority score (0-100) computed by code from exploitation, KEV, EPSS, CVSS, product reach and platform">
+          <span class="rank">No. 08</span> · Priority <b>51</b>
+        </div>
+      </div>
+      <h3 id="story-8-h">Apache Software Foundation discloses breach of internal systems and backups, resets credentials</h3>
+      <p class="meta">Apache Software Foundation  · 1 source · first reported 30 December 2026</p>
+    </div>
+
+
+    <div class="story-body">
+      <div class="cols2">
+        <section><h4 class="label">What happened</h4><p>BleepingComputer reports that the Apache Software Foundation disclosed a security breach in which attackers gained access to its internal systems and backups during an incident in early December 2026. According to the report, the ASF reset credentials in response. The available reporting does not say how the attackers got in, which systems or data were affected, or whether any software releases or source repositories were touched.</p></section>
+        <section><h4 class="label">Why it matters</h4><p>Most organizations run Apache projects on servers and edge-facing systems, so any compromise of the foundation&#39;s infrastructure raises supply-chain questions. The sources do not report tampered releases or affected downstream users, so there is no confirmed direct impact on customer environments yet. The main exposure is staff who hold ASF accounts, such as committers and project members, and builds that pull Apache artifacts without checking signatures.</p></section>
+      </div>
+      <div class="actions">
+        <h4 class="label">What to do</h4>
+        <ol class="steps"><li>Find out whether any staff hold ASF accounts (committers, PMC members, Jira or wiki users) and have them confirm their credentials were reset and their ASF passwords are not reused on corporate or Microsoft 365 accounts.</li><li>Verify the PGP signatures and checksums of Apache artifacts pulled into build pipelines and server images since early December 2026, using keys obtained from trusted channels.</li><li>Watch the ASF&#39;s official security announcements for scope details, especially any statement about releases, repositories or signing keys, and reassess once they are published.</li><li>Treat unexpected emails that appear to come from ASF projects or reference the breach as possible phishing, since breach news is often used as a lure.</li></ol>
+      </div>
+    </div>
+
+    <div class="sources">
+      <h4 class="label">Sources</h4>
+      <ul>
+        <li><span class="pub">BleepingComputer</span><a href="https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/" rel="noopener noreferrer nofollow">Apache Software Foundation discloses breach, resets credentials</a><span class="where">bleepingcomputer.com · 30 Dec</span></li>
+      </ul>
+<p class="ai-line">AI-generated summary by Claude Opus 5.5 · source support: low</p>    </div>
+
+
+  </article>
+  <article class="story" id="story-9" aria-labelledby="story-9-h">
+    <div class="story-top">
+      <div class="story-flags">
+        <div class="tags">
+<span class="tag crit-solid">Exploited</span>
+<span class="tag">malware</span>        </div>
+        <div class="priority crit" title="Priority score (0-100) computed by code from exploitation, KEV, EPSS, CVSS, product reach and platform">
+          <span class="rank">No. 09</span> · Priority <b>51</b>
+        </div>
+      </div>
+      <h3 id="story-9-h">SynkLoader fake IT support campaign exfiltrated over 43GB from one organization in about 80 minutes</h3>
+      <p class="meta"> SynkLoader · 1 source · first reported 30 December 2026</p>
+    </div>
+
+
+    <div class="story-body">
+      <div class="cols2">
+        <section><h4 class="label">What happened</h4><p>BleepingComputer reports that an attacker running fake IT support campaigns with variants of the SynkLoader malware exfiltrated more than 43GB of data from a single organization. According to the report, the transfer to cloud storage took about 80 minutes. The available reporting does not name the victim, the initial contact channel, the tools used for exfiltration, or any indicators of compromise.</p></section>
+        <section><h4 class="label">Why it matters</h4><p>Fake IT support lures target users directly, so patching does not help. Success depends on whether staff will accept unsolicited help-desk contact and run remote access or loader tooling. The short window between compromise and large-scale exfiltration means detection and response need to happen within minutes, not days. Exploitation is confirmed in the wild, but the scale of the campaign is unknown and no CVE is involved.</p></section>
+      </div>
+      <div class="actions">
+        <h4 class="label">What to do</h4>
+        <ol class="steps"><li>Remind users and help-desk staff that IT support will not contact them unsolicited via chat or phone to request remote access, and give them a clear way to verify and report such contacts.</li><li>Restrict or disable external chat and calling from unknown tenants in Microsoft Teams where the business allows it.</li><li>Limit remote assistance tools such as Quick Assist to approved support staff, and block unapproved remote monitoring and management tools.</li><li>Alert on large or unusual outbound transfers to cloud storage services from user workstations, and make sure response playbooks can isolate a host within minutes.</li><li>Watch for published SynkLoader indicators from the original research and add them to blocklists once available.</li></ol>
+      </div>
+    </div>
+
+    <div class="sources">
+      <h4 class="label">Sources</h4>
+      <ul>
+        <li><span class="pub">BleepingComputer</span><a href="https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes/" rel="noopener noreferrer nofollow">Fake IT support hackers moved 44 GB of data to the cloud in 80 minutes</a><span class="where">bleepingcomputer.com · 30 Dec</span></li>
+      </ul>
+<p class="ai-line">AI-generated summary by Claude Opus 5.5 · source support: low</p>    </div>
+
+
+    <section class="detect" aria-label="Detection">
+      <div class="detect-head">
+        <div class="t">Detection
+<span class="tag ai">AI-generated · untested</span>        </div>
+        <span class="why">Hunting only: no endpoint behavior to write a rule against</span>
+      </div>
+      <div class="tabs">
+        <input class="tab-input" type="radio" name="fmt-story-9" id="story-9-hunt" checked>
+        <label for="story-9-hunt">Hunting</label>
+        <div class="tab-panels">
+          <div class="tab-panel">
+<ol class="steps-plain"><li>Review recent launches of remote assistance and remote access tools on user workstations, especially where no help-desk ticket exists.</li><li>For any suspicious remote session, check the same host for new executables written to user-writable folders shortly afterwards, which may indicate loader delivery.</li><li>Look for workstations making an unusually high number of connections to cloud storage or file-transfer endpoints, a possible sign of bulk exfiltration.</li><li>Correlate any hits with Teams or phone contact from external parties posing as IT support, and interview the user.</li><li>If compromise is confirmed, isolate the host, reset the user&#39;s credentials and sessions, and scope which data stores the account could reach.</li></ol><div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Remote assistance tool launches on endpoints</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>DeviceProcessEvents | where Timestamp &gt; ago(14d) | where FileName in~ (&#39;quickassist.exe&#39;,&#39;AnyDesk.exe&#39;,&#39;TeamViewer.exe&#39;,&#39;ScreenConnect.ClientService.exe&#39;,&#39;rustdesk.exe&#39;) | project Timestamp, DeviceName, AccountName, FileName, ProcessCommandLine, InitiatingProcessFileName | order by Timestamp desc</code></pre>
+</div>
+<p class="conv-note receipt">On 500 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
+<div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Executables written to user folders shortly after remote assistance session</span>
+<span class="fail">Kusto parser: errors</span>
+  </div>
+  <pre><code>let ra = DeviceProcessEvents | where Timestamp &gt; ago(14d) | where FileName in~ (&#39;quickassist.exe&#39;,&#39;AnyDesk.exe&#39;,&#39;TeamViewer.exe&#39;,&#39;rustdesk.exe&#39;) | project DeviceId, RaTime = Timestamp; DeviceFileEvents | where Timestamp &gt; ago(14d) | where ActionType == &#39;FileCreated&#39; | where FileName endswith &#39;.exe&#39; or FileName endswith &#39;.dll&#39; | where FolderPath has_any (&#39;\AppData\&#39;,&#39;\Users\Public\&#39;,&#39;\Temp\&#39;) | join kind=inner ra on DeviceId | where Timestamp between (RaTime .. RaTime + 2h) | project Timestamp, DeviceName, FolderPath, FileName, SHA256, InitiatingProcessFileName, RaTime</code></pre>
+  <ul class="diag"><li>Error KS001: Missing: &#39;</li><li>Error KS005: Expected: )</li><li>Error KS002: Unexpected: \</li><li>Error KS198: The incomplete fragment is unexpected.</li><li>Error KS002: Unexpected: \</li><li>Error KS002: Unexpected: \</li><li>Error KS002: Unexpected: \</li><li>Error KS002: Unexpected: \</li><li>Error KS002: Unexpected: \</li><li>Error KS002: Unexpected: \</li></ul>
+</div>
+<p class="conv-note receipt">Kusto engine: the query did not run.</p>
+<div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Hosts with unusually high connection counts to a single remote domain</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>DeviceNetworkEvents | where Timestamp &gt; ago(7d) | where ActionType == &#39;ConnectionSuccess&#39; and isnotempty(RemoteUrl) | summarize Connections = count(), Processes = make_set(InitiatingProcessFileName, 10) by DeviceName, RemoteUrl, bin(Timestamp, 1h) | where Connections &gt; 500 | order by Connections desc</code></pre>
+</div>
+<p class="conv-note receipt">On 300 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+  <article class="story" id="story-10" aria-labelledby="story-10-h">
+    <div class="story-top">
+      <div class="story-flags">
+        <div class="tags">
+<span class="tag crit-solid">Exploited</span>
+<span class="tag">breach</span>        </div>
+        <div class="priority crit" title="Priority score (0-100) computed by code from exploitation, KEV, EPSS, CVSS, product reach and platform">
+          <span class="rank">No. 10</span> · Priority <b>51</b>
+        </div>
+      </div>
+      <h3 id="story-10-h">Oscar Health reports three data breaches affecting 8.1 million people</h3>
+      <p class="meta">Oscar Health  · 1 source · first reported 30 December 2026</p>
+    </div>
+
+
+    <div class="story-body">
+      <div class="cols2">
+        <section><h4 class="label">What happened</h4><p>SecurityWeek reports that Oscar Health disclosed three separate incidents that together affect about 8.1 million people. According to SecurityWeek, the stolen data includes contact information, Social Security numbers and health insurance details. The sources do not describe how the attackers got in, which systems were involved, or when each incident happened.</p></section>
+        <section><h4 class="label">Why it matters</h4><p>No technical details, vulnerabilities or indicators have been published, so there is nothing specific to search for in Windows, Microsoft 365 or edge-device telemetry. The main risk to most organizations is secondary: stolen Social Security numbers and insurance details can fuel targeted phishing, identity fraud and helpdesk social engineering against employees who are Oscar Health members.</p></section>
+      </div>
+      <div class="actions">
+        <h4 class="label">What to do</h4>
+        <ol class="steps"><li>If Oscar Health is a vendor or benefits provider, ask for incident details, including attack vector, affected data and any indicators, through your third-party risk process.</li><li>Warn employees and helpdesk staff about phishing and vishing that uses health insurance or breach-notification themes, and tighten identity verification for password and MFA resets.</li><li>Watch for follow-up reporting that names an attack vector or indicators before planning any hunting.</li></ol>
+      </div>
+    </div>
+
+    <div class="sources">
+      <h4 class="label">Sources</h4>
+      <ul>
+        <li><span class="pub">SecurityWeek</span><a href="https://www.securityweek.com/oscar-health-data-breach-impacts-8-1-million-people/" rel="noopener noreferrer nofollow">Oscar Health Data Breaches Impact 8.1 Million People</a><span class="where">securityweek.com · 30 Dec</span></li>
+      </ul>
+<p class="ai-line">AI-generated summary by Claude Opus 5.5 · source support: medium</p>    </div>
+
+
+  </article>
+
+  <section class="block" id="kev" aria-labelledby="h-kev">
+    <div class="section-head"><h2 id="h-kev">New CISA KEV entries</h2><span>Added 30 December 2026</span></div>
+    <div class="table-box">
+      <table class="tbl">
+        <thead><tr><th scope="col">CVE</th><th scope="col">Vendor / product</th><th scope="col">Vulnerability</th><th scope="col">Deadline</th><th scope="col">Ransomware use</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="cve nowrap"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-107105">CVE-2026-107105</a></td>
+            <td>Trellix Trellix HX Console</td>
+            <td>Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability</td>
+            <td class="nowrap"><strong class="due-soon">2 January 2027</strong><div class="sub">3 days after listing</div></td>
+            <td>Unknown</td>
+          </tr>
+          <tr>
+            <td class="cve nowrap"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-149566">CVE-2026-149566</a></td>
+            <td>Broadcom VMware vCenter</td>
+            <td>Broadcom VMware vCenter OS Command Injection Vulnerability</td>
+            <td class="nowrap"><strong class="due-soon">2 January 2027</strong><div class="sub">3 days after listing</div></td>
+            <td>Unknown</td>
+          </tr>
+          <tr>
+            <td class="cve nowrap"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-13403">CVE-2026-13403</a></td>
+            <td>Trellix Trellix HX Console</td>
+            <td>Trellix HX Console Server-Side Request Forgery Vulnerability</td>
+            <td class="nowrap"><strong class="due-soon">2 January 2027</strong><div class="sub">3 days after listing</div></td>
+            <td>Unknown</td>
+          </tr>
+          <tr>
+            <td class="cve nowrap"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-107101">CVE-2026-107101</a></td>
+            <td>Trellix Trellix HX Console</td>
+            <td>Trellix HX Console Authentication Bypass by Spoofing Vulnerability</td>
+            <td class="nowrap"><strong class="due-soon">2 January 2027</strong><div class="sub">3 days after listing</div></td>
+            <td>Unknown</td>
+          </tr>
+          <tr>
+            <td class="cve nowrap"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-94182">CVE-2026-94182</a></td>
+            <td>PaperCut PaperCut NG/MF</td>
+            <td>PaperCut NG/MF Weak Authentication Vulnerability</td>
+            <td class="nowrap"><strong class="due-soon">2 January 2027</strong><div class="sub">3 days after listing</div></td>
+            <td>Unknown</td>
+          </tr>
+          <tr>
+            <td class="cve nowrap"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160619">CVE-2026-160619</a></td>
+            <td>PaperCut MF</td>
+            <td>PaperCut MF Deserialization of Untrusted Data Vulnerability</td>
+            <td class="nowrap"><strong class="due-soon">2 January 2027</strong><div class="sub">3 days after listing</div></td>
+            <td>Unknown</td>
+          </tr>
+          <tr>
+            <td class="cve nowrap"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160616">CVE-2026-160616</a></td>
+            <td>PaperCut PaperCut NG/MF</td>
+            <td>PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability</td>
+            <td class="nowrap"><strong class="">13 January 2027</strong><div class="sub">14 days after listing</div></td>
+            <td>Unknown</td>
+          </tr>
+          <tr>
+            <td class="cve nowrap"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160618">CVE-2026-160618</a></td>
+            <td>PaperCut NG/MF</td>
+            <td>PaperCut MF External Control of File Name or Path Vulnerability</td>
+            <td class="nowrap"><strong class="">13 January 2027</strong><div class="sub">14 days after listing</div></td>
+            <td>Unknown</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">From the <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV catalog</a>. Deadlines bind US federal civilian agencies; treat them as the latest you should act.</p>
+  </section>
+
+  <section class="block" id="signals" aria-labelledby="h-signals">
+    <div class="section-head"><h2 id="h-signals">Early signals</h2><span>Counted by code, not AI</span></div>
+    <p class="lead">CVEs that several independent accounts posted about in the window but that are not in KEV or the news feeds yet. Counted from Bluesky, Mastodon (infosec.exchange), r/netsec and Hacker News after dropping CVE-feed bots and digest posts. Chatter is a lead, not confirmation.</p>
+    <div class="signal">
+      <div class="id">
+        <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-136270">CVE-2026-136270</a>
+        <div class="tags">
+<span class="tag high">CVSS 7.8</span><span class="tag high">Public PoC</span>        </div>
+        <span class="k">Accounts posting</span>
+        <div class="count"><b>3</b><span>on Hacker News, Mastodon · EPSS 0.3%</span></div>
+      </div>
+      <div class="detail">
+        <span class="k">NVD summary</span>
+        <p>The OUTPUT_CHARSET environment variable is not sanitized and is passed to AT_SECURE programs in the GNU C Library versions from 2.2 to 2.44, which may allow an attacker to pass a crafted value for the environment variable, resulting in a privilege escalation.
+
+The attacker must have access to influe…</p>
+        <span class="k">Posts</span>
+        <div class="posts"><a href="https://infosec.exchange/@pentestit/117879151036503262" rel="noopener noreferrer nofollow" title="Mastodon">@pentestit</a><a href="https://infosec.exchange/@geeknik/117878458583392383" rel="noopener noreferrer nofollow" title="Mastodon">@geeknik</a><a href="https://news.ycombinator.com/item?id=51126201" rel="noopener noreferrer nofollow" title="Hacker News">@sejje</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block explainer" id="explainer" aria-labelledby="h-explainer">
+    <div class="section-head"><h2 id="h-explainer">Explainer</h2><span>Background, not news</span></div>
+    <h3>Security management servers as tier-zero targets: when the EDR console becomes the attacker&#39;s tool</h3>
+    <p class="dek">An endpoint security console or similar management server controls software that runs with high privilege on every managed machine, so whoever controls the console can turn that trust against the whole fleet.</p>
+<p class="why-today"><strong>Why today.</strong> CISA says three exploited Trellix HX Console flaws can be chained, including one that lets an unauthenticated attacker upload files to the security-content update directory. That turns the console agents trust into a possible way to reach every managed endpoint. See <a href="#story-3">story 3</a>, <a href="#story-7">story 7</a>, <a href="#story-1">story 1</a>.</p>    <div class="ex-body">
+<h4>Why the console is worth more than any endpoint</h4><p>EDR and endpoint security platforms use a central server that agents check in with for policy, detection content, updates and, in many products, live response or script execution. Agents run with SYSTEM or root privileges and are built to accept what the server sends. The server is therefore a trusted distribution point into every managed machine.</p><p>Security tools are rarely counted as tier-zero assets the way domain controllers or vCenter are. Yet compromising the console can give an attacker the same reach: code on many hosts, detection content they can alter, and a view of what defenders can see. The same logic applies, with smaller reach, to other management servers whose service account holds broad rights, such as print management servers like PaperCut.</p><h4>What an attacker gains</h4><p>Exactly what an attacker gains depends on the product and on how agents check content signatures. In general, control of the console can allow several things: tampering with or replacing the detection content and policies sent to agents, using built-in response features to run commands on endpoints, reading collected telemetry to learn what defenders watch, and suppressing or deleting alerts. A file write into a content or update path is especially dangerous if agents or the server act on files found there without independent integrity checks.</p><p>Even when agents verify signed content, the server itself usually holds credentials, integration secrets such as SIEM, directory or ticketing connectors, and network access to many segments. That makes it a strong pivot point. An attacker who lands there may also be able to blind the very tool that would catch the next stage.</p><h4>What it looks like in telemetry</h4><p>Many security consoles ship as hardened appliances where you cannot install Defender for Endpoint, so visibility depends on network data, the product&#39;s own audit log and syslog. Look for unexpected inbound connections to management or web interfaces from outside admin ranges, and unusual outbound connections from the console, especially to the internet or to internal metadata or admin endpoints, which can point to server-side request forgery. Also look for administrative logins at odd times or from new sources.</p><p>On the endpoint side, watch for fleet-wide changes that nobody requested: new policies, exclusions, disabled protections, or scripts and response actions run against many hosts in a short window. A sudden drop in agent telemetry, or agents reporting a changed content version outside the normal release cycle, deserves investigation. In Defender XDR, an unusual parent-child process tree under a third-party agent&#39;s process on multiple devices at once is a strong signal.</p><h4>How to reduce the risk</h4><p>Treat security consoles as tier-zero. Keep their management and web interfaces off the internet and reachable only from privileged admin networks. Require MFA and named accounts for console access. Patch them on the same urgency as edge devices, because attackers clearly see them as targets.</p><p>Forward the console&#39;s audit log to Sentinel so changes to policy, exclusions, content and response actions are recorded somewhere the attacker cannot easily erase. Where the vendor supports it, turn on content signature verification and approval workflows for live response and script execution.</p>    </div>
+    <div class="actions">
+      <h4 class="label">For defenders</h4>
+      <ol class="steps"><li>Check whether any Trellix HX Console, PaperCut or other security or management server interface is reachable from the internet or from user subnets, and restrict it to admin networks now.</li><li>Apply the vendor fixes for the Trellix HX and PaperCut flaws CISA added on 30 December 2026. Then review console audit logs and content directories for unexpected uploads, policy changes or new admin accounts since before the disclosure.</li><li>Forward security console audit and syslog data to Sentinel and alert on new exclusions, disabled protections, out-of-cycle content changes and bulk live-response or script actions.</li><li>Hunt in Defender XDR for unusual child processes spawned by third-party security agents across multiple devices in a short time window.</li><li>Rotate credentials and integration secrets stored on any console you suspect was exposed, including directory, SIEM and ticketing connectors.</li></ol>
+    </div>
+    <p class="ai-line">AI-generated explainer by Claude Opus 5.5 · from the model's background knowledge, not today's sources · check vendor documentation before acting on it</p>
+  </section>
+
+  <section class="block good-news" id="good-news" aria-labelledby="h-good-news">
+    <div class="section-head"><h2 id="h-good-news">Good news</h2><span>Wins for defenders</span></div>
+    <ol class="good">
+      <li>
+        <span class="tag ok">Policy</span>
+        <h3>NSA and partner agencies name four cryptographic algorithms organizations should replace now</h3>
+        <p>The Record reports that the NSA and several other agencies identified four specific vulnerable cryptologic algorithms and said organizations should replace them with higher-security, post-quantum encryption. BleepingComputer reports the warning covers ECC, DSA and Diffie-Hellman, citing mathematical discoveries by AI labs. Naming specific algorithms gives defenders a concrete migration target instead of general advice.</p>
+        <p class="where"><a href="https://therecord.media/nsa-cisa-dni-nist-specify-four-cryptologic-algorithms-for-upgrades" rel="noopener noreferrer nofollow">The Record</a> · 30 Dec; <a href="https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/" rel="noopener noreferrer nofollow">BleepingComputer</a> · 30 Dec</p>
+      </li>
+    </ol>
+    <p class="ai-line">AI-generated summaries by Claude Opus 5.5 of the linked sources</p>
+  </section>
+
+  <section class="block" id="radar" aria-labelledby="h-radar">
+    <div class="section-head"><h2 id="h-radar">Also on the radar</h2><span>Lower-ranked, links only</span></div>
+    <ul class="radar">
+      <li><a href="https://www.securityweek.com/wyoming-becomes-fourth-state-to-declare-cyber-emergency-in-december/" rel="noopener noreferrer nofollow">Wyoming becomes fourth state to declare cyber emergency in December</a><span class="where">SecurityWeek</span></li>
+      <li><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142746" rel="noopener noreferrer nofollow">Microsoft updates advisories for Windows UPnP and Remote Desktop Client spoofing CVEs</a><span class="where">MSRC Security Update Guide · CVE-2026-142746, CVE-2026-145337</span></li>
+      <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162192" rel="noopener noreferrer nofollow">Tenda AC6 and AC18 router stack buffer overflows with public exploits</a><span class="where">NVD · CVE-2026-162192, CVE-2026-162415, CVE-2026-162554</span></li>
+      <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162178" rel="noopener noreferrer nofollow">TOTOLINK A3700R and EX200 router flaws with public exploits</a><span class="where">NVD · CVE-2026-162178, CVE-2026-162179, CVE-2026-162416</span></li>
+      <li><a href="https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/" rel="noopener noreferrer nofollow">Princess Cruises customers targeted by phishing using real booking data</a><span class="where">BleepingComputer</span></li>
+      <li><a href="https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/" rel="noopener noreferrer nofollow">26-year-old glibc flaw allows local root on most major Linux distributions</a><span class="where">BleepingComputer</span></li>
+      <li><a href="https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/" rel="noopener noreferrer nofollow">BunkerBuster Linux kernel flaw lets remote attackers bypass IPv6 host firewall rules</a><span class="where">BleepingComputer</span></li>
+      <li><a href="https://www.securityweek.com/critical-bytedance-ai-agent-vulnerability-exploited-in-attacks/" rel="noopener noreferrer nofollow">ByteDance UI-TARS AI agent flaw reported exploited; fix never pushed to NPM</a><span class="where">SecurityWeek</span></li>
+      <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162910" rel="noopener noreferrer nofollow">MikoPBX flaws allow root command execution via stored XSS and dialplan injection</a><span class="where">NVD · CVE-2026-162910, CVE-2026-162911</span></li>
+      <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162819" rel="noopener noreferrer nofollow">BaaRai ARTEX 0.7.x flaws allow sandbox escape, code execution and credential exposure</a><span class="where">NVD · CVE-2026-162819, CVE-2026-162826, CVE-2026-162806</span></li>
+      <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162887" rel="noopener noreferrer nofollow">Asterisk chan_iax2 out-of-bounds write lets unauthenticated remote attackers crash service</a><span class="where">NVD · CVE-2026-162887</span></li>
+      <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162896" rel="noopener noreferrer nofollow">OAuth2 Proxy skip-auth path inconsistency allows unauthenticated access to protected resources</a><span class="where">NVD · CVE-2026-162896</span></li>
+      <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162589" rel="noopener noreferrer nofollow">SOGo filter bypass allows XSS via HTML mail that reads and sends mail as recipient</a><span class="where">NVD · CVE-2026-162589</span></li>
+    </ul>
+  </section>
+
+  <details class="status">
+    <summary>Collection status: 21 of 22 sources returned data</summary>
+    <ul><li><span class="">BleepingComputer</span> <span class="muted">ok 8</span></li><li><span class="">Bluesky</span> <span class="muted">ok 0</span></li><li><span class="">CISA Advisories</span> <span class="muted">ok 1</span></li><li><span class="">CISA KEV</span> <span class="muted">ok 8</span></li><li><span class="">Cisco Talos</span> <span class="muted">ok 0</span></li><li><span class="">EPSS</span> <span class="muted">ok 99</span></li><li><span class="">Hacker News</span> <span class="muted">ok 6</span></li><li><span class="">Huntress</span> <span class="muted">ok 1</span></li><li><span class="">Krebs on Security</span> <span class="muted">ok 0</span></li><li><span class="">Mastodon</span> <span class="muted">ok 15</span></li><li><span class="">Microsoft Security Blog</span> <span class="muted">ok 1</span></li><li><span class="">MSRC Security Update Guide</span> <span class="muted">ok 2</span></li><li><span class="">NVD</span> <span class="muted">ok 79</span></li><li><span class="bad">r/netsec</span> <span class="muted">error FetchError: 404 https://www.reddit.com/r/netsec/new/.rss</span></li><li><span class="">Rapid7</span> <span class="muted">ok 0</span></li><li><span class="">SANS ISC</span> <span class="muted">ok 1</span></li><li><span class="">SecurityWeek</span> <span class="muted">ok 5</span></li><li><span class="">SigmaHQ new rules</span> <span class="muted">ok 0</span></li><li><span class="">The DFIR Report</span> <span class="muted">ok 0</span></li><li><span class="">The Record</span> <span class="muted">ok 1</span></li><li><span class="">Unit 42</span> <span class="muted">ok 1</span></li><li><span class="">watchTowr Labs</span> <span class="muted">ok 0</span></li></ul>
+    <p>Data for this edition: <a href="../../editions/2026-12-31/edition.json">edition.json</a>. KQL parser: available.</p>
+  </details>
+</main>
+
+<aside class="rail" aria-label="Edition summary">
+  <section class="panel also">
+    <h2>Also today</h2>
+    <ol class="toc">
+      <li><b class="num crit">2</b><span><span class="tier crit">Exploited</span><a href="#story-2">CISA adds seven exploited flaws, including SonicWall SMA 1000, to KEV catalog</a></span></li>
+      <li><b class="num crit">3</b><span><span class="tier crit">Exploited · KEV</span><a href="#story-3">CISA adds three chainable Trellix HX Console flaws to KEV as actively exploited</a></span></li>
+      <li><b class="num crit">4</b><span><span class="tier crit">Exploited · KEV</span><a href="#story-4">CISA adds exploited VMware vCenter sendmail workflow command injection (<span class="nowrap">CVE-2026-149566</span>) to KEV</a></span></li>
+      <li><b class="num crit">5</b><span><span class="tier crit">Exploited</span><a href="#story-5">ezTaxReturn reports data breach affecting 2.6 million people</a></span></li>
+      <li><b class="num crit">6</b><span><span class="tier crit">Exploited</span><a href="#story-6">Coinbase says Christmas Day theft incident did not affect customer funds</a></span></li>
+      <li><b class="num crit">7</b><span><span class="tier crit">Exploited · KEV · PoC</span><a href="#story-7">CISA adds eight exploited flaws in Trellix HX, PaperCut NG/MF and VMware vCenter to KEV</a><span class="toc-warn"><b>2 public PoC repos.</b> Links only, not vetted. Public PoC repos are often fake or backdoored. Don't run them on a work machine.</span></span></li>
+      <li><b class="num crit">8</b><span><span class="tier crit">Exploited</span><a href="#story-8">Apache Software Foundation discloses breach of internal systems and backups, resets credentials</a></span></li>
+      <li><b class="num crit">9</b><span><span class="tier crit">Exploited</span><a href="#story-9">SynkLoader fake IT support campaign exfiltrated over 43GB from one organization in about 80 minutes</a></span></li>
+      <li><b class="num crit">10</b><span><span class="tier crit">Exploited</span><a href="#story-10">Oscar Health reports three data breaches affecting 8.1 million people</a></span></li>
+    </ol>
+  </section>
+  <section class="panel kev">
+    <h2>KEV deadlines</h2>
+    <div class="kv"><a href="#kev">CVE-2026-107105</a><span class="due"><b class="crit">Due 2 Jan</b><small>3 days after listing</small></span></div>
+    <div class="kv"><a href="#kev">CVE-2026-149566</a><span class="due"><b class="crit">Due 2 Jan</b><small>3 days after listing</small></span></div>
+    <div class="kv"><a href="#kev">CVE-2026-13403</a><span class="due"><b class="crit">Due 2 Jan</b><small>3 days after listing</small></span></div>
+    <div class="kv"><a href="#kev">CVE-2026-107101</a><span class="due"><b class="crit">Due 2 Jan</b><small>3 days after listing</small></span></div>
+    <div class="kv"><a href="#kev">CVE-2026-94182</a><span class="due"><b class="crit">Due 2 Jan</b><small>3 days after listing</small></span></div>
+    <div class="kv"><a href="#kev">CVE-2026-160619</a><span class="due"><b class="crit">Due 2 Jan</b><small>3 days after listing</small></span></div>
+    <div class="kv"><a href="#kev">CVE-2026-160616</a><span class="due"><b class="">Due 13 Jan</b><small>14 days after listing</small></span></div>
+    <div class="kv"><a href="#kev">CVE-2026-160618</a><span class="due"><b class="">Due 13 Jan</b><small>14 days after listing</small></span></div>
+  </section>
+  <section class="panel learn">
+    <h2>Also in this edition</h2>
+<p><span class="k">Explainer</span><a href="#explainer">Security management servers as tier-zero targets: when the EDR console becomes the attacker&#39;s tool</a></p><p><span class="k">Good news</span><a href="#good-news">1 win for defenders</a></p>  </section>
+  <section class="panel">
+    <h2>Early signals</h2>
+    <p class="lede">Counted by code, not AI. Chatter is a lead, not confirmation.</p>
+    <div class="sig-row"><b>3</b><span><a href="#signals">CVE-2026-136270</a> · CVSS 7.8 · PoC</span></div>
+  </section>
+  <section class="panel">
+    <h2>Collection</h2>
+    <div class="meter"><svg class="bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="6" rx="3"/><rect class="fill" width="95" height="6" rx="3"/></svg><span class="mono">21/22</span></div>
+    <p>No data from r/netsec. 129 items collected.</p>
+  </section>
+  <section class="panel follow">
+    <h2>Follow the brief</h2>
+    <p>A new edition every morning, 07:15 US Eastern.</p>
+    <div class="btns"><a class="btn primary" href="https://intel.brycemaxheimer.com/feed.xml">RSS feed</a><a class="btn ghost" href="https://intel.brycemaxheimer.com/feed.json">JSON Feed</a></div>
+  </section>
+  <nav class="panel" aria-label="Other editions">
+    <h2>Other editions</h2>
+<div class="kv"><span>Older</span><a href="../../editions/2026-12-30/">30 December 2026</a></div>  </nav>
+</aside>
+</div>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <p>Summaries and detections are AI-generated and can be wrong. This site publishes summaries and links only, never copies of articles. Detections are labelled with their origin and are untested in your environment.</p>
+    <p>Maintained by Bryce Maxheimer · <a href="../../methodology/">Methodology</a> · <a href="../../archive/">Archive</a></p>
+  </div>
+</footer>
+</body>
+</html>
