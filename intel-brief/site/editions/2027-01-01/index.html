@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Intel Brief: 1 January 2027</title>
+<meta name="description" content="Threat-intel brief for 1 January 2027: Zoho says customer data was copied after social engineering compromised two employee accounts; CISA adds exploited HaloPSA authentication bypass CVE-2026-160777 to KEV; VMware vCenter command injection CVE-2026-149566 added to CISA KEV as exploited">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#B3141B">
+<link rel="canonical" href="https://intel.brycemaxheimer.com/editions/2027-01-01/"><link rel="alternate" type="application/rss+xml" title="Daily Intel Brief (RSS)" href="https://intel.brycemaxheimer.com/feed.xml">
+<link rel="alternate" type="application/feed+json" title="Daily Intel Brief (JSON Feed)" href="https://intel.brycemaxheimer.com/feed.json">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/LibreFranklin-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/PlayfairDisplay-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap mast-band">
+    <a class="brand" href="../../">Daily Intel Brief</a>
+<div class="mast-meta">
+  <p class="eyebrow">Friday edition</p>
+  <h1 id="edition-title">1 January 2027</h1>
+</div>
+  </div>
+  <div class="mast-bar">
+    <div class="wrap">
+      <nav aria-label="Site">
+        <a href="../../">Latest</a>
+        <a href="../../archive/">Archive</a>
+        <a href="https://intel.brycemaxheimer.com/feed.xml">RSS</a>
+        <a href="https://intel.brycemaxheimer.com/feed.json">JSON Feed</a>
+        <a href="../../methodology/">Methodology</a>
+      </nav>
+      <p class="mast-dek">Threat intelligence for teams defending Windows, Microsoft 365 and internet-facing edge devices.</p>
+    </div>
+  </div>
+</header>
+<div id="main" class="wrap">
+
+<div class="edition-strip">
+  <dl class="stats" aria-labelledby="edition-title">
+    <div><dd>10</dd><dt>Top stories</dt></div>
+    <div class="crit"><dd>1</dd><dt>New KEV entry</dt></div>
+    <div class="ai"><dd>0</dd><dt>Early signals</dt></div>
+    <div><dd>21<small>/22</small></dd><dt>Sources collected</dt></div>
+  </dl>
+  <section class="provenance" aria-label="How this edition was made">
+  <p><strong>How this edition was made.</strong>
+    Collected from 22 public sources between 31 Dec 05:00 and 1 Jan 05:00 UTC.
+Ranked by Claude Haiku 5.5, summarized by Claude Opus 5.5, and reviewed by a person before publishing.
+    Summaries can be wrong, so check the linked sources before acting. <a href="../../methodology/">Read the methodology</a></p>
+  </section>
+</div>
+
+<div class="layout">
+<main class="main">
+  <div class="section-head" id="stories">
+    <h2>Top stories</h2>
+    <span>Ranked by exploitation, reach and platform</span>
+  </div>
+
+  <article class="story lead-story" id="story-1" aria-labelledby="story-1-h">
+    <div class="story-top">
+      <div class="story-flags">
+        <div class="tags">
+<span class="tag crit-solid">Exploited</span>
+<span class="tag info">Cloud / SaaS</span><span class="tag">breach</span>        </div>
+        <div class="priority crit" title="Priority score (0-100) computed by code from exploitation, KEV, EPSS, CVSS, product reach and platform">
+          <span class="rank">No. 01</span> · Priority <b>72</b>
+        </div>
+      </div>
+      <h3 id="story-1-h">Zoho says customer data was copied after social engineering compromised two employee accounts</h3>
+      <p class="meta">Zoho  · 2 sources · first reported 31 December 2026</p>
+    </div>
+
+
+    <div class="story-body">
+      <div class="cols2">
+        <section><h4 class="label">What happened</h4><p>Zoho has disclosed a data breach in which attackers took over the work accounts of two employees through social engineering, according to BleepingComputer and SecurityWeek reporting on 31 December 2026. SecurityWeek says the attackers used those accounts to copy customer information from Zoho&#39;s systems. The sources do not say what types of customer data were taken, how many customers are affected, which Zoho products were involved, or who is behind the attack.</p></section>
+        <section><h4 class="label">Why it matters</h4><p>Organizations that use Zoho services may have had account, contact or business data exposed. That data can be used for convincing phishing, invoice fraud or impersonation of Zoho support aimed at your users. The breach involves no software vulnerability, so there is nothing to patch. The practical risk is follow-on social engineering and possible misuse of any credentials or tokens stored with Zoho.</p></section>
+      </div>
+      <div class="actions">
+        <h4 class="label">What to do</h4>
+        <ol class="steps"><li>Inventory where your organization uses Zoho services. Watch for direct notification from Zoho about whether your tenant&#39;s data was affected.</li><li>Rotate API keys, OAuth tokens, integration secrets and admin passwords associated with Zoho accounts, and confirm MFA is enforced on them.</li><li>Warn users and finance teams about phishing and payment-change requests that impersonate Zoho or reference Zoho account details.</li><li>Review Zoho admin and audit logs for unexpected logins, new integrations or bulk exports since December 2026.</li><li>Treat unsolicited Zoho support contacts asking for credentials or remote access as suspicious until verified out of band.</li></ol>
+      </div>
+    </div>
+
+    <div class="sources">
+      <h4 class="label">Sources</h4>
+      <ul>
+        <li><span class="pub">SecurityWeek</span><a href="https://www.securityweek.com/zoho-customer-data-exfiltrated-in-social-engineering-attack/" rel="noopener noreferrer nofollow">Zoho Customer Data Exfiltrated in Social Engineering Attack</a><span class="where">securityweek.com · 31 Dec</span></li>
+        <li><span class="pub">BleepingComputer</span><a href="https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/" rel="noopener noreferrer nofollow">Zoho confirms data breach after hackers compromise employee accounts</a><span class="where">bleepingcomputer.com · 31 Dec</span></li>
+      </ul>
+<p class="ai-line">AI-generated summary by Claude Opus 5.5 · source support: medium</p>    </div>
+
+
+    <section class="detect" aria-label="Detection">
+      <div class="detect-head">
+        <div class="t">Detection
+<span class="tag ai">AI-generated · untested</span>        </div>
+        <span class="why">Hunting only: no endpoint behavior to write a rule against</span>
+      </div>
+      <div class="tabs">
+        <input class="tab-input" type="radio" name="fmt-story-1" id="story-1-hunt" checked>
+        <label for="story-1-hunt">Hunting</label>
+        <div class="tab-panels">
+          <div class="tab-panel">
+<ol class="steps-plain"><li>Identify users and service accounts that integrate with or administer Zoho services.</li><li>Hunt inbound email that uses Zoho branding in the sender display name or subject but comes from non-Zoho domains, especially messages with links or attachments.</li><li>Check whether any flagged messages were delivered and clicked. Reset credentials for users who interacted with them.</li><li>Review Zoho tenant audit logs for unusual sign-ins, new API clients or large data exports, and rotate any integration secrets.</li><li>Watch for payment-change or invoice requests that reference details plausibly held in Zoho systems.</li></ol><div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Inbound email impersonating Zoho from non-Zoho sender domains</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>EmailEvents
+| where Timestamp &gt; ago(30d)
+| where EmailDirection == &#34;Inbound&#34;
+| where SenderDisplayName has &#34;zoho&#34; or Subject has &#34;zoho&#34;
+| where not(SenderFromDomain endswith &#34;zoho.com&#34; or SenderFromDomain endswith &#34;zoho.eu&#34; or SenderFromDomain endswith &#34;zohomail.com&#34; or SenderFromDomain endswith &#34;zohocorp.com&#34;)
+| project Timestamp, RecipientEmailAddress, SenderFromAddress, SenderDisplayName, SenderFromDomain, Subject, DeliveryAction, ThreatTypes, NetworkMessageId
+| order by Timestamp desc</code></pre>
+</div>
+<p class="conv-note receipt">On 40 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
+<div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Clicks on links in Zoho-themed emails from non-Zoho domains</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>EmailEvents
+| where Timestamp &gt; ago(30d)
+| where EmailDirection == &#34;Inbound&#34;
+| where SenderDisplayName has &#34;zoho&#34; or Subject has &#34;zoho&#34;
+| where not(SenderFromDomain endswith &#34;zoho.com&#34; or SenderFromDomain endswith &#34;zoho.eu&#34; or SenderFromDomain endswith &#34;zohomail.com&#34; or SenderFromDomain endswith &#34;zohocorp.com&#34;)
+| join kind=inner (UrlClickEvents | where Timestamp &gt; ago(30d) | project NetworkMessageId, ClickTime = Timestamp, Url, AccountUpn, ActionType) on NetworkMessageId
+| project ClickTime, AccountUpn, SenderFromAddress, Subject, Url, ActionType
+| order by ClickTime desc</code></pre>
+</div>
+<p class="conv-note receipt">On 40 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+  <article class="story" id="story-2" aria-labelledby="story-2-h">
+    <div class="story-top">
+      <div class="story-flags">
+        <div class="tags">
+<span class="tag crit-solid">Exploited</span>
+<span class="tag crit">In CISA KEV</span><span class="tag high">Public PoC</span><span class="tag info">Web app</span>        </div>
+        <div class="priority crit" title="Priority score (0-100) computed by code from exploitation, KEV, EPSS, CVSS, product reach and platform">
+          <span class="rank">No. 02</span> · Priority <b>61</b>
+        </div>
+      </div>
+      <h3 id="story-2-h">CISA adds exploited HaloPSA authentication bypass <span class="nowrap">CVE-2026-160777</span> to KEV</h3>
+      <p class="meta">Halo Service Solutions HaloPSA · 2 sources · first reported 31 December 2026</p>
+    </div>
+
+    <dl class="facts">
+      <div><dt>CVE</dt><dd><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160777">CVE-2026-160777</a></dd></div>
+      <div><dt>CVSS</dt><dd><strong>9.3</strong> <span class="crit">Critical</span></dd></div>
+      <div><dt>EPSS</dt><dd><strong>8.5%</strong> <span class="muted">30-day</span></dd></div>
+      <div class="due"><dt>KEV deadline</dt><dd><strong class="crit">3 January 2027</strong></dd></div>
+      <div><dt>Public PoC</dt><dd><strong class="high">2 repos</strong></dd></div>
+    </dl>
+
+    <div class="story-body">
+      <div class="cols2">
+        <section><h4 class="label">What happened</h4><p>On 31 December 2026 CISA added CVE-2026-160777, an authentication bypass in Halo Service Solutions HaloPSA, to its Known Exploited Vulnerabilities catalog based on evidence of active exploitation. According to CISA, an unauthenticated attacker can reach trusted ticket-import functionality through the /api/Tickets endpoint and run attacker-controlled SQL operations as the HaloPSA database login. CISA says attackers can use this to create an Administrator API application, reset administrator passwords and delete tickets. The sources do not name affected or fixed versions, and CISA points to vendor mitigation instructions.</p></section>
+        <section><h4 class="label">Why it matters</h4><p>HaloPSA is a PSA and service desk platform often used by MSPs and IT teams, so an administrator takeover can expose customer data, credentials stored in tickets, and integrations into other environments. Exploitation is confirmed, public proof-of-concept code exists, the CVSS score is 9.3 and EPSS is 8.5%. The KEV due date for federal agencies is 3 January 2027, which leaves very little time to patch.</p></section>
+      </div>
+      <div class="actions">
+        <h4 class="label">What to do</h4>
+        <ol class="steps"><li>Apply the Halo Service Solutions fix or mitigation for CVE-2026-160777 on all self-hosted HaloPSA instances immediately, and confirm the patch status of hosted tenants with the vendor.</li><li>Restrict internet access to the HaloPSA web and API interface, for example through VPN or an IP allowlist, until patching is confirmed.</li><li>Review HaloPSA for unexpected API applications with administrator rights, recent administrator password resets and deleted tickets, and remove anything unauthorized.</li><li>Rotate HaloPSA administrator passwords, API application secrets and the database login credentials, and review integration secrets stored in the platform.</li><li>Perform forensic triage for compromise before the patch date, in line with CISA&#39;s guidance, including web server logs for unauthenticated requests to /api/Tickets.</li></ol>
+      </div>
+    </div>
+
+    <div class="sources">
+      <h4 class="label">Sources</h4>
+      <ul>
+        <li><span class="pub">CISA Advisories</span><a href="https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog" rel="noopener noreferrer nofollow">CISA Adds One Known Exploited Vulnerability to Catalog</a><span class="where">cisa.gov · 31 Dec</span></li>
+        <li><span class="pub">CISA KEV</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160777" rel="noopener noreferrer nofollow">CVE-2026-160777: Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability</a><span class="where">nvd.nist.gov · 31 Dec</span></li>
+      </ul>
+<p class="ai-line">AI-generated summary by Claude Opus 5.5 · source support: high</p>    </div>
+
+    <details class="poc">
+      <summary>Public proof-of-concept repos (2)</summary>
+      <p class="warn">Links only, not vetted. Public PoC repos are often fake or backdoored. Don't run them on a work machine.</p>
+      <ul><li><a href="https://github.com/foxcornlab/halopsa-scanner" rel="noopener noreferrer nofollow">foxcornlab/halopsa-scanner</a> <span class="muted">CVE-2026-160777 · 1 stars · created 30 Dec</span></li><li><a href="https://github.com/koalstingkdelaney-gif/ghostcorp-halopsa-mitigation" rel="noopener noreferrer nofollow">koalstingkdelaney-gif/ghostcorp-halopsa-mitigation</a> <span class="muted">CVE-2026-160777 · 0 stars · created 31 Dec</span></li></ul>
+    </details>
+
+    <section class="detect" aria-label="Detection">
+      <div class="detect-head">
+        <div class="t">Detection
+<span class="tag ai">AI-generated · untested</span>        </div>
+        <span class="why">Hunting only: no endpoint behavior to write a rule against</span>
+      </div>
+      <div class="tabs">
+        <input class="tab-input" type="radio" name="fmt-story-2" id="story-2-hunt" checked>
+        <label for="story-2-hunt">Hunting</label>
+        <div class="tab-panels">
+          <div class="tab-panel">
+<ol class="steps-plain"><li>Inventory all HaloPSA instances, self-hosted and hosted, and identify which are reachable from the internet.</li><li>Check vulnerability management data for CVE-2026-160777 exposure on HaloPSA servers.</li><li>Review IIS or reverse proxy logs for requests to /api/Tickets from unfamiliar external IP addresses, especially unauthenticated requests or unusual volumes before the patch date.</li><li>In the HaloPSA admin console and audit logs, look for newly created API applications, administrator password resets and bulk ticket deletions.</li><li>On HaloPSA web and database servers, hunt for the IIS worker process or SQL Server spawning shells or scripting engines, which would indicate follow-on activity.</li><li>If signs of compromise are found, rotate all credentials and API secrets and check connected systems for logins with those credentials.</li></ol><div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Devices with CVE-2026-160777 exposure</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>DeviceTvmSoftwareVulnerabilities | where CveId == &#34;CVE-2026-160777&#34; | project DeviceName, OSPlatform, SoftwareVendor, SoftwareName, SoftwareVersion, RecommendedSecurityUpdate</code></pre>
+</div>
+<p class="conv-note receipt">The synthetic baseline has no data for its tables. Not tested on real attack data.</p>
+<div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Hosts running HaloPSA components</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>DeviceProcessEvents | where Timestamp &gt; ago(30d) | where FolderPath has &#34;Halo&#34; or ProcessCommandLine has &#34;HaloPSA&#34; | summarize FirstSeen = min(Timestamp), LastSeen = max(Timestamp), Paths = make_set(FolderPath, 20) by DeviceId, DeviceName</code></pre>
+</div>
+<p class="conv-note receipt">On 500 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
+<div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Shells spawned by IIS or SQL Server on possible HaloPSA servers</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>DeviceProcessEvents | where Timestamp &gt; ago(30d) | where InitiatingProcessFileName in~ (&#34;w3wp.exe&#34;, &#34;sqlservr.exe&#34;) | where FileName in~ (&#34;cmd.exe&#34;, &#34;powershell.exe&#34;, &#34;pwsh.exe&#34;, &#34;rundll32.exe&#34;, &#34;certutil.exe&#34;, &#34;bitsadmin.exe&#34;, &#34;mshta.exe&#34;) | project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessCommandLine, FileName, ProcessCommandLine, AccountName</code></pre>
+</div>
+<p class="conv-note receipt">On 500 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+  <article class="story" id="story-3" aria-labelledby="story-3-h">
+    <div class="story-top">
+      <div class="story-flags">
+        <div class="tags">
+<span class="tag crit-solid">Exploited</span>
+<span class="tag crit">In CISA KEV</span>        </div>
+        <div class="priority crit" title="Priority score (0-100) computed by code from exploitation, KEV, EPSS, CVSS, product reach and platform">
+          <span class="rank">No. 03</span> · Priority <b>61</b>
+        </div>
+      </div>
+      <h3 id="story-3-h">VMware vCenter command injection <span class="nowrap">CVE-2026-149566</span> added to CISA KEV as exploited</h3>
+      <p class="meta">VMware vCenter · 1 source · first reported 31 December 2026</p>
+    </div>
+
+    <dl class="facts">
+      <div><dt>CVE</dt><dd><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-149566">CVE-2026-149566</a></dd></div>
+      <div><dt>CVSS</dt><dd><strong>7.2</strong> <span class="high">High</span></dd></div>
+      <div><dt>EPSS</dt><dd><strong>4.5%</strong> <span class="muted">30-day</span></dd></div>
+      <div><dt>CISA KEV</dt><dd>Listed earlier</dd></div>
+      <div><dt>Public PoC</dt><dd>None known</dd></div>
+    </dl>
+
+    <div class="story-body">
+      <div class="cols2">
+        <section><h4 class="label">What happened</h4><p>SecurityWeek reports that CVE-2026-149566, a high-severity authenticated command injection in the vCenter sendmail workflow that allows arbitrary command execution, has been flagged as exploited in the wild. SecurityWeek says it is the third vCenter flaw flagged as exploited in two months. The flaw is listed in CISA&#39;s Known Exploited Vulnerabilities catalog and affects vCenter Server, VMware Cloud Foundation, and Telco Cloud Infrastructure and Platform. The sources do not give affected or fixed version numbers, attacker details, or exploitation specifics.</p></section>
+        <section><h4 class="label">Why it matters</h4><p>vCenter controls the whole virtualization estate, including Windows servers and domain controllers running as VMs, so command execution on the appliance gives attackers a strong foothold for ransomware or data theft. Exploitation is confirmed and the flaw is in KEV, though no KEV due date is stated. It carries CVSS 7.2 and EPSS 4.5%, and because it requires authentication, stolen or weak vCenter credentials are the likely way in.</p></section>
+      </div>
+      <div class="actions">
+        <h4 class="label">What to do</h4>
+        <ol class="steps"><li>Identify all vCenter Server and Cloud Foundation instances and apply the fixed build from Broadcom&#39;s VMware security advisory for CVE-2026-149566 as a priority.</li><li>Restrict vCenter management interfaces to dedicated admin networks and make sure they are not reachable from the internet or general user segments.</li><li>Review vCenter administrative and privileged accounts, remove unneeded ones, enforce MFA through the identity provider, and rotate credentials if compromise is suspected.</li><li>Review vCenter appliance logs and any EDR telemetry for unexpected processes spawned by mail or sendmail components, and for new outbound connections from the appliance.</li><li>Check for signs of follow-on activity such as unexpected VM snapshots, power-offs, or new local accounts on ESXi and vCenter.</li></ol>
+      <div class="cols2 versions">
+        <div><div class="k">Affected</div><ul><li>VMware vCenter Server (versions not stated)</li><li>VMware Cloud Foundation (versions not stated)</li><li>VMware Telco Cloud Infrastructure (versions not stated)</li><li>VMware Telco Cloud Platform (versions not stated)</li></ul></div>
+        <div><div class="k">Fixed</div><span class="muted">Not stated in the sources</span></div>
+      </div>
+      </div>
+    </div>
+
+    <div class="sources">
+      <h4 class="label">Sources</h4>
+      <ul>
+        <li><span class="pub">SecurityWeek</span><a href="https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months/" rel="noopener noreferrer nofollow">Third VMware vCenter Flaw Flagged as Exploited in Two Months</a><span class="where">securityweek.com · 31 Dec</span></li>
+      </ul>
+<p class="ai-line">AI-generated summary by Claude Opus 5.5 · source support: medium</p>    </div>
+
+
+    <section class="detect" aria-label="Detection">
+      <div class="detect-head">
+        <div class="t">Detection
+<span class="tag ai">AI-generated · untested</span>        </div>
+        <span class="why">Hunting only: no endpoint behavior to write a rule against</span>
+      </div>
+      <div class="tabs">
+        <input class="tab-input" type="radio" name="fmt-story-3" id="story-3-hunt" checked>
+        <label for="story-3-hunt">Hunting</label>
+        <div class="tab-panels">
+          <div class="tab-panel">
+<ol class="steps-plain"><li>Inventory vCenter appliances and map them to the CVE using vulnerability management data and asset naming.</li><li>Confirm patch status against the vendor advisory for each appliance, including Cloud Foundation and Telco Cloud deployments.</li><li>Where vCenter appliances are onboarded to EDR, look for shells, scripting interpreters or download tools spawned by sendmail-related processes.</li><li>Review outbound network connections from vCenter appliances to unfamiliar external addresses.</li><li>Audit recent vCenter authentication for unusual source IPs, off-hours admin sign-ins, or newly created privileged accounts.</li></ol><div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Devices reported vulnerable to CVE-2026-149566</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>DeviceTvmSoftwareVulnerabilities | where CveId == &#34;CVE-2026-149566&#34; | project DeviceName, OSPlatform, SoftwareVendor, SoftwareName, SoftwareVersion, VulnerabilitySeverityLevel</code></pre>
+</div>
+<p class="conv-note receipt">The synthetic baseline has no data for its tables. Not tested on real attack data.</p>
+<div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Shells or tools spawned by sendmail processes on Linux hosts</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>DeviceProcessEvents | where Timestamp &gt; ago(30d) | where InitiatingProcessFileName has &#34;sendmail&#34; | where FileName in~ (&#34;sh&#34;,&#34;bash&#34;,&#34;python&#34;,&#34;python3&#34;,&#34;perl&#34;,&#34;curl&#34;,&#34;wget&#34;,&#34;nc&#34;,&#34;ncat&#34;) | project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessCommandLine, FileName, ProcessCommandLine, AccountName</code></pre>
+</div>
+<p class="conv-note receipt">On 500 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
+<div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Outbound public connections from likely vCenter appliances</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>DeviceNetworkEvents | where Timestamp &gt; ago(14d) | where DeviceName has_any (&#34;vcenter&#34;,&#34;vcsa&#34;) | where RemoteIPType == &#34;Public&#34; | summarize Connections = count(), FirstSeen = min(Timestamp), LastSeen = max(Timestamp) by DeviceName, RemoteIP, RemotePort, InitiatingProcessFileName | order by Connections asc</code></pre>
+</div>
+<p class="conv-note receipt">On 300 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+  <article class="story" id="story-4" aria-labelledby="story-4-h">
+    <div class="story-top">
+      <div class="story-flags">
+        <div class="tags">
+<span class="tag crit-solid">Exploited</span>
+<span class="tag">breach</span>        </div>
+        <div class="priority crit" title="Priority score (0-100) computed by code from exploitation, KEV, EPSS, CVSS, product reach and platform">
+          <span class="rank">No. 04</span> · Priority <b>51</b>
+        </div>
+      </div>
+      <h3 id="story-4-h">Inception extortion gang leaks data of about 8.9 million Vail Resorts guests</h3>
+      <p class="meta">Vail Resorts  · 1 source · first reported 31 December 2026</p>
+    </div>
+
+
+    <div class="story-body">
+      <div class="cols2">
+        <section><h4 class="label">What happened</h4><p>BleepingComputer reports that nearly 9 million email addresses taken from Vail Resorts&#39; systems have been leaked after the Inception extortion gang published the stolen data. The report describes the exposed data as personal information of about 8.9 million guests. The sources do not say how the attackers got in, when the intrusion happened, or exactly which data fields beyond email addresses were exposed.</p></section>
+        <section><h4 class="label">Why it matters</h4><p>No CVE or specific product is named, so this story gives nothing to patch or detect directly. The main risk to most organizations is secondary: employees who used work email addresses with Vail Resorts could now be targeted by phishing or credential-stuffing campaigns that use the leaked data as a lure.</p></section>
+      </div>
+      <div class="actions">
+        <h4 class="label">What to do</h4>
+        <ol class="steps"><li>Warn users that phishing lures referencing Vail Resorts, ski passes or the breach itself may follow the leak, and ask them to report suspicious messages.</li><li>If corporate email addresses are likely in the leaked data, check that phishing-resistant MFA is enforced for those accounts and watch for password-spray or credential-stuffing attempts against them.</li><li>Watch for an official Vail Resorts notification that lists the exposed data types, then reassess the risk.</li></ol>
+      </div>
+    </div>
+
+    <div class="sources">
+      <h4 class="label">Sources</h4>
+      <ul>
+        <li><span class="pub">BleepingComputer</span><a href="https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/" rel="noopener noreferrer nofollow">Vail Resorts data breach exposed personal info of 8.9 million guests</a><span class="where">bleepingcomputer.com · 31 Dec</span></li>
+      </ul>
+<p class="ai-line">AI-generated summary by Claude Opus 5.5 · source support: medium</p>    </div>
+
+
+  </article>
+  <article class="story" id="story-5" aria-labelledby="story-5-h">
+    <div class="story-top">
+      <div class="story-flags">
+        <div class="tags">
+<span class="tag crit-solid">Exploited</span>
+<span class="tag">breach</span>        </div>
+        <div class="priority crit" title="Priority score (0-100) computed by code from exploitation, KEV, EPSS, CVSS, product reach and platform">
+          <span class="rank">No. 05</span> · Priority <b>51</b>
+        </div>
+      </div>
+      <h3 id="story-5-h">Brunello Cucinelli confirms data theft after receiving ransom demand</h3>
+      <p class="meta">Brunello Cucinelli  · 1 source · first reported 31 December 2026</p>
+    </div>
+
+
+    <div class="story-body">
+      <div class="cols2">
+        <section><h4 class="label">What happened</h4><p>Italian luxury brand Brunello Cucinelli has confirmed that data was stolen from it and that it received a ransom demand on 30 December 2026, according to The Record. The company says it is investigating whether this incident is connected to a breach disclosed earlier in December, when a ransomware group claimed to have taken data from four major Italian luxury brands. The sources do not name the group, the initial access method, the systems affected or the type of data stolen.</p></section>
+        <section><h4 class="label">Why it matters</h4><p>No vulnerability, product or technique has been disclosed, so there is nothing specific to patch or detect in Windows, M365 or edge environments. The story is mainly relevant to organizations in retail and luxury goods, and to those that share data with or supply Brunello Cucinelli, which may face follow-on phishing or extortion that uses the stolen data.</p></section>
+      </div>
+      <div class="actions">
+        <h4 class="label">What to do</h4>
+        <ol class="steps"><li>If your organization has a business relationship with Brunello Cucinelli, ask which of your data may have been exposed and warn staff about phishing or fraud that uses it.</li><li>Organizations in the luxury and retail sector should check how recently they reviewed their defenses against data theft and extortion, including exfiltration monitoring and MFA on remote access.</li><li>Watch for follow-up reporting that names the ransomware group or its access method, and apply any indicators or TTPs that are published.</li></ol>
+      </div>
+    </div>
+
+    <div class="sources">
+      <h4 class="label">Sources</h4>
+      <ul>
+        <li><span class="pub">The Record</span><a href="https://therecord.media/brunello-cucinelli-confirms-data-breach-ransom" rel="noopener noreferrer nofollow">Italian luxury brand Brunello Cucinelli confirms data theft, ransom demand</a><span class="where">therecord.media · 31 Dec</span></li>
+      </ul>
+<p class="ai-line">AI-generated summary by Claude Opus 5.5 · source support: medium</p>    </div>
+
+
+  </article>
+  <article class="story" id="story-6" aria-labelledby="story-6-h">
+    <div class="story-top">
+      <div class="story-flags">
+        <div class="tags">
+<span class="tag crit-solid">Exploited</span>
+<span class="tag">breach</span>        </div>
+        <div class="priority crit" title="Priority score (0-100) computed by code from exploitation, KEV, EPSS, CVSS, product reach and platform">
+          <span class="rank">No. 06</span> · Priority <b>51</b>
+        </div>
+      </div>
+      <h3 id="story-6-h">Spanish national soccer federation discloses cyberattack on player registration platform</h3>
+      <p class="meta">Spanish national soccer federation  · 1 source · first reported 31 December 2026</p>
+    </div>
+
+
+    <div class="story-body">
+      <div class="cols2">
+        <section><h4 class="label">What happened</h4><p>According to The Record, Spain&#39;s national soccer federation disclosed a cyberattack affecting the digital platform it uses to register players and issue licenses, ahead of the winter transfer window. The report does not name the attacker, the intrusion method, any exploited vulnerability, or whether personal data was taken.</p></section>
+        <section><h4 class="label">Why it matters</h4><p>The sources give no technical details, products or indicators, so there is nothing specific for most Windows, M365 or edge-device defenders to check. The incident mainly matters to organizations that share data with or integrate with the federation&#39;s registration platform, which may face phishing or credential reuse risks if data was exposed.</p></section>
+      </div>
+      <div class="actions">
+        <h4 class="label">What to do</h4>
+        <ol class="steps"><li>If your organization uses or integrates with the federation&#39;s player registration and licensing platform, contact the federation for incident details and guidance.</li><li>Rotate any credentials or API keys used with that platform and make sure they are not reused elsewhere.</li><li>Warn staff who deal with the federation to expect phishing that references player registration, licensing or the transfer window.</li></ol>
+      </div>
+    </div>
+
+    <div class="sources">
+      <h4 class="label">Sources</h4>
+      <ul>
+        <li><span class="pub">The Record</span><a href="https://therecord.media/spain-football-rfef-cyberattack" rel="noopener noreferrer nofollow">Spanish soccer federation hit by cyberattack ahead of winter transfer window</a><span class="where">therecord.media · 31 Dec</span></li>
+      </ul>
+<p class="ai-line">AI-generated summary by Claude Opus 5.5 · source support: low</p>    </div>
+
+
+  </article>
+  <article class="story" id="story-7" aria-labelledby="story-7-h">
+    <div class="story-top">
+      <div class="story-flags">
+        <div class="tags">
+<span class="tag crit-solid">Exploited</span>
+<span class="tag">campaign</span>        </div>
+        <div class="priority crit" title="Priority score (0-100) computed by code from exploitation, KEV, EPSS, CVSS, product reach and platform">
+          <span class="rank">No. 07</span> · Priority <b>51</b>
+        </div>
+      </div>
+      <h3 id="story-7-h">France takes tax site offline and pauses driver&#39;s license applications after cyber intrusion</h3>
+      <p class="meta">1 source · first reported 31 December 2026</p>
+    </div>
+
+
+    <div class="story-body">
+      <div class="cols2">
+        <section><h4 class="label">What happened</h4><p>According to The Record, the French government took its tax website offline and suspended driver&#39;s license applications after a cyber intrusion. Prime Minister Sébastien Lecornu warned that an unprecedented wave of cyberattacks is disrupting public services. The sources do not name the attackers, the initial access method, the systems or vendors involved, or whether any data was stolen.</p></section>
+        <section><h4 class="label">Why it matters</h4><p>The intrusion is confirmed, but no technical details, CVEs, or indicators have been published, so defenders cannot yet tie it to specific products in their own environments. Organizations that depend on or connect to French government online services may see disruption, and phishing that uses the outage as a lure is a plausible follow-on risk.</p></section>
+      </div>
+      <div class="actions">
+        <h4 class="label">What to do</h4>
+        <ol class="steps"><li>Watch for official French government or ANSSI advisories that give technical details or indicators, and hunt on them once released.</li><li>Warn users about phishing that impersonates French tax or licensing services during the outage.</li><li>Check business processes that rely on French government online services and prepare contingencies for continued downtime.</li></ol>
+      </div>
+    </div>
+
+    <div class="sources">
+      <h4 class="label">Sources</h4>
+      <ul>
+        <li><span class="pub">The Record</span><a href="https://therecord.media/france-cyberattacks-website-offline" rel="noopener noreferrer nofollow">France pulls the plug on state websites amid ‘unprecedented’ hacks</a><span class="where">therecord.media · 31 Dec</span></li>
+      </ul>
+<p class="ai-line">AI-generated summary by Claude Opus 5.5 · source support: low</p>    </div>
+
+
+  </article>
+  <article class="story" id="story-8" aria-labelledby="story-8-h">
+    <div class="story-top">
+      <div class="story-flags">
+        <div class="tags">
+<span class="tag high">Public PoC</span><span class="tag info">Edge device</span>        </div>
+        <div class="priority high" title="Priority score (0-100) computed by code from exploitation, KEV, EPSS, CVSS, product reach and platform">
+          <span class="rank">No. 08</span> · Priority <b>47</b>
+        </div>
+      </div>
+      <h3 id="story-8-h">Critical command injection in Linksys RE6700 range extender ping function, exploit reportedly public</h3>
+      <p class="meta">Linksys RE6700 · 1 source · first reported 31 December 2026</p>
+    </div>
+
+    <dl class="facts">
+      <div><dt>CVE</dt><dd><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162960">CVE-2026-162960</a></dd></div>
+      <div><dt>CVSS</dt><dd><strong>9.3</strong> <span class="crit">Critical</span></dd></div>
+      <div><dt>EPSS</dt><dd><strong>2.9%</strong> <span class="muted">30-day</span></dd></div>
+      <div><dt>CISA KEV</dt><dd><span class="muted">Not listed</span></dd></div>
+      <div><dt>Public PoC</dt><dd>None known</dd></div>
+    </dl>
+
+    <div class="story-body">
+      <div class="cols2">
+        <section><h4 class="label">What happened</h4><p>NVD lists CVE-2026-162960 (CVSS 9.3) as an OS command injection in Linksys RE6700 firmware 1.2.07.001. The flaw sits in the systemCommand/pingstart function of the mod_form.so library, where the command, ping_times and ping_size parameters are not properly sanitized, and it can be exploited remotely. NVD says an exploit has been publicly disclosed, but public proof-of-concept code could not be confirmed, so the sources are inconsistent on this point. No vendor advisory or fixed firmware version is cited.</p></section>
+        <section><h4 class="label">Why it matters</h4><p>The RE6700 is a consumer Wi-Fi range extender. It matters mainly where it has turned up in branch offices, small sites or home-office networks that connect to corporate resources. A compromised extender gives an attacker a foothold inside the network segment and lets them intercept or redirect traffic. The flaw is not in CISA KEV and EPSS is 2.9%, but remote reach, a critical score and a reportedly disclosed exploit justify finding and removing these devices quickly.</p></section>
+      </div>
+      <div class="actions">
+        <h4 class="label">What to do</h4>
+        <ol class="steps"><li>Inventory Linksys RE6700 extenders on corporate, branch and managed remote-worker networks and remove or isolate them from segments carrying corporate traffic.</li><li>Ensure the extender&#39;s web management interface is not reachable from the internet or from untrusted network segments.</li><li>Check Linksys for a firmware update beyond 1.2.07.001 and apply it if one is published; treat the device as end of support if none is available.</li><li>Replace unmanaged consumer extenders with managed enterprise access points where corporate devices depend on them.</li><li>Change the admin credentials and Wi-Fi keys on any RE6700 that may have been exposed.</li></ol>
+      <div class="cols2 versions">
+        <div><div class="k">Affected</div><ul><li>Linksys RE6700 1.2.07.001</li></ul></div>
+        <div><div class="k">Fixed</div><span class="muted">Not stated in the sources</span></div>
+      </div>
+      </div>
+    </div>
+
+    <div class="sources">
+      <h4 class="label">Sources</h4>
+      <ul>
+        <li><span class="pub">NVD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162960" rel="noopener noreferrer nofollow">CVE-2026-162960 (CRITICAL 9.3)</a><span class="where">nvd.nist.gov · 31 Dec</span></li>
+      </ul>
+<p class="ai-line">AI-generated summary by Claude Opus 5.5 · source support: medium</p>    </div>
+
+
+    <section class="detect" aria-label="Detection">
+      <div class="detect-head">
+        <div class="t">Detection
+<span class="tag ai">AI-generated · untested</span>        </div>
+        <span class="why">Hunting only: no endpoint behavior to write a rule against</span>
+      </div>
+      <div class="tabs">
+        <input class="tab-input" type="radio" name="fmt-story-8" id="story-8-hunt" checked>
+        <label for="story-8-hunt">Hunting</label>
+        <div class="tab-panels">
+          <div class="tab-panel">
+<ol class="steps-plain"><li>Use Defender for Endpoint device discovery to list network devices reporting Linksys as the vendor or RE6700 as the model.</li><li>Check network asset inventories and DHCP leases for Linksys extenders on office and branch networks.</li><li>For any extender you find, confirm the firmware version in its management interface and check whether the admin interface is exposed beyond the local segment.</li><li>Review firewall and proxy logs for unexpected outbound connections from extender IP addresses, which could point to a compromised device.</li></ol><div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Discovered Linksys RE6700 devices via Defender device discovery</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>DeviceInfo | where Timestamp &gt; ago(30d) | where Vendor has &#34;Linksys&#34; or Model has &#34;RE6700&#34; | summarize arg_max(Timestamp, *) by DeviceId | project Timestamp, DeviceId, DeviceName, DeviceType, DeviceCategory, Vendor, Model, OSVersion</code></pre>
+</div>
+<p class="conv-note receipt">On 60 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+  <article class="story" id="story-9" aria-labelledby="story-9-h">
+    <div class="story-top">
+      <div class="story-flags">
+        <div class="tags">
+<span class="tag high">Public PoC</span><span class="tag info">Edge device</span>        </div>
+        <div class="priority high" title="Priority score (0-100) computed by code from exploitation, KEV, EPSS, CVSS, product reach and platform">
+          <span class="rank">No. 09</span> · Priority <b>42</b>
+        </div>
+      </div>
+      <h3 id="story-9-h">Three stack buffer overflows in Tenda AC15 firmware 15.03.05.19 published with reported public exploits</h3>
+      <p class="meta">Tenda AC15 · 3 sources · first reported 31 December 2026</p>
+    </div>
+
+    <dl class="facts">
+      <div><dt>CVE</dt><dd><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162950">CVE-2026-162950</a></dd></div>
+      <div><dt>CVSS</dt><dd><strong>8.6</strong> <span class="high">High</span></dd></div>
+      <div><dt>EPSS</dt><dd><strong>0.6%</strong> <span class="muted">30-day</span></dd></div>
+      <div><dt>CISA KEV</dt><dd><span class="muted">Not listed</span></dd></div>
+      <div><dt>Public PoC</dt><dd>None known</dd></div>
+    </dl>
+    <p class="related">Also: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162937">CVE-2026-162937</a>, <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162938">CVE-2026-162938</a></p>
+
+    <div class="story-body">
+      <div class="cols2">
+        <section><h4 class="label">What happened</h4><p>NVD published three high-severity buffer overflow vulnerabilities in Tenda AC15 routers running firmware 15.03.05.19 on 31 December 2026. CVE-2026-162950 (CVSS 8.6) affects the wireless repeater handler behind the WifiExtraSet web endpoint. CVE-2026-162937 and CVE-2026-162938 (both CVSS 7.7) are stack-based overflows in the router&#39;s httpd component, one in the DDNS settings handler and one in the port status handler. NVD says all three can be triggered remotely and that exploits have been made public, but separate proof-of-concept tracking did not confirm public exploit code, and the sources give no vendor advisory or fix.</p></section>
+        <section><h4 class="label">Why it matters</h4><p>The AC15 is a consumer and small-office router, so it is most likely to show up in branch offices, home-worker networks or shadow IT rather than managed corporate edges. None of the three flaws is in CISA KEV, and EPSS is low (0.6% to 0.75%). If NVD is right that exploits are public, any AC15 with its web management interface reachable from untrusted networks could be taken over and used to pivot into the network or to intercept traffic.</p></section>
+      </div>
+      <div class="actions">
+        <h4 class="label">What to do</h4>
+        <ol class="steps"><li>Inventory Tenda AC15 routers in offices, branches and remote-worker setups, and confirm which firmware version each one runs.</li><li>Make sure the router web management interface is not reachable from the internet or from untrusted network segments. Disable remote management where it is enabled.</li><li>Check Tenda for a firmware update that fixes these CVEs and apply it when one is available. The sources do not name a fixed version.</li><li>Replace unmanaged consumer routers on corporate segments with managed, supported edge devices.</li><li>Watch for anomalies behind any exposed AC15, such as unexpected reboots, DNS or DDNS setting changes, or unknown outbound traffic.</li></ol>
+      <div class="cols2 versions">
+        <div><div class="k">Affected</div><ul><li>Tenda AC15 firmware 15.03.05.19</li></ul></div>
+        <div><div class="k">Fixed</div><span class="muted">Not stated in the sources</span></div>
+      </div>
+      </div>
+    </div>
+
+    <div class="sources">
+      <h4 class="label">Sources</h4>
+      <ul>
+        <li><span class="pub">NVD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162937" rel="noopener noreferrer nofollow">CVE-2026-162937 (HIGH 7.7)</a><span class="where">nvd.nist.gov · 31 Dec</span></li>
+        <li><span class="pub">NVD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162938" rel="noopener noreferrer nofollow">CVE-2026-162938 (HIGH 7.7)</a><span class="where">nvd.nist.gov · 31 Dec</span></li>
+        <li><span class="pub">NVD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162950" rel="noopener noreferrer nofollow">CVE-2026-162950 (HIGH 8.6)</a><span class="where">nvd.nist.gov · 31 Dec</span></li>
+      </ul>
+<p class="ai-line">AI-generated summary by Claude Opus 5.5 · source support: medium</p>    </div>
+
+
+    <section class="detect" aria-label="Detection">
+      <div class="detect-head">
+        <div class="t">Detection
+<span class="tag ai">AI-generated · untested</span>        </div>
+        <span class="why">Hunting only: no endpoint behavior to write a rule against</span>
+      </div>
+      <div class="tabs">
+        <input class="tab-input" type="radio" name="fmt-story-9" id="story-9-hunt" checked>
+        <label for="story-9-hunt">Hunting</label>
+        <div class="tab-panels">
+          <div class="tab-panel">
+<ol class="steps-plain"><li>Use Defender device discovery data to find network devices that report Tenda as the vendor or AC15 as the model.</li><li>Identify managed endpoints whose default gateway or frequently contacted local HTTP management host is a Tenda device. This points to networks, such as home workers, that rely on these routers.</li><li>For any AC15 found, confirm the firmware version and whether its management interface is exposed externally, and scan from outside if possible.</li><li>Review perimeter firewall or proxy logs for inbound HTTP requests to goform paths on router IPs you own, especially with unusually long parameters.</li><li>Isolate or replace affected devices that cannot be updated.</li></ol><div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Discovered Tenda network devices in Defender device inventory</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>DeviceInfo | where Timestamp &gt; ago(30d) | where Vendor has &#34;Tenda&#34; or Model has &#34;AC15&#34; | summarize arg_max(Timestamp, *) by DeviceId | project Timestamp, DeviceId, DeviceName, DeviceType, Vendor, Model, OSVersion, OnboardingStatus</code></pre>
+</div>
+<p class="conv-note receipt">On 60 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
+<div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Endpoints connecting to HTTP management on discovered Tenda devices</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>let tendaIps = DeviceNetworkInfo | where Timestamp &gt; ago(30d) | join kind=inner (DeviceInfo | where Timestamp &gt; ago(30d) | where Vendor has &#34;Tenda&#34; | distinct DeviceId) on DeviceId | mv-expand ip = todynamic(IPAddresses) | extend TendaIp = tostring(ip.IPAddress) | where isnotempty(TendaIp) | distinct TendaIp; DeviceNetworkEvents | where Timestamp &gt; ago(30d) | where RemotePort in (80, 443, 8080) | where RemoteIP in (tendaIps) | summarize Connections = count(), FirstSeen = min(Timestamp), LastSeen = max(Timestamp) by DeviceName, RemoteIP, RemotePort</code></pre>
+</div>
+<p class="conv-note receipt">On 370 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+  <article class="story" id="story-10" aria-labelledby="story-10-h">
+    <div class="story-top">
+      <div class="story-flags">
+        <div class="tags">
+<span class="tag high">Public PoC</span><span class="tag info">Edge device</span>        </div>
+        <div class="priority high" title="Priority score (0-100) computed by code from exploitation, KEV, EPSS, CVSS, product reach and platform">
+          <span class="rank">No. 10</span> · Priority <b>42</b>
+        </div>
+      </div>
+      <h3 id="story-10-h">D-Link DIR-868L routers hit by HNAP1 command injection and authentication bypass flaws</h3>
+      <p class="meta">D-Link DIR-868L · 2 sources · first reported 31 December 2026</p>
+    </div>
+
+    <dl class="facts">
+      <div><dt>CVE</dt><dd><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162952">CVE-2026-162952</a></dd></div>
+      <div><dt>CVSS</dt><dd><strong>8.5</strong> <span class="high">High</span></dd></div>
+      <div><dt>EPSS</dt><dd><strong>3.0%</strong> <span class="muted">30-day</span></dd></div>
+      <div><dt>CISA KEV</dt><dd><span class="muted">Not listed</span></dd></div>
+      <div><dt>Public PoC</dt><dd>None known</dd></div>
+    </dl>
+    <p class="related">Also: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162945">CVE-2026-162945</a></p>
+
+    <div class="story-body">
+      <div class="cols2">
+        <section><h4 class="label">What happened</h4><p>NVD published two D-Link DIR-868L flaws on 31 December 2026, both in the router&#39;s HNAP1 SOAP interface. CVE-2026-162952 (CVSS 8.5) is an OS command injection in the SetSysEmailSettings function, reachable through the SMTPServerAddress argument, and affects firmware 2.03b01 and 2.05WWB02. CVE-2026-162945 (CVSS 5.5) is an authentication bypass by capture-replay in the HNAP1 SOAP handler of firmware 2.05WWB02. NVD says exploit details for both are public, although the enrichment data does not confirm that public proof-of-concept code exists, and no fixed firmware is named.</p></section>
+        <section><h4 class="label">Why it matters</h4><p>The DIR-868L is a consumer or small-office router, so it matters mostly where such devices sit at branch sites or home offices used for remote work. Together, the replayed authentication and command injection could give an attacker control of the device and a foothold on the network behind it. Neither CVE is in CISA KEV, and EPSS is low (about 3.0% and 0.7%), but public exploit details raise the risk for any device whose management interface can be reached.</p></section>
+      </div>
+      <div class="actions">
+        <h4 class="label">What to do</h4>
+        <ol class="steps"><li>Find every DIR-868L on corporate networks and on home-office setups that reach corporate resources, and confirm the firmware version.</li><li>Block access to the router&#39;s management and HNAP1 interfaces from the internet and from untrusted network segments.</li><li>Check with D-Link for fixed firmware or support status. If no fix exists, replace the device with a supported model.</li><li>Change administrative credentials on affected routers and review them for unexpected email or SMTP settings and other configuration changes.</li><li>Keep traffic from unmanaged routers apart from sensitive assets, and require VPN with device checks for remote workers.</li></ol>
+      <div class="cols2 versions">
+        <div><div class="k">Affected</div><ul><li>D-Link DIR-868L 2.03b01 (CVE-2026-162952)</li><li>D-Link DIR-868L 2.05WWB02 (CVE-2026-162952, CVE-2026-162945)</li></ul></div>
+        <div><div class="k">Fixed</div><span class="muted">Not stated in the sources</span></div>
+      </div>
+      </div>
+    </div>
+
+    <div class="sources">
+      <h4 class="label">Sources</h4>
+      <ul>
+        <li><span class="pub">NVD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162945" rel="noopener noreferrer nofollow">CVE-2026-162945 (MEDIUM 5.5)</a><span class="where">nvd.nist.gov · 31 Dec</span></li>
+        <li><span class="pub">NVD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162952" rel="noopener noreferrer nofollow">CVE-2026-162952 (HIGH 8.5)</a><span class="where">nvd.nist.gov · 31 Dec</span></li>
+      </ul>
+<p class="ai-line">AI-generated summary by Claude Opus 5.5 · source support: medium</p>    </div>
+
+
+    <section class="detect" aria-label="Detection">
+      <div class="detect-head">
+        <div class="t">Detection
+<span class="tag ai">AI-generated · untested</span>        </div>
+        <span class="why">Hunting only: no endpoint behavior to write a rule against</span>
+      </div>
+      <div class="tabs">
+        <input class="tab-input" type="radio" name="fmt-story-10" id="story-10-hunt" checked>
+        <label for="story-10-hunt">Hunting</label>
+        <div class="tab-panels">
+          <div class="tab-panel">
+<ol class="steps-plain"><li>Use Defender for Endpoint device discovery to list network devices whose vendor is D-Link or whose model matches DIR-868L.</li><li>Check whether Defender vulnerability management reports either CVE on any discovered device.</li><li>For each device found, confirm its firmware version and whether HNAP1 or web management can be reached from outside or from user segments.</li><li>Where router logs are collected, review them for HNAP1 requests from unexpected sources and for changes to the email or SMTP settings.</li><li>Look at endpoints behind affected routers for unusual outbound connections or changed DNS settings that could point to router tampering.</li></ol><div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Discovered D-Link network devices, including DIR-868L</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>DeviceInfo | where Timestamp &gt; ago(30d) | where Vendor has &#34;D-Link&#34; or Model has &#34;868&#34; | summarize arg_max(Timestamp, *) by DeviceId | project Timestamp, DeviceId, DeviceName, DeviceType, Vendor, Model, OSVersion, PublicIP</code></pre>
+</div>
+<p class="conv-note receipt">On 60 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
+<div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Devices reported vulnerable to the DIR-868L CVEs</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>DeviceTvmSoftwareVulnerabilities | where CveId in (&#34;CVE-2026-162952&#34;, &#34;CVE-2026-162945&#34;) | project DeviceId, DeviceName, SoftwareVendor, SoftwareName, SoftwareVersion, CveId, VulnerabilitySeverityLevel</code></pre>
+</div>
+<p class="conv-note receipt">The synthetic baseline has no data for its tables. Not tested on real attack data.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+
+  <section class="block" id="kev" aria-labelledby="h-kev">
+    <div class="section-head"><h2 id="h-kev">New CISA KEV entries</h2><span>Added 31 December 2026</span></div>
+    <div class="table-box">
+      <table class="tbl">
+        <thead><tr><th scope="col">CVE</th><th scope="col">Vendor / product</th><th scope="col">Vulnerability</th><th scope="col">Deadline</th><th scope="col">Ransomware use</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="cve nowrap"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160777">CVE-2026-160777</a></td>
+            <td>Halo Service Solutions HaloPSA</td>
+            <td>Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability</td>
+            <td class="nowrap"><strong class="due-soon">3 January 2027</strong><div class="sub">3 days after listing</div></td>
+            <td>Unknown</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">From the <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">CISA KEV catalog</a>. Deadlines bind US federal civilian agencies; treat them as the latest you should act.</p>
+  </section>
+
+  <section class="block" id="signals" aria-labelledby="h-signals">
+    <div class="section-head"><h2 id="h-signals">Early signals</h2><span>Counted by code, not AI</span></div>
+    <p class="lead">CVEs that several independent accounts posted about in the window but that are not in KEV or the news feeds yet. Counted from Bluesky, Mastodon (infosec.exchange), r/netsec and Hacker News after dropping CVE-feed bots and digest posts. Chatter is a lead, not confirmation.</p>
+    <p class="muted">No CVE crossed the threshold in this window.</p>
+  </section>
+
+  <section class="block explainer" id="explainer" aria-labelledby="h-explainer">
+    <div class="section-head"><h2 id="h-explainer">Explainer</h2><span>Background, not news</span></div>
+    <h3>OS command injection: when a web form hands your input to a shell</h3>
+    <p class="dek">OS command injection is a class of vulnerability in which an application builds an operating system command from user-supplied input without safely separating data from code, so an attacker can make the underlying system run commands of their choosing.</p>
+<p class="why-today"><strong>Why today.</strong> Today&#39;s exploited vCenter flaw and the Linksys and D-Link router flaws are all OS command injection bugs, in a vCenter email workflow, a router ping tool and a router email settings handler. Knowing how this bug class works explains why it keeps appearing in appliances and how to spot it being exploited. See <a href="#story-3">story 3</a>, <a href="#story-8">story 8</a>, <a href="#story-10">story 10</a>.</p>    <div class="ex-body">
+<h4>How the bug works</h4><p>Many appliances and management servers implement features by calling existing operating system utilities instead of reimplementing them. A diagnostics page runs the system ping tool, and an email settings page calls a mail utility to send a test message. The vulnerable pattern is building a single command string that includes a value the user typed, such as a host name, packet count or SMTP server address, and passing that string to a shell for execution.</p><p>A shell does more than run one program. It interprets special characters that chain commands, substitute the output of one command into another, or redirect input and output. If the application does not strictly validate the value, or avoid the shell altogether, an attacker can supply input the shell reads as an additional command. That command then runs with the privileges of the web or management service, which on embedded devices and appliances is often root. MITRE tracks this class as CWE-78.</p><h4>Why appliances and routers are prone to it</h4><p>Consumer routers, range extenders and many virtual appliances run stripped-down Linux, and their web interfaces often wrap shell utilities for diagnostics, network configuration and notifications. Parameters like the ping count and packet size in today&#39;s Linksys flaw, or the SMTP server field in the D-Link flaw, are typical: they look harmless, so developers often skip strict validation. The same pattern appears in enterprise products, as the vCenter sendmail flaw shows.</p><p>Whether authentication is needed matters for triage but does not make a flaw safe. An unauthenticated injection on an internet-exposed interface is immediately exploitable. An authenticated one, like the vCenter flaw, can still be chained with stolen, default or phished credentials, or with a separate authentication bypass such as the capture-replay flaw reported alongside the D-Link injection. On a management server, an authenticated injection turns a compromised admin or operator account into code execution on the platform itself.</p><h4>What exploitation looks like in telemetry</h4><p>The clearest sign is process lineage: a web server, application server or management daemon starting a shell, and that shell then running tools the feature has no reason to use, such as downloaders, network utilities, scripting interpreters or account and cron modification commands. On hosts where Microsoft Defender for Endpoint runs, including supported Linux servers, DeviceProcessEvents can show a web service process as the parent of a shell, followed by outbound connections in DeviceNetworkEvents.</p><p>Vendor appliances such as vCenter usually cannot run a third-party EDR agent, and routers never can. For these, the evidence is appliance logs forwarded by syslog to Microsoft Sentinel, web access logs showing unusual values in diagnostic or settings parameters, and network telemetry showing the device making outbound connections it does not normally make, or new listening services. Treat a management appliance suddenly initiating downloads from the internet as an incident until proven otherwise.</p><h4>How to prevent and contain it</h4><p>The proper fix is in the code: call programs directly with arguments passed as a list instead of through a shell, and validate input against a strict allow list, for example digits only for a packet count. Defenders cannot change vendor code, so the practical controls are patching when fixes ship, reducing who can reach the vulnerable interface, and limiting what a compromised device can do afterwards.</p><p>For end-of-life consumer devices that never get a fix, replacement is the only real remedy. Management interfaces for routers, extenders and virtualization platforms should not be reachable from the internet or from general user networks, and the appliances themselves should have tightly restricted outbound access so an injected command cannot easily fetch tools or call home.</p>    </div>
+    <div class="actions">
+      <h4 class="label">For defenders</h4>
+      <ol class="steps"><li>Apply the vCenter fix tracked in today&#39;s KEV entry, and until then restrict vCenter management access to a dedicated admin network and review recent vCenter logins for unfamiliar accounts or source addresses.</li><li>Confirm that no router, range extender or appliance web interface in your estate, including branch offices and home-worker equipment you manage, is reachable from the internet, and replace end-of-life Linksys, Tenda and D-Link models that will not receive fixes.</li><li>Forward vCenter and other appliance logs to Microsoft Sentinel and alert on the appliance making new outbound connections to the internet, since EDR usually cannot run there.</li><li>On Linux servers covered by Defender for Endpoint, hunt in DeviceProcessEvents for web or application server processes spawning shells that then launch download, networking or scripting tools.</li><li>Apply egress filtering to management appliances and network devices so they can reach only update servers and required services, which limits what an injected command can do.</li></ol>
+    </div>
+    <p class="ai-line">AI-generated explainer by Claude Opus 5.5 · from the model's background knowledge, not today's sources · check vendor documentation before acting on it</p>
+  </section>
+
+  <section class="block good-news" id="good-news" aria-labelledby="h-good-news">
+    <div class="section-head"><h2 id="h-good-news">Good news</h2><span>Wins for defenders</span></div>
+    <ol class="good">
+      <li>
+        <span class="tag ok">Policy</span>
+        <h3>US agencies name cryptographic algorithms to prioritize for replacement</h3>
+        <p>SecurityWeek reports that US government agencies have identified cryptographic algorithms at risk from AI-assisted discoveries. According to the report, DSA, old Diffie-Hellman groups and pairing-based cryptography need immediate attention, with P-256 and Ed25519 named as the next priorities. This gives organizations a concrete order for cryptographic inventory and migration work.</p>
+        <p class="where"><a href="https://www.securityweek.com/us-government-names-crypto-algorithms-at-risk-from-ai-discoveries/" rel="noopener noreferrer nofollow">SecurityWeek</a> · 31 Dec</p>
+      </li>
+    </ol>
+    <p class="ai-line">AI-generated summaries by Claude Opus 5.5 of the linked sources</p>
+  </section>
+
+  <section class="block" id="radar" aria-labelledby="h-radar">
+    <div class="section-head"><h2 id="h-radar">Also on the radar</h2><span>Lower-ranked, links only</span></div>
+    <ul class="radar">
+      <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162750" rel="noopener noreferrer nofollow">InHand Networks IR302 router command injection in tcpdump.cgi with public exploit</a><span class="where">NVD · CVE-2026-162750</span></li>
+      <li><a href="https://therecord.media/european-banks-shut-online-services-amid-ai-fears" rel="noopener noreferrer nofollow">At least 18 European banks restrict online services amid rising cyberattacks</a><span class="where">The Record</span></li>
+      <li><a href="https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/" rel="noopener noreferrer nofollow">Virginia governor declares state of emergency over escalating cyberattacks on state agencies</a><span class="where">BleepingComputer</span></li>
+      <li><a href="https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/" rel="noopener noreferrer nofollow">Anthropic confirms it was targeted in failed cyberattacks around Google Gemini code theft</a><span class="where">BleepingComputer</span></li>
+      <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-162739" rel="noopener noreferrer nofollow">ICP DAS UA-2200 and UA-5200 OS command injection flaws with public exploits</a><span class="where">NVD · CVE-2026-162739, CVE-2026-162740</span></li>
+      <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-163700" rel="noopener noreferrer nofollow">LabyMod 4 client on Windows allows code execution via crafted OPEN_BROWSER URL</a><span class="where">NVD · CVE-2026-163700</span></li>
+      <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-163473" rel="noopener noreferrer nofollow">Stormkit missing authentication flaws allow takeover of GitHub credentials and deployments</a><span class="where">NVD · CVE-2026-163473, CVE-2026-163474</span></li>
+      <li><a href="https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/" rel="noopener noreferrer nofollow">New Vim flaw allows command execution on Linux and macOS when opening crafted files</a><span class="where">BleepingComputer</span></li>
+      <li><a href="https://unit42.paloaltonetworks.com/etherhiding-blockchain-c2-threat-hunting/" rel="noopener noreferrer nofollow">Unit 42 research on EtherHiding blockchain smart contract command-and-control campaigns</a><span class="where">Unit 42</span></li>
+      <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-163464" rel="noopener noreferrer nofollow">Guaardvark missing authentication flaws allow unauthenticated remote code execution</a><span class="where">NVD · CVE-2026-163464, CVE-2026-163465</span></li>
+      <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-163740" rel="noopener noreferrer nofollow">Dolibarr ERP CRM authentication bypass via empty password accepted by LDAP check</a><span class="where">NVD · CVE-2026-163740</span></li>
+      <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-163527" rel="noopener noreferrer nofollow">MONAI Label flaws expose unauthenticated access and dataset download</a><span class="where">NVD · CVE-2026-163527, CVE-2026-163532</span></li>
+      <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-163495" rel="noopener noreferrer nofollow">ComfyUI-Login middleware bypass exposes user data files to unauthenticated attackers</a><span class="where">NVD · CVE-2026-163495</span></li>
+      <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-163768" rel="noopener noreferrer nofollow">WGDashboard brute-force of reset tokens allows account takeover and WireGuard key read</a><span class="where">NVD · CVE-2026-163768</span></li>
+      <li><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-163684" rel="noopener noreferrer nofollow">AgentBox argument injection in git relay allows host command execution</a><span class="where">NVD · CVE-2026-163684</span></li>
+    </ul>
+  </section>
+
+  <details class="status">
+    <summary>Collection status: 21 of 22 sources returned data</summary>
+    <ul><li><span class="">BleepingComputer</span> <span class="muted">ok 5</span></li><li><span class="">Bluesky</span> <span class="muted">ok 0</span></li><li><span class="">CISA Advisories</span> <span class="muted">ok 1</span></li><li><span class="">CISA KEV</span> <span class="muted">ok 1</span></li><li><span class="">Cisco Talos</span> <span class="muted">ok 0</span></li><li><span class="">EPSS</span> <span class="muted">ok 112</span></li><li><span class="">Hacker News</span> <span class="muted">ok 2</span></li><li><span class="">Huntress</span> <span class="muted">ok 0</span></li><li><span class="">Krebs on Security</span> <span class="muted">ok 0</span></li><li><span class="">Mastodon</span> <span class="muted">ok 17</span></li><li><span class="">Microsoft Security Blog</span> <span class="muted">ok 1</span></li><li><span class="">MSRC Security Update Guide</span> <span class="muted">ok 0</span></li><li><span class="">NVD</span> <span class="muted">ok 94</span></li><li><span class="bad">r/netsec</span> <span class="muted">error FetchError: 404 https://www.reddit.com/r/netsec/new/.rss</span></li><li><span class="">Rapid7</span> <span class="muted">ok 0</span></li><li><span class="">SANS ISC</span> <span class="muted">ok 1</span></li><li><span class="">SecurityWeek</span> <span class="muted">ok 4</span></li><li><span class="">SigmaHQ new rules</span> <span class="muted">ok 0</span></li><li><span class="">The DFIR Report</span> <span class="muted">ok 0</span></li><li><span class="">The Record</span> <span class="muted">ok 4</span></li><li><span class="">Unit 42</span> <span class="muted">ok 1</span></li><li><span class="">watchTowr Labs</span> <span class="muted">ok 0</span></li></ul>
+    <p>Data for this edition: <a href="../../editions/2027-01-01/edition.json">edition.json</a>. KQL parser: available.</p>
+  </details>
+</main>
+
+<aside class="rail" aria-label="Edition summary">
+  <section class="panel also">
+    <h2>Also today</h2>
+    <ol class="toc">
+      <li><b class="num crit">2</b><span><span class="tier crit">Exploited · KEV · PoC</span><a href="#story-2">CISA adds exploited HaloPSA authentication bypass <span class="nowrap">CVE-2026-160777</span> to KEV</a><span class="toc-warn"><b>2 public PoC repos.</b> Links only, not vetted. Public PoC repos are often fake or backdoored. Don't run them on a work machine.</span></span></li>
+      <li><b class="num crit">3</b><span><span class="tier crit">Exploited · KEV</span><a href="#story-3">VMware vCenter command injection <span class="nowrap">CVE-2026-149566</span> added to CISA KEV as exploited</a></span></li>
+      <li><b class="num crit">4</b><span><span class="tier crit">Exploited</span><a href="#story-4">Inception extortion gang leaks data of about 8.9 million Vail Resorts guests</a></span></li>
+      <li><b class="num crit">5</b><span><span class="tier crit">Exploited</span><a href="#story-5">Brunello Cucinelli confirms data theft after receiving ransom demand</a></span></li>
+      <li><b class="num crit">6</b><span><span class="tier crit">Exploited</span><a href="#story-6">Spanish national soccer federation discloses cyberattack on player registration platform</a></span></li>
+      <li><b class="num crit">7</b><span><span class="tier crit">Exploited</span><a href="#story-7">France takes tax site offline and pauses driver&#39;s license applications after cyber intrusion</a></span></li>
+      <li><b class="num high">8</b><span><span class="tier high">High risk · PoC</span><a href="#story-8">Critical command injection in Linksys RE6700 range extender ping function, exploit reportedly public</a></span></li>
+      <li><b class="num high">9</b><span><span class="tier high">High risk · PoC</span><a href="#story-9">Three stack buffer overflows in Tenda AC15 firmware 15.03.05.19 published with reported public exploits</a></span></li>
+      <li><b class="num high">10</b><span><span class="tier high">High risk · PoC</span><a href="#story-10">D-Link DIR-868L routers hit by HNAP1 command injection and authentication bypass flaws</a></span></li>
+    </ol>
+  </section>
+  <section class="panel kev">
+    <h2>KEV deadlines</h2>
+    <div class="kv"><a href="#kev">CVE-2026-160777</a><span class="due"><b class="crit">Due 3 Jan</b><small>3 days after listing</small></span></div>
+  </section>
+  <section class="panel learn">
+    <h2>Also in this edition</h2>
+<p><span class="k">Explainer</span><a href="#explainer">OS command injection: when a web form hands your input to a shell</a></p><p><span class="k">Good news</span><a href="#good-news">1 win for defenders</a></p>  </section>
+  <section class="panel">
+    <h2>Collection</h2>
+    <div class="meter"><svg class="bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="6" rx="3"/><rect class="fill" width="95" height="6" rx="3"/></svg><span class="mono">21/22</span></div>
+    <p>No data from r/netsec. 131 items collected.</p>
+  </section>
+  <section class="panel follow">
+    <h2>Follow the brief</h2>
+    <p>A new edition every morning, 07:15 US Eastern.</p>
+    <div class="btns"><a class="btn primary" href="https://intel.brycemaxheimer.com/feed.xml">RSS feed</a><a class="btn ghost" href="https://intel.brycemaxheimer.com/feed.json">JSON Feed</a></div>
+  </section>
+  <nav class="panel" aria-label="Other editions">
+    <h2>Other editions</h2>
+<div class="kv"><span>Older</span><a href="../../editions/2026-12-31/">31 December 2026</a></div>  </nav>
+</aside>
+</div>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <p>Summaries and detections are AI-generated and can be wrong. This site publishes summaries and links only, never copies of articles. Detections are labelled with their origin and are untested in your environment.</p>
+    <p>Maintained by Bryce Maxheimer · <a href="../../methodology/">Methodology</a> · <a href="../../archive/">Archive</a></p>
+  </div>
+</footer>
+</body>
+</html>
