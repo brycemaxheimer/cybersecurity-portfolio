@@ -1,0 +1,1414 @@
+{
+ "schema": 1,
+ "date": "2027-01-01",
+ "generated_at": "2027-01-01T18:08:40Z",
+ "generator": "intel-brief 0.1.0",
+ "models": {
+  "triage": "claude-haiku-5-5",
+  "writeup": "claude-opus-5-5",
+  "triage_method": "model"
+ },
+ "window": {
+  "since": "2026-12-31T05:00:00+00:00",
+  "until": "2027-01-01T05:00:00+00:00"
+ },
+ "stories": [
+  {
+   "id": "story-1",
+   "rank": 1,
+   "score": 72,
+   "factors": {
+    "exploitation": 40,
+    "prevalence": 18,
+    "platform": 8,
+    "new_kev": 0,
+    "epss": 0,
+    "cvss": 0,
+    "sources": 6,
+    "chatter": 0,
+    "in_kev": false,
+    "epss_max": 0.0,
+    "cvss_max": 0
+   },
+   "title": "Zoho says customer data was copied after social engineering compromised two employee accounts",
+   "labels": {
+    "category": "breach",
+    "exploitation": "confirmed_in_wild",
+    "prevalence": "widespread",
+    "platform": "cloud_saas",
+    "vendor": "Zoho",
+    "product": ""
+   },
+   "cves": [],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "Zoho has disclosed a data breach in which attackers took over the work accounts of two employees through social engineering, according to BleepingComputer and SecurityWeek reporting on 31 December 2026. SecurityWeek says the attackers used those accounts to copy customer information from Zoho's systems. The sources do not say what types of customer data were taken, how many customers are affected, which Zoho products were involved, or who is behind the attack.",
+    "why_it_matters": "Organizations that use Zoho services may have had account, contact or business data exposed. That data can be used for convincing phishing, invoice fraud or impersonation of Zoho support aimed at your users. The breach involves no software vulnerability, so there is nothing to patch. The practical risk is follow-on social engineering and possible misuse of any credentials or tokens stored with Zoho.",
+    "affected_versions": [],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "Inventory where your organization uses Zoho services. Watch for direct notification from Zoho about whether your tenant's data was affected.",
+     "Rotate API keys, OAuth tokens, integration secrets and admin passwords associated with Zoho accounts, and confirm MFA is enforced on them.",
+     "Warn users and finance teams about phishing and payment-change requests that impersonate Zoho or reference Zoho account details.",
+     "Review Zoho admin and audit logs for unexpected logins, new integrations or bulk exports since December 2026.",
+     "Treat unsolicited Zoho support contacts asking for credentials or remote access as suspicious until verified out of band."
+    ],
+    "confidence": "medium",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "Zoho Customer Data Exfiltrated in Social Engineering Attack",
+     "url": "https://www.securityweek.com/zoho-customer-data-exfiltrated-in-social-engineering-attack/",
+     "source": "SecurityWeek",
+     "kind": "news",
+     "published": "2026-12-31T10:11:07Z"
+    },
+    {
+     "title": "Zoho confirms data breach after hackers compromise employee accounts",
+     "url": "https://www.bleepingcomputer.com/news/security/zoho-confirms-data-breach-after-hackers-compromise-employee-accounts/",
+     "source": "BleepingComputer",
+     "kind": "news",
+     "published": "2026-12-31T14:45:30Z"
+    }
+   ],
+   "detection": {
+    "type": "hunting_only",
+    "sigma": null,
+    "hunting_steps": [
+     "Identify users and service accounts that integrate with or administer Zoho services.",
+     "Hunt inbound email that uses Zoho branding in the sender display name or subject but comes from non-Zoho domains, especially messages with links or attachments.",
+     "Check whether any flagged messages were delivered and clicked. Reset credentials for users who interacted with them.",
+     "Review Zoho tenant audit logs for unusual sign-ins, new API clients or large data exports, and rotate any integration secrets.",
+     "Watch for payment-change or invoice requests that reference details plausibly held in Zoho systems."
+    ],
+    "hunting_queries": [
+     {
+      "title": "Inbound email impersonating Zoho from non-Zoho sender domains",
+      "kql": "EmailEvents\n| where Timestamp > ago(30d)\n| where EmailDirection == \"Inbound\"\n| where SenderDisplayName has \"zoho\" or Subject has \"zoho\"\n| where not(SenderFromDomain endswith \"zoho.com\" or SenderFromDomain endswith \"zoho.eu\" or SenderFromDomain endswith \"zohomail.com\" or SenderFromDomain endswith \"zohocorp.com\")\n| project Timestamp, RecipientEmailAddress, SenderFromAddress, SenderDisplayName, SenderFromDomain, Subject, DeliveryAction, ThreatTypes, NetworkMessageId\n| order by Timestamp desc",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 40,
+        "hits": 0,
+        "tables": [
+         "EmailEvents"
+        ]
+       }
+      }
+     },
+     {
+      "title": "Clicks on links in Zoho-themed emails from non-Zoho domains",
+      "kql": "EmailEvents\n| where Timestamp > ago(30d)\n| where EmailDirection == \"Inbound\"\n| where SenderDisplayName has \"zoho\" or Subject has \"zoho\"\n| where not(SenderFromDomain endswith \"zoho.com\" or SenderFromDomain endswith \"zoho.eu\" or SenderFromDomain endswith \"zohomail.com\" or SenderFromDomain endswith \"zohocorp.com\")\n| join kind=inner (UrlClickEvents | where Timestamp > ago(30d) | project NetworkMessageId, ClickTime = Timestamp, Url, AccountUpn, ActionType) on NetworkMessageId\n| project ClickTime, AccountUpn, SenderFromAddress, Subject, Url, ActionType\n| order by ClickTime desc",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 40,
+        "hits": 0,
+        "tables": [
+         "EmailEvents",
+         "UrlClickEvents"
+        ]
+       }
+      }
+     }
+    ],
+    "notes": []
+   }
+  },
+  {
+   "id": "story-2",
+   "rank": 2,
+   "score": 61,
+   "factors": {
+    "exploitation": 40,
+    "prevalence": 4,
+    "platform": 0,
+    "new_kev": 10,
+    "epss": 0,
+    "cvss": 0,
+    "sources": 3,
+    "chatter": 4,
+    "in_kev": true,
+    "epss_max": 0.0855,
+    "cvss_max": 0
+   },
+   "title": "CISA adds exploited HaloPSA authentication bypass CVE-2026-160777 to KEV",
+   "labels": {
+    "category": "vulnerability",
+    "exploitation": "confirmed_in_wild",
+    "prevalence": "niche",
+    "platform": "web_app",
+    "vendor": "Halo Service Solutions",
+    "product": "HaloPSA"
+   },
+   "cves": [
+    {
+     "id": "CVE-2026-160777",
+     "cvss": 9.3,
+     "severity": "CRITICAL",
+     "products": [
+      "usehalo halopsa"
+     ],
+     "epss": 0.08548,
+     "percentile": 0.95366,
+     "in_kev": true,
+     "kev_due": "2027-01-03",
+     "poc": [
+      {
+       "url": "https://github.com/foxcornlab/halopsa-scanner",
+       "name": "foxcornlab/halopsa-scanner",
+       "stars": 1,
+       "created": "2026-12-30"
+      },
+      {
+       "url": "https://github.com/koalstingkdelaney-gif/ghostcorp-halopsa-mitigation",
+       "name": "koalstingkdelaney-gif/ghostcorp-halopsa-mitigation",
+       "stars": 0,
+       "created": "2026-12-31"
+      }
+     ],
+     "sigmahq_rules": 0
+    }
+   ],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "On 31 December 2026 CISA added CVE-2026-160777, an authentication bypass in Halo Service Solutions HaloPSA, to its Known Exploited Vulnerabilities catalog based on evidence of active exploitation. According to CISA, an unauthenticated attacker can reach trusted ticket-import functionality through the /api/Tickets endpoint and run attacker-controlled SQL operations as the HaloPSA database login. CISA says attackers can use this to create an Administrator API application, reset administrator passwords and delete tickets. The sources do not name affected or fixed versions, and CISA points to vendor mitigation instructions.",
+    "why_it_matters": "HaloPSA is a PSA and service desk platform often used by MSPs and IT teams, so an administrator takeover can expose customer data, credentials stored in tickets, and integrations into other environments. Exploitation is confirmed, public proof-of-concept code exists, the CVSS score is 9.3 and EPSS is 8.5%. The KEV due date for federal agencies is 3 January 2027, which leaves very little time to patch.",
+    "affected_versions": [],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "Apply the Halo Service Solutions fix or mitigation for CVE-2026-160777 on all self-hosted HaloPSA instances immediately, and confirm the patch status of hosted tenants with the vendor.",
+     "Restrict internet access to the HaloPSA web and API interface, for example through VPN or an IP allowlist, until patching is confirmed.",
+     "Review HaloPSA for unexpected API applications with administrator rights, recent administrator password resets and deleted tickets, and remove anything unauthorized.",
+     "Rotate HaloPSA administrator passwords, API application secrets and the database login credentials, and review integration secrets stored in the platform.",
+     "Perform forensic triage for compromise before the patch date, in line with CISA's guidance, including web server logs for unauthenticated requests to /api/Tickets."
+    ],
+    "confidence": "high",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "CISA Adds One Known Exploited Vulnerability to Catalog",
+     "url": "https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog",
+     "source": "CISA Advisories",
+     "kind": "advisory",
+     "published": "2026-12-31T12:00:00Z"
+    },
+    {
+     "title": "CVE-2026-160777: Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160777",
+     "source": "CISA KEV",
+     "kind": "kev",
+     "published": "2026-12-31T00:00:00Z"
+    }
+   ],
+   "detection": {
+    "type": "hunting_only",
+    "sigma": null,
+    "hunting_steps": [
+     "Inventory all HaloPSA instances, self-hosted and hosted, and identify which are reachable from the internet.",
+     "Check vulnerability management data for CVE-2026-160777 exposure on HaloPSA servers.",
+     "Review IIS or reverse proxy logs for requests to /api/Tickets from unfamiliar external IP addresses, especially unauthenticated requests or unusual volumes before the patch date.",
+     "In the HaloPSA admin console and audit logs, look for newly created API applications, administrator password resets and bulk ticket deletions.",
+     "On HaloPSA web and database servers, hunt for the IIS worker process or SQL Server spawning shells or scripting engines, which would indicate follow-on activity.",
+     "If signs of compromise are found, rotate all credentials and API secrets and check connected systems for logins with those credentials."
+    ],
+    "hunting_queries": [
+     {
+      "title": "Devices with CVE-2026-160777 exposure",
+      "kql": "DeviceTvmSoftwareVulnerabilities | where CveId == \"CVE-2026-160777\" | project DeviceName, OSPlatform, SoftwareVendor, SoftwareName, SoftwareVersion, RecommendedSecurityUpdate",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 0,
+        "hits": 0,
+        "tables": [
+         "DeviceTvmSoftwareVulnerabilities"
+        ]
+       }
+      }
+     },
+     {
+      "title": "Hosts running HaloPSA components",
+      "kql": "DeviceProcessEvents | where Timestamp > ago(30d) | where FolderPath has \"Halo\" or ProcessCommandLine has \"HaloPSA\" | summarize FirstSeen = min(Timestamp), LastSeen = max(Timestamp), Paths = make_set(FolderPath, 20) by DeviceId, DeviceName",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 500,
+        "hits": 0,
+        "tables": [
+         "DeviceProcessEvents"
+        ]
+       }
+      }
+     },
+     {
+      "title": "Shells spawned by IIS or SQL Server on possible HaloPSA servers",
+      "kql": "DeviceProcessEvents | where Timestamp > ago(30d) | where InitiatingProcessFileName in~ (\"w3wp.exe\", \"sqlservr.exe\") | where FileName in~ (\"cmd.exe\", \"powershell.exe\", \"pwsh.exe\", \"rundll32.exe\", \"certutil.exe\", \"bitsadmin.exe\", \"mshta.exe\") | project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessCommandLine, FileName, ProcessCommandLine, AccountName",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 500,
+        "hits": 0,
+        "tables": [
+         "DeviceProcessEvents"
+        ]
+       }
+      }
+     }
+    ],
+    "notes": []
+   }
+  },
+  {
+   "id": "story-3",
+   "rank": 3,
+   "score": 61,
+   "factors": {
+    "exploitation": 40,
+    "prevalence": 18,
+    "platform": 0,
+    "new_kev": 0,
+    "epss": 0,
+    "cvss": 0,
+    "sources": 3,
+    "chatter": 0,
+    "in_kev": true,
+    "epss_max": 0.0453,
+    "cvss_max": 0
+   },
+   "title": "VMware vCenter command injection CVE-2026-149566 added to CISA KEV as exploited",
+   "labels": {
+    "category": "vulnerability",
+    "exploitation": "confirmed_in_wild",
+    "prevalence": "widespread",
+    "platform": "other",
+    "vendor": "VMware",
+    "product": "vCenter"
+   },
+   "cves": [
+    {
+     "id": "CVE-2026-149566",
+     "cvss": 7.2,
+     "severity": "HIGH",
+     "products": [
+      "vmware vcenter server",
+      "vmware cloud foundation",
+      "vmware telco cloud infrastructure",
+      "vmware telco cloud platform"
+     ],
+     "epss": 0.04528,
+     "percentile": 0.92083,
+     "in_kev": true,
+     "kev_due": null,
+     "poc": [],
+     "sigmahq_rules": 0
+    }
+   ],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "SecurityWeek reports that CVE-2026-149566, a high-severity authenticated command injection in the vCenter sendmail workflow that allows arbitrary command execution, has been flagged as exploited in the wild. SecurityWeek says it is the third vCenter flaw flagged as exploited in two months. The flaw is listed in CISA's Known Exploited Vulnerabilities catalog and affects vCenter Server, VMware Cloud Foundation, and Telco Cloud Infrastructure and Platform. The sources do not give affected or fixed version numbers, attacker details, or exploitation specifics.",
+    "why_it_matters": "vCenter controls the whole virtualization estate, including Windows servers and domain controllers running as VMs, so command execution on the appliance gives attackers a strong foothold for ransomware or data theft. Exploitation is confirmed and the flaw is in KEV, though no KEV due date is stated. It carries CVSS 7.2 and EPSS 4.5%, and because it requires authentication, stolen or weak vCenter credentials are the likely way in.",
+    "affected_versions": [
+     "VMware vCenter Server (versions not stated)",
+     "VMware Cloud Foundation (versions not stated)",
+     "VMware Telco Cloud Infrastructure (versions not stated)",
+     "VMware Telco Cloud Platform (versions not stated)"
+    ],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "Identify all vCenter Server and Cloud Foundation instances and apply the fixed build from Broadcom's VMware security advisory for CVE-2026-149566 as a priority.",
+     "Restrict vCenter management interfaces to dedicated admin networks and make sure they are not reachable from the internet or general user segments.",
+     "Review vCenter administrative and privileged accounts, remove unneeded ones, enforce MFA through the identity provider, and rotate credentials if compromise is suspected.",
+     "Review vCenter appliance logs and any EDR telemetry for unexpected processes spawned by mail or sendmail components, and for new outbound connections from the appliance.",
+     "Check for signs of follow-on activity such as unexpected VM snapshots, power-offs, or new local accounts on ESXi and vCenter."
+    ],
+    "confidence": "medium",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "Third VMware vCenter Flaw Flagged as Exploited in Two Months",
+     "url": "https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months/",
+     "source": "SecurityWeek",
+     "kind": "news",
+     "published": "2026-12-31T10:30:44Z"
+    }
+   ],
+   "detection": {
+    "type": "hunting_only",
+    "sigma": null,
+    "hunting_steps": [
+     "Inventory vCenter appliances and map them to the CVE using vulnerability management data and asset naming.",
+     "Confirm patch status against the vendor advisory for each appliance, including Cloud Foundation and Telco Cloud deployments.",
+     "Where vCenter appliances are onboarded to EDR, look for shells, scripting interpreters or download tools spawned by sendmail-related processes.",
+     "Review outbound network connections from vCenter appliances to unfamiliar external addresses.",
+     "Audit recent vCenter authentication for unusual source IPs, off-hours admin sign-ins, or newly created privileged accounts."
+    ],
+    "hunting_queries": [
+     {
+      "title": "Devices reported vulnerable to CVE-2026-149566",
+      "kql": "DeviceTvmSoftwareVulnerabilities | where CveId == \"CVE-2026-149566\" | project DeviceName, OSPlatform, SoftwareVendor, SoftwareName, SoftwareVersion, VulnerabilitySeverityLevel",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 0,
+        "hits": 0,
+        "tables": [
+         "DeviceTvmSoftwareVulnerabilities"
+        ]
+       }
+      }
+     },
+     {
+      "title": "Shells or tools spawned by sendmail processes on Linux hosts",
+      "kql": "DeviceProcessEvents | where Timestamp > ago(30d) | where InitiatingProcessFileName has \"sendmail\" | where FileName in~ (\"sh\",\"bash\",\"python\",\"python3\",\"perl\",\"curl\",\"wget\",\"nc\",\"ncat\") | project Timestamp, DeviceName, InitiatingProcessFileName, InitiatingProcessCommandLine, FileName, ProcessCommandLine, AccountName",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 500,
+        "hits": 0,
+        "tables": [
+         "DeviceProcessEvents"
+        ]
+       }
+      }
+     },
+     {
+      "title": "Outbound public connections from likely vCenter appliances",
+      "kql": "DeviceNetworkEvents | where Timestamp > ago(14d) | where DeviceName has_any (\"vcenter\",\"vcsa\") | where RemoteIPType == \"Public\" | summarize Connections = count(), FirstSeen = min(Timestamp), LastSeen = max(Timestamp) by DeviceName, RemoteIP, RemotePort, InitiatingProcessFileName | order by Connections asc",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 300,
+        "hits": 0,
+        "tables": [
+         "DeviceNetworkEvents"
+        ]
+       }
+      }
+     }
+    ],
+    "notes": []
+   }
+  },
+  {
+   "id": "story-4",
+   "rank": 4,
+   "score": 51,
+   "factors": {
+    "exploitation": 40,
+    "prevalence": 8,
+    "platform": 0,
+    "new_kev": 0,
+    "epss": 0,
+    "cvss": 0,
+    "sources": 3,
+    "chatter": 0,
+    "in_kev": false,
+    "epss_max": 0.0,
+    "cvss_max": 0
+   },
+   "title": "Inception extortion gang leaks data of about 8.9 million Vail Resorts guests",
+   "labels": {
+    "category": "breach",
+    "exploitation": "confirmed_in_wild",
+    "prevalence": "unknown",
+    "platform": "other",
+    "vendor": "Vail Resorts",
+    "product": ""
+   },
+   "cves": [],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "BleepingComputer reports that nearly 9 million email addresses taken from Vail Resorts' systems have been leaked after the Inception extortion gang published the stolen data. The report describes the exposed data as personal information of about 8.9 million guests. The sources do not say how the attackers got in, when the intrusion happened, or exactly which data fields beyond email addresses were exposed.",
+    "why_it_matters": "No CVE or specific product is named, so this story gives nothing to patch or detect directly. The main risk to most organizations is secondary: employees who used work email addresses with Vail Resorts could now be targeted by phishing or credential-stuffing campaigns that use the leaked data as a lure.",
+    "affected_versions": [],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "Warn users that phishing lures referencing Vail Resorts, ski passes or the breach itself may follow the leak, and ask them to report suspicious messages.",
+     "If corporate email addresses are likely in the leaked data, check that phishing-resistant MFA is enforced for those accounts and watch for password-spray or credential-stuffing attempts against them.",
+     "Watch for an official Vail Resorts notification that lists the exposed data types, then reassess the risk."
+    ],
+    "confidence": "medium",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "Vail Resorts data breach exposed personal info of 8.9 million guests",
+     "url": "https://www.bleepingcomputer.com/news/security/vail-resorts-data-breach-exposed-personal-info-of-89-million-guests/",
+     "source": "BleepingComputer",
+     "kind": "news",
+     "published": "2026-12-31T15:49:47Z"
+    }
+   ],
+   "detection": {
+    "type": "none",
+    "sigma": null,
+    "hunting_steps": [],
+    "hunting_queries": [],
+    "notes": []
+   }
+  },
+  {
+   "id": "story-5",
+   "rank": 5,
+   "score": 51,
+   "factors": {
+    "exploitation": 40,
+    "prevalence": 8,
+    "platform": 0,
+    "new_kev": 0,
+    "epss": 0,
+    "cvss": 0,
+    "sources": 3,
+    "chatter": 0,
+    "in_kev": false,
+    "epss_max": 0.0,
+    "cvss_max": 0
+   },
+   "title": "Brunello Cucinelli confirms data theft after receiving ransom demand",
+   "labels": {
+    "category": "breach",
+    "exploitation": "confirmed_in_wild",
+    "prevalence": "unknown",
+    "platform": "other",
+    "vendor": "Brunello Cucinelli",
+    "product": ""
+   },
+   "cves": [],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "Italian luxury brand Brunello Cucinelli has confirmed that data was stolen from it and that it received a ransom demand on 30 December 2026, according to The Record. The company says it is investigating whether this incident is connected to a breach disclosed earlier in December, when a ransomware group claimed to have taken data from four major Italian luxury brands. The sources do not name the group, the initial access method, the systems affected or the type of data stolen.",
+    "why_it_matters": "No vulnerability, product or technique has been disclosed, so there is nothing specific to patch or detect in Windows, M365 or edge environments. The story is mainly relevant to organizations in retail and luxury goods, and to those that share data with or supply Brunello Cucinelli, which may face follow-on phishing or extortion that uses the stolen data.",
+    "affected_versions": [],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "If your organization has a business relationship with Brunello Cucinelli, ask which of your data may have been exposed and warn staff about phishing or fraud that uses it.",
+     "Organizations in the luxury and retail sector should check how recently they reviewed their defenses against data theft and extortion, including exfiltration monitoring and MFA on remote access.",
+     "Watch for follow-up reporting that names the ransomware group or its access method, and apply any indicators or TTPs that are published."
+    ],
+    "confidence": "medium",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "Italian luxury brand Brunello Cucinelli confirms data theft, ransom demand",
+     "url": "https://therecord.media/brunello-cucinelli-confirms-data-breach-ransom",
+     "source": "The Record",
+     "kind": "news",
+     "published": "2026-12-31T14:37:00Z"
+    }
+   ],
+   "detection": {
+    "type": "none",
+    "sigma": null,
+    "hunting_steps": [],
+    "hunting_queries": [],
+    "notes": []
+   }
+  },
+  {
+   "id": "story-6",
+   "rank": 6,
+   "score": 51,
+   "factors": {
+    "exploitation": 40,
+    "prevalence": 8,
+    "platform": 0,
+    "new_kev": 0,
+    "epss": 0,
+    "cvss": 0,
+    "sources": 3,
+    "chatter": 0,
+    "in_kev": false,
+    "epss_max": 0.0,
+    "cvss_max": 0
+   },
+   "title": "Spanish national soccer federation discloses cyberattack on player registration platform",
+   "labels": {
+    "category": "breach",
+    "exploitation": "confirmed_in_wild",
+    "prevalence": "unknown",
+    "platform": "other",
+    "vendor": "Spanish national soccer federation",
+    "product": ""
+   },
+   "cves": [],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "According to The Record, Spain's national soccer federation disclosed a cyberattack affecting the digital platform it uses to register players and issue licenses, ahead of the winter transfer window. The report does not name the attacker, the intrusion method, any exploited vulnerability, or whether personal data was taken.",
+    "why_it_matters": "The sources give no technical details, products or indicators, so there is nothing specific for most Windows, M365 or edge-device defenders to check. The incident mainly matters to organizations that share data with or integrate with the federation's registration platform, which may face phishing or credential reuse risks if data was exposed.",
+    "affected_versions": [],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "If your organization uses or integrates with the federation's player registration and licensing platform, contact the federation for incident details and guidance.",
+     "Rotate any credentials or API keys used with that platform and make sure they are not reused elsewhere.",
+     "Warn staff who deal with the federation to expect phishing that references player registration, licensing or the transfer window."
+    ],
+    "confidence": "low",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "Spanish soccer federation hit by cyberattack ahead of winter transfer window",
+     "url": "https://therecord.media/spain-football-rfef-cyberattack",
+     "source": "The Record",
+     "kind": "news",
+     "published": "2026-12-31T13:15:00Z"
+    }
+   ],
+   "detection": {
+    "type": "none",
+    "sigma": null,
+    "hunting_steps": [],
+    "hunting_queries": [],
+    "notes": []
+   }
+  },
+  {
+   "id": "story-7",
+   "rank": 7,
+   "score": 51,
+   "factors": {
+    "exploitation": 40,
+    "prevalence": 8,
+    "platform": 0,
+    "new_kev": 0,
+    "epss": 0,
+    "cvss": 0,
+    "sources": 3,
+    "chatter": 0,
+    "in_kev": false,
+    "epss_max": 0.0,
+    "cvss_max": 0
+   },
+   "title": "France takes tax site offline and pauses driver's license applications after cyber intrusion",
+   "labels": {
+    "category": "campaign",
+    "exploitation": "confirmed_in_wild",
+    "prevalence": "unknown",
+    "platform": "other",
+    "vendor": "",
+    "product": ""
+   },
+   "cves": [],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "According to The Record, the French government took its tax website offline and suspended driver's license applications after a cyber intrusion. Prime Minister Sébastien Lecornu warned that an unprecedented wave of cyberattacks is disrupting public services. The sources do not name the attackers, the initial access method, the systems or vendors involved, or whether any data was stolen.",
+    "why_it_matters": "The intrusion is confirmed, but no technical details, CVEs, or indicators have been published, so defenders cannot yet tie it to specific products in their own environments. Organizations that depend on or connect to French government online services may see disruption, and phishing that uses the outage as a lure is a plausible follow-on risk.",
+    "affected_versions": [],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "Watch for official French government or ANSSI advisories that give technical details or indicators, and hunt on them once released.",
+     "Warn users about phishing that impersonates French tax or licensing services during the outage.",
+     "Check business processes that rely on French government online services and prepare contingencies for continued downtime."
+    ],
+    "confidence": "low",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "France pulls the plug on state websites amid ‘unprecedented’ hacks",
+     "url": "https://therecord.media/france-cyberattacks-website-offline",
+     "source": "The Record",
+     "kind": "news",
+     "published": "2026-12-31T14:15:00Z"
+    }
+   ],
+   "detection": {
+    "type": "none",
+    "sigma": null,
+    "hunting_steps": [],
+    "hunting_queries": [],
+    "notes": []
+   }
+  },
+  {
+   "id": "story-8",
+   "rank": 8,
+   "score": 47,
+   "factors": {
+    "exploitation": 18,
+    "prevalence": 4,
+    "platform": 20,
+    "new_kev": 0,
+    "epss": 0,
+    "cvss": 5,
+    "sources": 0,
+    "chatter": 0,
+    "in_kev": false,
+    "epss_max": 0.0289,
+    "cvss_max": 9.3
+   },
+   "title": "Critical command injection in Linksys RE6700 range extender ping function, exploit reportedly public",
+   "labels": {
+    "category": "vulnerability",
+    "exploitation": "public_poc",
+    "prevalence": "niche",
+    "platform": "edge_device",
+    "vendor": "Linksys",
+    "product": "RE6700"
+   },
+   "cves": [
+    {
+     "id": "CVE-2026-162960",
+     "cvss": 9.3,
+     "severity": "CRITICAL",
+     "products": [],
+     "epss": 0.02892,
+     "percentile": 0.87767,
+     "in_kev": false,
+     "kev_due": null,
+     "poc": [],
+     "sigmahq_rules": 0
+    }
+   ],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "NVD lists CVE-2026-162960 (CVSS 9.3) as an OS command injection in Linksys RE6700 firmware 1.2.07.001. The flaw sits in the systemCommand/pingstart function of the mod_form.so library, where the command, ping_times and ping_size parameters are not properly sanitized, and it can be exploited remotely. NVD says an exploit has been publicly disclosed, but public proof-of-concept code could not be confirmed, so the sources are inconsistent on this point. No vendor advisory or fixed firmware version is cited.",
+    "why_it_matters": "The RE6700 is a consumer Wi-Fi range extender. It matters mainly where it has turned up in branch offices, small sites or home-office networks that connect to corporate resources. A compromised extender gives an attacker a foothold inside the network segment and lets them intercept or redirect traffic. The flaw is not in CISA KEV and EPSS is 2.9%, but remote reach, a critical score and a reportedly disclosed exploit justify finding and removing these devices quickly.",
+    "affected_versions": [
+     "Linksys RE6700 1.2.07.001"
+    ],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "Inventory Linksys RE6700 extenders on corporate, branch and managed remote-worker networks and remove or isolate them from segments carrying corporate traffic.",
+     "Ensure the extender's web management interface is not reachable from the internet or from untrusted network segments.",
+     "Check Linksys for a firmware update beyond 1.2.07.001 and apply it if one is published; treat the device as end of support if none is available.",
+     "Replace unmanaged consumer extenders with managed enterprise access points where corporate devices depend on them.",
+     "Change the admin credentials and Wi-Fi keys on any RE6700 that may have been exposed."
+    ],
+    "confidence": "medium",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "CVE-2026-162960 (CRITICAL 9.3)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162960",
+     "source": "NVD",
+     "kind": "nvd",
+     "published": "2026-12-31T23:18:16.320Z"
+    }
+   ],
+   "detection": {
+    "type": "hunting_only",
+    "sigma": null,
+    "hunting_steps": [
+     "Use Defender for Endpoint device discovery to list network devices reporting Linksys as the vendor or RE6700 as the model.",
+     "Check network asset inventories and DHCP leases for Linksys extenders on office and branch networks.",
+     "For any extender you find, confirm the firmware version in its management interface and check whether the admin interface is exposed beyond the local segment.",
+     "Review firewall and proxy logs for unexpected outbound connections from extender IP addresses, which could point to a compromised device."
+    ],
+    "hunting_queries": [
+     {
+      "title": "Discovered Linksys RE6700 devices via Defender device discovery",
+      "kql": "DeviceInfo | where Timestamp > ago(30d) | where Vendor has \"Linksys\" or Model has \"RE6700\" | summarize arg_max(Timestamp, *) by DeviceId | project Timestamp, DeviceId, DeviceName, DeviceType, DeviceCategory, Vendor, Model, OSVersion",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 60,
+        "hits": 0,
+        "tables": [
+         "DeviceInfo"
+        ]
+       }
+      }
+     }
+    ],
+    "notes": []
+   }
+  },
+  {
+   "id": "story-9",
+   "rank": 9,
+   "score": 42,
+   "factors": {
+    "exploitation": 18,
+    "prevalence": 4,
+    "platform": 20,
+    "new_kev": 0,
+    "epss": 0,
+    "cvss": 0,
+    "sources": 0,
+    "chatter": 0,
+    "in_kev": false,
+    "epss_max": 0.0075,
+    "cvss_max": 8.6
+   },
+   "title": "Three stack buffer overflows in Tenda AC15 firmware 15.03.05.19 published with reported public exploits",
+   "labels": {
+    "category": "vulnerability",
+    "exploitation": "public_poc",
+    "prevalence": "niche",
+    "platform": "edge_device",
+    "vendor": "Tenda",
+    "product": "AC15"
+   },
+   "cves": [
+    {
+     "id": "CVE-2026-162950",
+     "cvss": 8.6,
+     "severity": "HIGH",
+     "products": [],
+     "epss": 0.00603,
+     "percentile": 0.50285,
+     "in_kev": false,
+     "kev_due": null,
+     "poc": [],
+     "sigmahq_rules": 0
+    },
+    {
+     "id": "CVE-2026-162937",
+     "cvss": 7.7,
+     "severity": "HIGH",
+     "products": [],
+     "epss": 0.00752,
+     "percentile": 0.56838,
+     "in_kev": false,
+     "kev_due": null,
+     "poc": [],
+     "sigmahq_rules": 0
+    },
+    {
+     "id": "CVE-2026-162938",
+     "cvss": 7.7,
+     "severity": "HIGH",
+     "products": [],
+     "epss": 0.0066,
+     "percentile": 0.53148,
+     "in_kev": false,
+     "kev_due": null,
+     "poc": [],
+     "sigmahq_rules": 0
+    }
+   ],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "NVD published three high-severity buffer overflow vulnerabilities in Tenda AC15 routers running firmware 15.03.05.19 on 31 December 2026. CVE-2026-162950 (CVSS 8.6) affects the wireless repeater handler behind the WifiExtraSet web endpoint. CVE-2026-162937 and CVE-2026-162938 (both CVSS 7.7) are stack-based overflows in the router's httpd component, one in the DDNS settings handler and one in the port status handler. NVD says all three can be triggered remotely and that exploits have been made public, but separate proof-of-concept tracking did not confirm public exploit code, and the sources give no vendor advisory or fix.",
+    "why_it_matters": "The AC15 is a consumer and small-office router, so it is most likely to show up in branch offices, home-worker networks or shadow IT rather than managed corporate edges. None of the three flaws is in CISA KEV, and EPSS is low (0.6% to 0.75%). If NVD is right that exploits are public, any AC15 with its web management interface reachable from untrusted networks could be taken over and used to pivot into the network or to intercept traffic.",
+    "affected_versions": [
+     "Tenda AC15 firmware 15.03.05.19"
+    ],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "Inventory Tenda AC15 routers in offices, branches and remote-worker setups, and confirm which firmware version each one runs.",
+     "Make sure the router web management interface is not reachable from the internet or from untrusted network segments. Disable remote management where it is enabled.",
+     "Check Tenda for a firmware update that fixes these CVEs and apply it when one is available. The sources do not name a fixed version.",
+     "Replace unmanaged consumer routers on corporate segments with managed, supported edge devices.",
+     "Watch for anomalies behind any exposed AC15, such as unexpected reboots, DNS or DDNS setting changes, or unknown outbound traffic."
+    ],
+    "confidence": "medium",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "CVE-2026-162937 (HIGH 7.7)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162937",
+     "source": "NVD",
+     "kind": "nvd",
+     "published": "2026-12-31T17:18:06.900Z"
+    },
+    {
+     "title": "CVE-2026-162938 (HIGH 7.7)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162938",
+     "source": "NVD",
+     "kind": "nvd",
+     "published": "2026-12-31T18:19:39.393Z"
+    },
+    {
+     "title": "CVE-2026-162950 (HIGH 8.6)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162950",
+     "source": "NVD",
+     "kind": "nvd",
+     "published": "2026-12-31T21:18:02.043Z"
+    }
+   ],
+   "detection": {
+    "type": "hunting_only",
+    "sigma": null,
+    "hunting_steps": [
+     "Use Defender device discovery data to find network devices that report Tenda as the vendor or AC15 as the model.",
+     "Identify managed endpoints whose default gateway or frequently contacted local HTTP management host is a Tenda device. This points to networks, such as home workers, that rely on these routers.",
+     "For any AC15 found, confirm the firmware version and whether its management interface is exposed externally, and scan from outside if possible.",
+     "Review perimeter firewall or proxy logs for inbound HTTP requests to goform paths on router IPs you own, especially with unusually long parameters.",
+     "Isolate or replace affected devices that cannot be updated."
+    ],
+    "hunting_queries": [
+     {
+      "title": "Discovered Tenda network devices in Defender device inventory",
+      "kql": "DeviceInfo | where Timestamp > ago(30d) | where Vendor has \"Tenda\" or Model has \"AC15\" | summarize arg_max(Timestamp, *) by DeviceId | project Timestamp, DeviceId, DeviceName, DeviceType, Vendor, Model, OSVersion, OnboardingStatus",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 60,
+        "hits": 0,
+        "tables": [
+         "DeviceInfo"
+        ]
+       }
+      }
+     },
+     {
+      "title": "Endpoints connecting to HTTP management on discovered Tenda devices",
+      "kql": "let tendaIps = DeviceNetworkInfo | where Timestamp > ago(30d) | join kind=inner (DeviceInfo | where Timestamp > ago(30d) | where Vendor has \"Tenda\" | distinct DeviceId) on DeviceId | mv-expand ip = todynamic(IPAddresses) | extend TendaIp = tostring(ip.IPAddress) | where isnotempty(TendaIp) | distinct TendaIp; DeviceNetworkEvents | where Timestamp > ago(30d) | where RemotePort in (80, 443, 8080) | where RemoteIP in (tendaIps) | summarize Connections = count(), FirstSeen = min(Timestamp), LastSeen = max(Timestamp) by DeviceName, RemoteIP, RemotePort",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 370,
+        "hits": 0,
+        "tables": [
+         "DeviceNetworkEvents",
+         "DeviceInfo",
+         "DeviceNetworkInfo"
+        ]
+       }
+      }
+     }
+    ],
+    "notes": []
+   }
+  },
+  {
+   "id": "story-10",
+   "rank": 10,
+   "score": 42,
+   "factors": {
+    "exploitation": 18,
+    "prevalence": 4,
+    "platform": 20,
+    "new_kev": 0,
+    "epss": 0,
+    "cvss": 0,
+    "sources": 0,
+    "chatter": 0,
+    "in_kev": false,
+    "epss_max": 0.0296,
+    "cvss_max": 8.5
+   },
+   "title": "D-Link DIR-868L routers hit by HNAP1 command injection and authentication bypass flaws",
+   "labels": {
+    "category": "vulnerability",
+    "exploitation": "public_poc",
+    "prevalence": "niche",
+    "platform": "edge_device",
+    "vendor": "D-Link",
+    "product": "DIR-868L"
+   },
+   "cves": [
+    {
+     "id": "CVE-2026-162952",
+     "cvss": 8.5,
+     "severity": "HIGH",
+     "products": [],
+     "epss": 0.02957,
+     "percentile": 0.88036,
+     "in_kev": false,
+     "kev_due": null,
+     "poc": [],
+     "sigmahq_rules": 0
+    },
+    {
+     "id": "CVE-2026-162945",
+     "cvss": 5.5,
+     "severity": "MEDIUM",
+     "products": [],
+     "epss": 0.00741,
+     "percentile": 0.56475,
+     "in_kev": false,
+     "kev_due": null,
+     "poc": [],
+     "sigmahq_rules": 0
+    }
+   ],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "NVD published two D-Link DIR-868L flaws on 31 December 2026, both in the router's HNAP1 SOAP interface. CVE-2026-162952 (CVSS 8.5) is an OS command injection in the SetSysEmailSettings function, reachable through the SMTPServerAddress argument, and affects firmware 2.03b01 and 2.05WWB02. CVE-2026-162945 (CVSS 5.5) is an authentication bypass by capture-replay in the HNAP1 SOAP handler of firmware 2.05WWB02. NVD says exploit details for both are public, although the enrichment data does not confirm that public proof-of-concept code exists, and no fixed firmware is named.",
+    "why_it_matters": "The DIR-868L is a consumer or small-office router, so it matters mostly where such devices sit at branch sites or home offices used for remote work. Together, the replayed authentication and command injection could give an attacker control of the device and a foothold on the network behind it. Neither CVE is in CISA KEV, and EPSS is low (about 3.0% and 0.7%), but public exploit details raise the risk for any device whose management interface can be reached.",
+    "affected_versions": [
+     "D-Link DIR-868L 2.03b01 (CVE-2026-162952)",
+     "D-Link DIR-868L 2.05WWB02 (CVE-2026-162952, CVE-2026-162945)"
+    ],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "Find every DIR-868L on corporate networks and on home-office setups that reach corporate resources, and confirm the firmware version.",
+     "Block access to the router's management and HNAP1 interfaces from the internet and from untrusted network segments.",
+     "Check with D-Link for fixed firmware or support status. If no fix exists, replace the device with a supported model.",
+     "Change administrative credentials on affected routers and review them for unexpected email or SMTP settings and other configuration changes.",
+     "Keep traffic from unmanaged routers apart from sensitive assets, and require VPN with device checks for remote workers."
+    ],
+    "confidence": "medium",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "CVE-2026-162945 (MEDIUM 5.5)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162945",
+     "source": "NVD",
+     "kind": "nvd",
+     "published": "2026-12-31T20:19:13.497Z"
+    },
+    {
+     "title": "CVE-2026-162952 (HIGH 8.5)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162952",
+     "source": "NVD",
+     "kind": "nvd",
+     "published": "2026-12-31T21:18:02.707Z"
+    }
+   ],
+   "detection": {
+    "type": "hunting_only",
+    "sigma": null,
+    "hunting_steps": [
+     "Use Defender for Endpoint device discovery to list network devices whose vendor is D-Link or whose model matches DIR-868L.",
+     "Check whether Defender vulnerability management reports either CVE on any discovered device.",
+     "For each device found, confirm its firmware version and whether HNAP1 or web management can be reached from outside or from user segments.",
+     "Where router logs are collected, review them for HNAP1 requests from unexpected sources and for changes to the email or SMTP settings.",
+     "Look at endpoints behind affected routers for unusual outbound connections or changed DNS settings that could point to router tampering."
+    ],
+    "hunting_queries": [
+     {
+      "title": "Discovered D-Link network devices, including DIR-868L",
+      "kql": "DeviceInfo | where Timestamp > ago(30d) | where Vendor has \"D-Link\" or Model has \"868\" | summarize arg_max(Timestamp, *) by DeviceId | project Timestamp, DeviceId, DeviceName, DeviceType, Vendor, Model, OSVersion, PublicIP",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 60,
+        "hits": 0,
+        "tables": [
+         "DeviceInfo"
+        ]
+       }
+      }
+     },
+     {
+      "title": "Devices reported vulnerable to the DIR-868L CVEs",
+      "kql": "DeviceTvmSoftwareVulnerabilities | where CveId in (\"CVE-2026-162952\", \"CVE-2026-162945\") | project DeviceId, DeviceName, SoftwareVendor, SoftwareName, SoftwareVersion, CveId, VulnerabilitySeverityLevel",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 0,
+        "hits": 0,
+        "tables": [
+         "DeviceTvmSoftwareVulnerabilities"
+        ]
+       }
+      }
+     }
+    ],
+    "notes": []
+   }
+  }
+ ],
+ "more_stories": [
+  {
+   "title": "InHand Networks IR302 router command injection in tcpdump.cgi with public exploit",
+   "score": 42,
+   "cves": [
+    "CVE-2026-162750"
+   ],
+   "sources": [
+    {
+     "title": "CVE-2026-162750 (HIGH 8.6)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162750",
+     "source": "NVD"
+    }
+   ]
+  },
+  {
+   "title": "At least 18 European banks restrict online services amid rising cyberattacks",
+   "score": 39,
+   "cves": [],
+   "sources": [
+    {
+     "title": "European banks shut off online services as cyberattacks surge",
+     "url": "https://therecord.media/european-banks-shut-online-services-amid-ai-fears",
+     "source": "The Record"
+    }
+   ]
+  },
+  {
+   "title": "Virginia governor declares state of emergency over escalating cyberattacks on state agencies",
+   "score": 39,
+   "cves": [],
+   "sources": [
+    {
+     "title": "Virginia declares state of emergency over escalating AI cyberattacks",
+     "url": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/",
+     "source": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "Anthropic confirms it was targeted in failed cyberattacks around Google Gemini code theft",
+   "score": 39,
+   "cves": [],
+   "sources": [
+    {
+     "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
+     "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
+     "source": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "ICP DAS UA-2200 and UA-5200 OS command injection flaws with public exploits",
+   "score": 27,
+   "cves": [
+    "CVE-2026-162739",
+    "CVE-2026-162740"
+   ],
+   "sources": [
+    {
+     "title": "CVE-2026-162739 (CRITICAL 9.3)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162739",
+     "source": "NVD"
+    },
+    {
+     "title": "CVE-2026-162740 (CRITICAL 9.3)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-162740",
+     "source": "NVD"
+    }
+   ]
+  },
+  {
+   "title": "LabyMod 4 client on Windows allows code execution via crafted OPEN_BROWSER URL",
+   "score": 24,
+   "cves": [
+    "CVE-2026-163700"
+   ],
+   "sources": [
+    {
+     "title": "CVE-2026-163700 (HIGH 8.6)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163700",
+     "source": "NVD"
+    }
+   ]
+  },
+  {
+   "title": "Stormkit missing authentication flaws allow takeover of GitHub credentials and deployments",
+   "score": 17,
+   "cves": [
+    "CVE-2026-163473",
+    "CVE-2026-163474"
+   ],
+   "sources": [
+    {
+     "title": "CVE-2026-163473 (CRITICAL 9.3)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163473",
+     "source": "NVD"
+    },
+    {
+     "title": "CVE-2026-163474 (CRITICAL 9.3)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163474",
+     "source": "NVD"
+    }
+   ]
+  },
+  {
+   "title": "New Vim flaw allows command execution on Linux and macOS when opening crafted files",
+   "score": 15,
+   "cves": [],
+   "sources": [
+    {
+     "title": "New Vim flaw allows Linux, macOS command execution when opening files",
+     "url": "https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/",
+     "source": "BleepingComputer"
+    }
+   ]
+  },
+  {
+   "title": "Unit 42 research on EtherHiding blockchain smart contract command-and-control campaigns",
+   "score": 11,
+   "cves": [],
+   "sources": [
+    {
+     "title": "Smart Contracts, Smarter Malware: Unmasking On-Chain Command-and-Control Campaigns",
+     "url": "https://unit42.paloaltonetworks.com/etherhiding-blockchain-c2-threat-hunting/",
+     "source": "Unit 42"
+    }
+   ]
+  },
+  {
+   "title": "Guaardvark missing authentication flaws allow unauthenticated remote code execution",
+   "score": 9,
+   "cves": [
+    "CVE-2026-163464",
+    "CVE-2026-163465"
+   ],
+   "sources": [
+    {
+     "title": "CVE-2026-163464 (CRITICAL 9.3)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163464",
+     "source": "NVD"
+    },
+    {
+     "title": "CVE-2026-163465 (CRITICAL 9.3)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163465",
+     "source": "NVD"
+    }
+   ]
+  },
+  {
+   "title": "Dolibarr ERP CRM authentication bypass via empty password accepted by LDAP check",
+   "score": 9,
+   "cves": [
+    "CVE-2026-163740"
+   ],
+   "sources": [
+    {
+     "title": "CVE-2026-163740 (CRITICAL 9.3)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163740",
+     "source": "NVD"
+    }
+   ]
+  },
+  {
+   "title": "MONAI Label flaws expose unauthenticated access and dataset download",
+   "score": 9,
+   "cves": [
+    "CVE-2026-163527",
+    "CVE-2026-163532"
+   ],
+   "sources": [
+    {
+     "title": "CVE-2026-163527 (CRITICAL 9.3)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163527",
+     "source": "NVD"
+    },
+    {
+     "title": "CVE-2026-163532 (HIGH 8.7)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163532",
+     "source": "NVD"
+    }
+   ]
+  },
+  {
+   "title": "ComfyUI-Login middleware bypass exposes user data files to unauthenticated attackers",
+   "score": 9,
+   "cves": [
+    "CVE-2026-163495"
+   ],
+   "sources": [
+    {
+     "title": "CVE-2026-163495 (CRITICAL 9.3)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163495",
+     "source": "NVD"
+    }
+   ]
+  },
+  {
+   "title": "WGDashboard brute-force of reset tokens allows account takeover and WireGuard key read",
+   "score": 9,
+   "cves": [
+    "CVE-2026-163768"
+   ],
+   "sources": [
+    {
+     "title": "CVE-2026-163768 (CRITICAL 9.3)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163768",
+     "source": "NVD"
+    }
+   ]
+  },
+  {
+   "title": "AgentBox argument injection in git relay allows host command execution",
+   "score": 9,
+   "cves": [
+    "CVE-2026-163684"
+   ],
+   "sources": [
+    {
+     "title": "CVE-2026-163684 (CRITICAL 9.3)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163684",
+     "source": "NVD"
+    }
+   ]
+  }
+ ],
+ "kev_new": [
+  {
+   "cve": "CVE-2026-160777",
+   "vendor": "Halo Service Solutions",
+   "product": "HaloPSA",
+   "name": "Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability",
+   "date_added": "2026-12-31",
+   "due_date": "2027-01-03",
+   "ransomware": "Unknown",
+   "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-160777"
+  }
+ ],
+ "early_signals": [],
+ "explainer": {
+  "concept": "OS command injection: when a web form hands your input to a shell",
+  "dek": "OS command injection is a class of vulnerability in which an application builds an operating system command from user-supplied input without safely separating data from code, so an attacker can make the underlying system run commands of their choosing.",
+  "why_today": "Today's exploited vCenter flaw and the Linksys and D-Link router flaws are all OS command injection bugs, in a vCenter email workflow, a router ping tool and a router email settings handler. Knowing how this bug class works explains why it keeps appearing in appliances and how to spot it being exploited.",
+  "related_story_ids": [
+   "story-3",
+   "story-8",
+   "story-10"
+  ],
+  "parts": [
+   {
+    "heading": "How the bug works",
+    "paragraphs": [
+     "Many appliances and management servers implement features by calling existing operating system utilities instead of reimplementing them. A diagnostics page runs the system ping tool, and an email settings page calls a mail utility to send a test message. The vulnerable pattern is building a single command string that includes a value the user typed, such as a host name, packet count or SMTP server address, and passing that string to a shell for execution.",
+     "A shell does more than run one program. It interprets special characters that chain commands, substitute the output of one command into another, or redirect input and output. If the application does not strictly validate the value, or avoid the shell altogether, an attacker can supply input the shell reads as an additional command. That command then runs with the privileges of the web or management service, which on embedded devices and appliances is often root. MITRE tracks this class as CWE-78."
+    ]
+   },
+   {
+    "heading": "Why appliances and routers are prone to it",
+    "paragraphs": [
+     "Consumer routers, range extenders and many virtual appliances run stripped-down Linux, and their web interfaces often wrap shell utilities for diagnostics, network configuration and notifications. Parameters like the ping count and packet size in today's Linksys flaw, or the SMTP server field in the D-Link flaw, are typical: they look harmless, so developers often skip strict validation. The same pattern appears in enterprise products, as the vCenter sendmail flaw shows.",
+     "Whether authentication is needed matters for triage but does not make a flaw safe. An unauthenticated injection on an internet-exposed interface is immediately exploitable. An authenticated one, like the vCenter flaw, can still be chained with stolen, default or phished credentials, or with a separate authentication bypass such as the capture-replay flaw reported alongside the D-Link injection. On a management server, an authenticated injection turns a compromised admin or operator account into code execution on the platform itself."
+    ]
+   },
+   {
+    "heading": "What exploitation looks like in telemetry",
+    "paragraphs": [
+     "The clearest sign is process lineage: a web server, application server or management daemon starting a shell, and that shell then running tools the feature has no reason to use, such as downloaders, network utilities, scripting interpreters or account and cron modification commands. On hosts where Microsoft Defender for Endpoint runs, including supported Linux servers, DeviceProcessEvents can show a web service process as the parent of a shell, followed by outbound connections in DeviceNetworkEvents.",
+     "Vendor appliances such as vCenter usually cannot run a third-party EDR agent, and routers never can. For these, the evidence is appliance logs forwarded by syslog to Microsoft Sentinel, web access logs showing unusual values in diagnostic or settings parameters, and network telemetry showing the device making outbound connections it does not normally make, or new listening services. Treat a management appliance suddenly initiating downloads from the internet as an incident until proven otherwise."
+    ]
+   },
+   {
+    "heading": "How to prevent and contain it",
+    "paragraphs": [
+     "The proper fix is in the code: call programs directly with arguments passed as a list instead of through a shell, and validate input against a strict allow list, for example digits only for a packet count. Defenders cannot change vendor code, so the practical controls are patching when fixes ship, reducing who can reach the vulnerable interface, and limiting what a compromised device can do afterwards.",
+     "For end-of-life consumer devices that never get a fix, replacement is the only real remedy. Management interfaces for routers, extenders and virtualization platforms should not be reachable from the internet or from general user networks, and the appliances themselves should have tightly restricted outbound access so an injected command cannot easily fetch tools or call home."
+    ]
+   }
+  ],
+  "takeaways": [
+   "Apply the vCenter fix tracked in today's KEV entry, and until then restrict vCenter management access to a dedicated admin network and review recent vCenter logins for unfamiliar accounts or source addresses.",
+   "Confirm that no router, range extender or appliance web interface in your estate, including branch offices and home-worker equipment you manage, is reachable from the internet, and replace end-of-life Linksys, Tenda and D-Link models that will not receive fixes.",
+   "Forward vCenter and other appliance logs to Microsoft Sentinel and alert on the appliance making new outbound connections to the internet, since EDR usually cannot run there.",
+   "On Linux servers covered by Defender for Endpoint, hunt in DeviceProcessEvents for web or application server processes spawning shells that then launch download, networking or scripting tools.",
+   "Apply egress filtering to management appliances and network devices so they can reach only update servers and required services, which limits what an injected command can do."
+  ],
+  "unsupported_cves": [],
+  "model": "claude-opus-5-5"
+ },
+ "good_news": [
+  {
+   "headline": "US agencies name cryptographic algorithms to prioritize for replacement",
+   "summary": "SecurityWeek reports that US government agencies have identified cryptographic algorithms at risk from AI-assisted discoveries. According to the report, DSA, old Diffie-Hellman groups and pairing-based cryptography need immediate attention, with P-256 and Ed25519 named as the next priorities. This gives organizations a concrete order for cryptographic inventory and migration work.",
+   "kind": "policy",
+   "sources": [
+    {
+     "title": "US Government Names Crypto Algorithms at Risk From AI Discoveries",
+     "url": "https://www.securityweek.com/us-government-names-crypto-algorithms-at-risk-from-ai-discoveries/",
+     "source": "SecurityWeek",
+     "published": "2026-12-31T08:33:19Z"
+    }
+   ],
+   "unsupported_cves": [],
+   "model": "claude-opus-5-5"
+  }
+ ],
+ "explainer_status": "ok",
+ "sources_status": {
+  "CISA KEV": "ok 1",
+  "NVD": "ok 94",
+  "BleepingComputer": "ok 5",
+  "The Record": "ok 4",
+  "The DFIR Report": "ok 0",
+  "Cisco Talos": "ok 0",
+  "Unit 42": "ok 1",
+  "Microsoft Security Blog": "ok 1",
+  "SANS ISC": "ok 1",
+  "Huntress": "ok 0",
+  "watchTowr Labs": "ok 0",
+  "Rapid7": "ok 0",
+  "SecurityWeek": "ok 4",
+  "Krebs on Security": "ok 0",
+  "CISA Advisories": "ok 1",
+  "MSRC Security Update Guide": "ok 0",
+  "Bluesky": "ok 0",
+  "Mastodon": "ok 17",
+  "r/netsec": "error FetchError: 404 https://www.reddit.com/r/netsec/new/.rss",
+  "Hacker News": "ok 2",
+  "SigmaHQ new rules": "ok 0",
+  "EPSS": "ok 112"
+ },
+ "stats": {
+  "items": {
+   "news": 16,
+   "advisory": 1,
+   "kev": 1,
+   "nvd": 94,
+   "social": 19,
+   "sigma": 0
+  },
+  "stories_found": 26,
+  "kql_parser": "available",
+  "receipts": {
+   "status": "ran",
+   "engine": "Kusto emulator 1.0.9810.23682",
+   "baseline_events": 1338,
+   "baseline_seed": 20261110
+  }
+ }
+}
