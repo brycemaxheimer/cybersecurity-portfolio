@@ -1,0 +1,619 @@
+{
+ "schema": 1,
+ "date": "2027-01-02",
+ "generated_at": "2027-01-02T16:55:02Z",
+ "generator": "intel-brief 0.1.0",
+ "models": {
+  "triage": "claude-haiku-5-5",
+  "writeup": "claude-opus-5-5",
+  "triage_method": "model"
+ },
+ "window": {
+  "since": "2027-01-01T05:00:00+00:00",
+  "until": "2027-01-02T05:00:00+00:00"
+ },
+ "stories": [
+  {
+   "id": "story-1",
+   "rank": 1,
+   "score": 56,
+   "factors": {
+    "exploitation": 28,
+    "prevalence": 25,
+    "platform": 0,
+    "new_kev": 0,
+    "epss": 0,
+    "cvss": 0,
+    "sources": 3,
+    "chatter": 0,
+    "in_kev": false,
+    "epss_max": 0.0,
+    "cvss_max": 0
+   },
+   "title": "New 'd0wnp0ur' iOS exploit kit on hacked websites targets iPhones to steal session cookies",
+   "labels": {
+    "category": "malware",
+    "exploitation": "reported",
+    "prevalence": "ubiquitous",
+    "platform": "mobile",
+    "vendor": "",
+    "product": "iOS"
+   },
+   "cves": [],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "BleepingComputer reports that a new iOS exploit kit called d0wnp0ur is being served from compromised websites to target vulnerable iPhones. According to the report, the goal is to steal session cookies and take over victims' online accounts. The available reporting gives no CVE identifiers, vulnerable build numbers, patch details or indicators of compromise, and no vendor advisory from Apple is included.",
+    "why_it_matters": "Stolen session cookies can bypass passwords and MFA, so an iPhone compromised by a drive-by visit could lead to hijacked Microsoft 365 or other SaaS sessions that defenders see only as unusual cloud activity. Exploitation is reported as active, but without CVE or version details the main defensive levers are keeping managed iPhones current and watching for session replay in identity and cloud telemetry.",
+    "affected_versions": [
+     "iOS 27 (per BleepingComputer; specific vulnerable builds not stated)"
+    ],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "Enforce the latest available iOS update on managed iPhones through MDM and block or restrict noncompliant devices with Entra ID Conditional Access.",
+     "Watch for an Apple security advisory tied to this kit and fast-track the update once the fixed version is known.",
+     "Hunt for session reuse: the same account active from multiple countries, IPs or user agents within a short window, especially for users who sign in from iOS.",
+     "Revoke sessions and refresh tokens for any account with signs of cookie replay, and require reauthentication.",
+     "Consider token protection and shorter sign-in frequency policies for high-value users on mobile devices."
+    ],
+    "confidence": "low",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "New iOS exploit kit \"d0wnp0ur\" targets iPhones to steal session cookies",
+     "url": "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/",
+     "source": "BleepingComputer",
+     "kind": "news",
+     "published": "2027-01-01T13:31:39Z"
+    }
+   ],
+   "detection": {
+    "type": "hunting_only",
+    "sigma": null,
+    "hunting_steps": [
+     "Inventory iOS devices reporting to Defender or your MDM and identify those not on the latest iOS release.",
+     "Review Microsoft 365 cloud activity for accounts showing activity from more than one country or many IPs within the same hour.",
+     "Compare user agents in suspicious sessions: a session started on an iPhone and then continued from a desktop or unknown client is a cookie replay signal.",
+     "Check Entra ID sign-in logs for the affected users for token-based activity without a matching interactive sign-in from the new location.",
+     "For confirmed cases, revoke sessions, reset credentials and check mailboxes for new inbox rules or forwarding."
+    ],
+    "hunting_queries": [
+     {
+      "title": "Accounts with M365 activity from multiple countries within one hour",
+      "kql": "CloudAppEvents | where Timestamp > ago(7d) | where isnotempty(CountryCode) | summarize Countries = make_set(CountryCode), IPCount = dcount(IPAddress), UserAgents = make_set(UserAgent, 10) by AccountObjectId, AccountDisplayName, bin(Timestamp, 1h) | where array_length(Countries) > 1 | order by IPCount desc",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 30,
+        "hits": 0,
+        "tables": [
+         "CloudAppEvents"
+        ]
+       }
+      }
+     },
+     {
+      "title": "Accounts with iOS activity that also show non-iOS clients from new IPs",
+      "kql": "let iosUsers = CloudAppEvents | where Timestamp > ago(7d) | where OSPlatform =~ \"iOS\" or UserAgent has_any (\"iPhone\", \"iOS\") | distinct AccountObjectId; CloudAppEvents | where Timestamp > ago(7d) | where AccountObjectId in (iosUsers) | summarize IPs = make_set(IPAddress, 20), Countries = make_set(CountryCode), Platforms = make_set(OSPlatform) by AccountObjectId, AccountDisplayName | where array_length(Countries) > 1",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 30,
+        "hits": 0,
+        "tables": [
+         "CloudAppEvents"
+        ]
+       }
+      }
+     },
+     {
+      "title": "iOS devices and OS versions reporting to Defender",
+      "kql": "DeviceInfo | where Timestamp > ago(14d) | where OSPlatform =~ \"iOS\" | summarize arg_max(Timestamp, OSVersion, DeviceName) by DeviceId | order by OSVersion asc",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 60,
+        "hits": 0,
+        "tables": [
+         "DeviceInfo"
+        ]
+       }
+      }
+     }
+    ],
+    "notes": []
+   }
+  },
+  {
+   "id": "story-2",
+   "rank": 2,
+   "score": 51,
+   "factors": {
+    "exploitation": 40,
+    "prevalence": 8,
+    "platform": 0,
+    "new_kev": 0,
+    "epss": 0,
+    "cvss": 0,
+    "sources": 3,
+    "chatter": 0,
+    "in_kev": false,
+    "epss_max": 0.0,
+    "cvss_max": 0
+   },
+   "title": "Fake NVIDIA Broadcast download site delivers Windows malware in oversized zip archive",
+   "labels": {
+    "category": "malware",
+    "exploitation": "confirmed_in_wild",
+    "prevalence": "unknown",
+    "platform": "other",
+    "vendor": "",
+    "product": ""
+   },
+   "cves": [],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "SANS ISC handler Bradley Duncan reports a continuing campaign of websites impersonating legitimate software companies that serve malicious zip archives, with the same archive hash found on several lookalike sites. In a lab run on 31 December 2026, a zip posing as NVIDIA Broadcast (nvidia_broadcast_4.05.12.zip, about 100 MB) held a Windows installer named versio_standart_4.12.04.exe. The installer set up persistence on the host, reached an initial C2 over HTTPS on port 443, and then started a second executable that sent encoded, non-TLS traffic to 31.7.63.250 on TCP ports 3333 and 3334. SANS does not name the malware family, and the sources do not say how victims are steered to the fake sites.",
+    "why_it_matters": "Users who search for and install software themselves can pull this onto managed Windows endpoints, and the roughly 100 MB installer may exceed file-size limits in some sandboxes and scanners. The campaign was live and at least one site was still serving the payload at the time of writing. The outbound non-TLS traffic on TCP 3333 and 3334 from a user-installed binary gives defenders a clear network behavior to hunt for.",
+    "affected_versions": [],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "Block the published C2 IP 31.7.63.250 and the fake site and C2 domains listed by SANS ISC at the proxy, DNS and firewall layers.",
+     "Hunt for the published zip and installer SHA-256 hashes, and isolate any host that has them or has connected to the C2 IP.",
+     "Alert on outbound TCP 3333 and 3334 connections from executables in user-writable paths, and remove the persistence from any host that matches.",
+     "Limit software installs to approved sources or a company portal, and use application control to block unsigned installers run from user download folders.",
+     "Remind users to get drivers and utilities such as NVIDIA Broadcast only from the vendor's official site."
+    ],
+    "confidence": "medium",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "Another site impersonating a legitimate software company to distribute malware, (Fri, Jan 1st)",
+     "url": "https://isc.sans.edu/diary/rss/33666",
+     "source": "SANS ISC",
+     "kind": "news",
+     "published": "2027-01-01T13:20:57Z"
+    }
+   ],
+   "detection": {
+    "type": "behavioral",
+    "sigma": null,
+    "hunting_steps": [
+     "Search file events and process events for the published zip and installer SHA-256 hashes.",
+     "Search network events for connections to 31.7.63.250, and for any outbound TCP 3333 or 3334 from processes outside Program Files and Windows.",
+     "On matching hosts, review process trees that start from archives opened in Downloads and record which executables the installer dropped.",
+     "Check Run keys, scheduled tasks and startup folders on those hosts for persistence created around the time of the install.",
+     "Check proxy and DNS logs for the fake software site and C2 domains listed by SANS ISC, to find users who visited them."
+    ],
+    "hunting_queries": [
+     {
+      "title": "Files matching published zip and installer hashes",
+      "kql": "DeviceFileEvents | where Timestamp > ago(30d) | where SHA256 in (\"aa48bbdf71e194322d220bc6631964c2278a9c345785d9687a2ae59bdbe31642\", \"134c5c2a557ca9a59377b9a64fe2e74a41d9a60ae6168c75a92c64a2e5b5d6e9\") | project Timestamp, DeviceName, ActionType, FolderPath, FileName, SHA256, InitiatingProcessFileName, InitiatingProcessAccountName",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 150,
+        "hits": 0,
+        "tables": [
+         "DeviceFileEvents"
+        ]
+       }
+      }
+     },
+     {
+      "title": "Outbound TCP 3333/3334 from user-writable paths",
+      "kql": "DeviceNetworkEvents | where Timestamp > ago(14d) | where RemotePort in (3333, 3334) and RemoteIPType == \"Public\" | where InitiatingProcessFolderPath has_any (\"\\\\AppData\\\\\", \"\\\\Temp\\\\\", \"\\\\ProgramData\\\\\", \"\\\\Users\\\\Public\\\\\", \"\\\\Downloads\\\\\") | summarize Connections=count(), FirstSeen=min(Timestamp), LastSeen=max(Timestamp), Ports=make_set(RemotePort) by DeviceName, InitiatingProcessFolderPath, InitiatingProcessSHA256, RemoteIP",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 300,
+        "hits": 0,
+        "tables": [
+         "DeviceNetworkEvents"
+        ]
+       }
+      }
+     }
+    ],
+    "notes": [
+     "An AI-drafted Sigma rule failed validation and was dropped.",
+     "Dropped a hunting query with indicators not found in any source: 31.7.63.250"
+    ],
+    "rejected_sigma": {
+     "messages": [
+      "No condition errors found.",
+      "Validation issue summary:",
+      "+-------+---------------------+----------+----------------------------------+",
+      "| Count | Issue               | Severity | Description                      |",
+      "+-------+---------------------+----------+----------------------------------+",
+      "| 2     | NumberAsStringIssue | LOW      | A number was expressed as string |",
+      "+-------+---------------------+----------+----------------------------------+",
+      "Check failure",
+      "Parsing Sigma rules",
+      "Checking Sigma rules"
+     ]
+    }
+   }
+  },
+  {
+   "id": "story-3",
+   "rank": 3,
+   "score": 42,
+   "factors": {
+    "exploitation": 18,
+    "prevalence": 4,
+    "platform": 20,
+    "new_kev": 0,
+    "epss": 0,
+    "cvss": 0,
+    "sources": 0,
+    "chatter": 0,
+    "in_kev": false,
+    "epss_max": 0.0184,
+    "cvss_max": 8.6
+   },
+   "title": "End-of-life D-Link DAP-1360 access points hit by two remote CGI flaws, no fix expected",
+   "labels": {
+    "category": "vulnerability",
+    "exploitation": "public_poc",
+    "prevalence": "niche",
+    "platform": "edge_device",
+    "vendor": "D-Link",
+    "product": "DAP-1360"
+   },
+   "cves": [
+    {
+     "id": "CVE-2026-163799",
+     "cvss": 8.6,
+     "severity": "HIGH",
+     "products": [],
+     "epss": 0.01836,
+     "percentile": 0.80309,
+     "in_kev": false,
+     "kev_due": null,
+     "poc": [],
+     "sigmahq_rules": 0
+    },
+    {
+     "id": "CVE-2026-163801",
+     "cvss": 7.7,
+     "severity": "HIGH",
+     "products": [],
+     "epss": 0.00808,
+     "percentile": 0.58786,
+     "in_kev": false,
+     "kev_due": null,
+     "poc": [],
+     "sigmahq_rules": 0
+    }
+   ],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "NVD published two high-severity flaws in the D-Link DAP-1360 wireless access point on 1 January 2027. CVE-2026-163799 (CVSS 8.6) is an OS command injection in the UPGCGI_WebShell function of the webupg CGI endpoint, reachable remotely through the cmd argument. CVE-2026-163801 (CVSS 7.7) is a remotely triggerable stack-based buffer overflow in the webproc CGI component. NVD says exploit details for both are public and that the affected products are no longer supported by D-Link, although the sources do not confirm working proof-of-concept code is in circulation.",
+    "why_it_matters": "Any DAP-1360 left on a corporate or branch network is an unpatchable, remotely exploitable device that could give an attacker a foothold inside the network perimeter. Neither flaw is in CISA KEV and EPSS is low (1.8% and 0.8%), but with exploit details public and no vendor fix coming, the only real remediation is removing or isolating the hardware.",
+    "affected_versions": [
+     "D-Link DAP-1360 6.08b01 (CVE-2026-163799)",
+     "D-Link DAP-1360 6.15E.UB01 (CVE-2026-163799, CVE-2026-163801)"
+    ],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "Inventory the network for D-Link DAP-1360 devices and plan their replacement, since NVD states the product is no longer supported and no fix is listed.",
+     "Until replaced, block access to the device web management interface from untrusted networks and the internet, and restrict it to a dedicated management VLAN.",
+     "Isolate any remaining units on a segment with no route to servers or sensitive internal systems.",
+     "Review firewall and proxy logs for requests to the webupg or webproc CGI paths on these devices, and for unexpected outbound connections originating from them.",
+     "Treat any device showing unexplained configuration changes or outbound traffic as compromised: factory-reset it, take it offline, and rotate the Wi-Fi and admin credentials it held."
+    ],
+    "confidence": "medium",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "CVE-2026-163799 (HIGH 8.6)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163799",
+     "source": "NVD",
+     "kind": "nvd",
+     "published": "2027-01-01T21:18:03.117Z"
+    },
+    {
+     "title": "CVE-2026-163801 (HIGH 7.7)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163801",
+     "source": "NVD",
+     "kind": "nvd",
+     "published": "2027-01-01T22:19:47.383Z"
+    }
+   ],
+   "detection": {
+    "type": "hunting_only",
+    "sigma": null,
+    "hunting_steps": [
+     "Use Defender for Endpoint device discovery to find D-Link network devices, specifically DAP-1360 models.",
+     "Resolve the IP addresses of discovered devices and confirm firmware versions through their management interface.",
+     "Check perimeter firewall rules and external attack-surface scans to confirm the management interface is not reachable from the internet.",
+     "Identify which managed endpoints talk to the device web interface, and confirm each of them is a legitimate administrator workstation.",
+     "Review firewall or proxy logs for HTTP requests to the webupg and webproc CGI paths and for outbound connections originating from device IPs."
+    ],
+    "hunting_queries": [
+     {
+      "title": "Discovered D-Link DAP devices in device inventory",
+      "kql": "DeviceInfo | where Timestamp > ago(30d) | where Vendor has \"D-Link\" or Model has \"DAP-1360\" | summarize arg_max(Timestamp, *) by DeviceId | project Timestamp, DeviceId, DeviceName, Vendor, Model, DeviceType, OSVersion, OnboardingStatus",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 60,
+        "hits": 0,
+        "tables": [
+         "DeviceInfo"
+        ]
+       }
+      }
+     },
+     {
+      "title": "Managed endpoints connecting to D-Link device web interfaces",
+      "kql": "let dlinkDevices = DeviceInfo | where Timestamp > ago(30d) | where Vendor has \"D-Link\" or Model has \"DAP-1360\" | distinct DeviceId; let dlinkIPs = DeviceNetworkInfo | where Timestamp > ago(30d) | where DeviceId in (dlinkDevices) | mv-expand ipEntry = todynamic(IPAddresses) | extend IP = tostring(ipEntry.IPAddress) | where isnotempty(IP) | distinct IP; DeviceNetworkEvents | where Timestamp > ago(30d) | where RemoteIP in (dlinkIPs) and RemotePort in (80, 443, 8080) | summarize Connections = count(), FirstSeen = min(Timestamp), LastSeen = max(Timestamp) by DeviceName, InitiatingProcessFileName, RemoteIP, RemotePort | order by Connections desc",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 370,
+        "hits": 0,
+        "tables": [
+         "DeviceNetworkEvents",
+         "DeviceInfo",
+         "DeviceNetworkInfo"
+        ]
+       }
+      }
+     }
+    ],
+    "notes": []
+   }
+  },
+  {
+   "id": "story-4",
+   "rank": 4,
+   "score": 27,
+   "factors": {
+    "exploitation": 18,
+    "prevalence": 4,
+    "platform": 0,
+    "new_kev": 0,
+    "epss": 0,
+    "cvss": 5,
+    "sources": 0,
+    "chatter": 0,
+    "in_kev": false,
+    "epss_max": 0.035,
+    "cvss_max": 9.3
+   },
+   "title": "Critical OS command injection in D-Link DCS-932L camera firmware 1.14.04",
+   "labels": {
+    "category": "vulnerability",
+    "exploitation": "public_poc",
+    "prevalence": "niche",
+    "platform": "other",
+    "vendor": "D-Link",
+    "product": "DCS-932L"
+   },
+   "cves": [
+    {
+     "id": "CVE-2026-163802",
+     "cvss": 9.3,
+     "severity": "CRITICAL",
+     "products": [],
+     "epss": 0.03501,
+     "percentile": 0.89882,
+     "in_kev": false,
+     "kev_due": null,
+     "poc": [],
+     "sigmahq_rules": 0
+    }
+   ],
+   "writeup_status": "ok",
+   "writeup": {
+    "what_happened": "NVD published CVE-2026-163802 (CVSS 9.3) on 1 January 2027. It describes an OS command injection in the D-Link DCS-932L IP camera, firmware 1.14.04. The flaw sits in the websKernalParameter function of the alphapd web server binary and is triggered through the Currenttime argument, and it can be exploited remotely. NVD says an exploit has been publicly disclosed, although other vulnerability tracking does not yet record public proof-of-concept code. The sources name no patch and include no statement from D-Link.",
+    "why_it_matters": "These cameras often sit on flat internal networks or are exposed to the internet through port forwarding. A compromised camera gives an attacker a persistent foothold that endpoint tooling cannot see, and it can be pulled into a botnet. The flaw is not in CISA KEV and EPSS is 3.5%, but a disclosed exploit against consumer camera firmware is the kind of bug IoT botnets usually adopt quickly.",
+    "affected_versions": [
+     "D-Link DCS-932L firmware 1.14.04"
+    ],
+    "fixed_versions": [],
+    "recommended_actions": [
+     "Find every DCS-932L camera and remove any internet exposure, including port forwards and UPnP mappings to its web interface.",
+     "Put the cameras on an isolated IoT VLAN and block their outbound internet access except to destinations you require.",
+     "Check D-Link's support channels for a firmware update or an end-of-life notice. If no fix exists, replace the devices.",
+     "Review firewall and proxy logs for unexpected outbound connections from camera IP addresses, especially downloads or connections to unfamiliar hosts."
+    ],
+    "confidence": "medium",
+    "model": "claude-opus-5-5",
+    "unsupported_cves": []
+   },
+   "sources": [
+    {
+     "title": "CVE-2026-163802 (CRITICAL 9.3)",
+     "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-163802",
+     "source": "NVD",
+     "kind": "nvd",
+     "published": "2027-01-01T22:19:47.653Z"
+    }
+   ],
+   "detection": {
+    "type": "hunting_only",
+    "sigma": null,
+    "hunting_steps": [
+     "Use Defender for Endpoint device discovery to list D-Link devices with a DCS-932 model, and record their IP addresses.",
+     "Confirm the firmware version on each camera's management page and flag any running 1.14.04.",
+     "Check perimeter firewall NAT rules and external attack surface scans to see whether any camera web interface is reachable from the internet.",
+     "Query managed endpoint network telemetry for connections to or from the camera IPs and look for unusual ports or peers.",
+     "In firewall logs, review outbound traffic from camera IPs for connections to unknown external hosts, which can indicate botnet enrollment."
+    ],
+    "hunting_queries": [
+     {
+      "title": "Discovered D-Link DCS-932 cameras and their IP addresses",
+      "kql": "let cams = DeviceInfo | where Timestamp > ago(30d) | where Vendor has \"D-Link\" and Model has \"DCS-932\" | distinct DeviceId; DeviceNetworkInfo | where Timestamp > ago(30d) | where DeviceId in (cams) | mv-expand ip = todynamic(IPAddresses) | extend IPAddress = tostring(ip.IPAddress) | where isnotempty(IPAddress) | distinct DeviceId, DeviceName, IPAddress",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 70,
+        "hits": 0,
+        "tables": [
+         "DeviceInfo",
+         "DeviceNetworkInfo"
+        ]
+       }
+      }
+     },
+     {
+      "title": "Managed endpoint connections involving DCS-932 camera IPs",
+      "kql": "let camIds = DeviceInfo | where Timestamp > ago(30d) | where Vendor has \"D-Link\" and Model has \"DCS-932\" | distinct DeviceId; let camIps = DeviceNetworkInfo | where Timestamp > ago(30d) | where DeviceId in (camIds) | mv-expand ip = todynamic(IPAddresses) | extend IPAddress = tostring(ip.IPAddress) | where isnotempty(IPAddress) | distinct IPAddress; DeviceNetworkEvents | where Timestamp > ago(14d) | where RemoteIP in (camIps) or LocalIP in (camIps) | summarize Connections = count(), Ports = make_set(RemotePort), FirstSeen = min(Timestamp), LastSeen = max(Timestamp) by DeviceName, RemoteIP, InitiatingProcessFileName",
+      "validation": {
+       "status": "pass",
+       "messages": []
+      },
+      "receipt": {
+       "engine": "ran",
+       "baseline": {
+        "events": 370,
+        "hits": 0,
+        "tables": [
+         "DeviceNetworkEvents",
+         "DeviceInfo",
+         "DeviceNetworkInfo"
+        ]
+       }
+      }
+     }
+    ],
+    "notes": []
+   }
+  }
+ ],
+ "more_stories": [],
+ "kev_new": [],
+ "early_signals": [],
+ "explainer": {
+  "concept": "Watering-hole attacks and exploit kits: how a hacked website becomes a delivery system",
+  "dek": "An exploit kit is server-side tooling, often planted on legitimate but compromised websites, that fingerprints each visitor and silently serves a browser exploit chain only to devices it can compromise.",
+  "why_today": "The d0wnp0ur kit is being served from hacked websites to vulnerable iPhones to steal session cookies, a reminder that simply visiting a normal-looking page can be the whole attack. The fake NVIDIA Broadcast sites show the other route through a malicious web page, where the user is tricked into downloading and running the payload themselves.",
+  "related_story_ids": [
+   "story-1",
+   "story-2"
+  ],
+  "parts": [
+   {
+    "heading": "How an exploit kit works",
+    "paragraphs": [
+     "The attacker first compromises websites that their targets already visit, or buys traffic to them, and injects a small script or redirect. That code sends visitors through one or more intermediate servers, often called a traffic distribution system, which decide who is worth attacking. This is why the technique is called a watering hole: the attacker waits where the victims already go.",
+     "The kit fingerprints each visitor using the user agent, OS and browser version, language, IP geolocation and sometimes JavaScript feature checks. Only devices that match a vulnerable build receive the exploit. Everyone else, including many security scanners and researchers, sees a clean page. This cloaking, along with one-time or short-lived URLs, makes kits hard to reproduce and explains why public reporting often lacks full indicators."
+    ]
+   },
+   {
+    "heading": "What the attacker gains on a phone",
+    "paragraphs": [
+     "A modern mobile browser exploit is usually a chain. A bug in the web rendering engine gets code execution inside the browser sandbox, and further bugs may be needed to escape the sandbox or raise privileges. Each link in the chain depends on specific OS versions, which is why these kits target unpatched devices.",
+     "Stealing session cookies is attractive because a session cookie or token represents an already completed sign-in, MFA included. If the attacker replays it from their own infrastructure, the service may treat them as the victim until the session expires or is revoked. For a reader defending Microsoft 365, that means a compromised personal or corporate iPhone can lead straight to a mailbox or SharePoint session with no password prompt and no MFA challenge."
+    ]
+   },
+   {
+    "heading": "What it looks like in telemetry",
+    "paragraphs": [
+     "On the device itself, visibility is thin. iOS does not give EDR tools the kind of process and memory telemetry that Windows sensors collect, so the exploitation step rarely produces an alert. Mobile web protection, such as Defender for Endpoint on iOS, can block known malicious domains, but it will not catch a freshly compromised legitimate site.",
+     "The stronger signal is on the identity side. In Entra ID sign-in logs and Defender XDR, look for the same session suddenly being used from a new IP address, ASN, country or device profile. Look for sign-ins that meet MFA by token claim rather than by an interactive challenge, followed by unusual mailbox rules, file downloads or OAuth consent. Entra ID Protection risk detections for anomalous tokens and unfamiliar sign-in properties, where licensed, are designed for this pattern."
+    ]
+   },
+   {
+    "heading": "How to prevent and contain it",
+    "paragraphs": [
+     "Patch speed is the main control, because kits exist to exploit the gap between a fix shipping and devices installing it. Enforce a minimum OS version through MDM compliance and require a compliant device in Conditional Access, so an outdated phone cannot reach corporate resources at all.",
+     "Limit what a stolen session is worth. Continuous Access Evaluation lets supported Microsoft 365 services react quickly to revocation and network changes, shorter sign-in frequency for sensitive apps shrinks the replay window, and token binding features such as Entra token protection help where your platforms and apps support them. For people at high risk of targeting, Apple's Lockdown Mode disables several web features often used in exploit chains, including just-in-time JavaScript compilation, at some cost to usability."
+    ]
+   }
+  ],
+  "takeaways": [
+   "Set an Intune or other MDM compliance policy with a current minimum iOS version and require a compliant device in Conditional Access for Microsoft 365 and other sensitive apps.",
+   "Hunt Entra ID sign-in logs for sessions reused from a new IP, ASN or country shortly after a mobile sign-in, and review users with anomalous token or unfamiliar sign-in risk detections.",
+   "Make session revocation (revoking refresh tokens and sign-in sessions) a standard step when a mobile device is suspected compromised, since a password reset alone may not end an active stolen session.",
+   "Confirm Continuous Access Evaluation is not disabled, and set shorter sign-in frequency for high-value apps and privileged users.",
+   "Offer Lockdown Mode to executives, administrators and other likely targets, and deploy mobile web protection to block known malicious domains on managed phones."
+  ],
+  "unsupported_cves": [],
+  "model": "claude-opus-5-5"
+ },
+ "good_news": [],
+ "explainer_status": "ok",
+ "sources_status": {
+  "CISA KEV": "ok 0",
+  "NVD": "ok 59",
+  "BleepingComputer": "ok 1",
+  "The Record": "ok 0",
+  "The DFIR Report": "ok 0",
+  "Cisco Talos": "ok 0",
+  "Unit 42": "ok 0",
+  "Microsoft Security Blog": "ok 0",
+  "SANS ISC": "ok 1",
+  "Huntress": "ok 0",
+  "watchTowr Labs": "ok 0",
+  "Rapid7": "ok 0",
+  "SecurityWeek": "ok 0",
+  "Krebs on Security": "ok 0",
+  "CISA Advisories": "ok 0",
+  "MSRC Security Update Guide": "ok 0",
+  "Bluesky": "ok 0",
+  "Mastodon": "ok 7",
+  "r/netsec": "error FetchError: 404 https://www.reddit.com/r/netsec/new/.rss",
+  "Hacker News": "ok 3",
+  "SigmaHQ new rules": "ok 0",
+  "EPSS": "ok 65"
+ },
+ "stats": {
+  "items": {
+   "news": 2,
+   "advisory": 0,
+   "kev": 0,
+   "nvd": 59,
+   "social": 10,
+   "sigma": 0
+  },
+  "stories_found": 4,
+  "kql_parser": "available",
+  "receipts": {
+   "status": "ran",
+   "engine": "Kusto emulator 1.0.9810.23682",
+   "baseline_events": 1338,
+   "baseline_seed": 20261110
+  }
+ }
+}
