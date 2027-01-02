@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Intel Brief: 2 January 2027</title>
+<meta name="description" content="Threat-intel brief for 2 January 2027: New &#39;d0wnp0ur&#39; iOS exploit kit on hacked websites targets iPhones to steal session cookies; Fake NVIDIA Broadcast download site delivers Windows malware in oversized zip archive; End-of-life D-Link DAP-1360 access points hit by two remote CGI flaws, no fix expected">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#B3141B">
+<link rel="canonical" href="https://intel.brycemaxheimer.com/editions/2027-01-02/"><link rel="alternate" type="application/rss+xml" title="Daily Intel Brief (RSS)" href="https://intel.brycemaxheimer.com/feed.xml">
+<link rel="alternate" type="application/feed+json" title="Daily Intel Brief (JSON Feed)" href="https://intel.brycemaxheimer.com/feed.json">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/LibreFranklin-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/PlayfairDisplay-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast">
+  <div class="wrap mast-band">
+    <a class="brand" href="../../">Daily Intel Brief</a>
+<div class="mast-meta">
+  <p class="eyebrow">Saturday edition</p>
+  <h1 id="edition-title">2 January 2027</h1>
+</div>
+  </div>
+  <div class="mast-bar">
+    <div class="wrap">
+      <nav aria-label="Site">
+        <a href="../../">Latest</a>
+        <a href="../../archive/">Archive</a>
+        <a href="https://intel.brycemaxheimer.com/feed.xml">RSS</a>
+        <a href="https://intel.brycemaxheimer.com/feed.json">JSON Feed</a>
+        <a href="../../methodology/">Methodology</a>
+      </nav>
+      <p class="mast-dek">Threat intelligence for teams defending Windows, Microsoft 365 and internet-facing edge devices.</p>
+    </div>
+  </div>
+</header>
+<div id="main" class="wrap">
+
+<div class="edition-strip">
+  <dl class="stats" aria-labelledby="edition-title">
+    <div><dd>4</dd><dt>Top stories</dt></div>
+    <div class="crit"><dd>0</dd><dt>New KEV entries</dt></div>
+    <div class="ai"><dd>0</dd><dt>Early signals</dt></div>
+    <div><dd>21<small>/22</small></dd><dt>Sources collected</dt></div>
+  </dl>
+  <section class="provenance" aria-label="How this edition was made">
+  <p><strong>How this edition was made.</strong>
+    Collected from 22 public sources between 1 Jan 05:00 and 2 Jan 05:00 UTC.
+Ranked by Claude Haiku 5.5, summarized by Claude Opus 5.5, and reviewed by a person before publishing.
+    Summaries can be wrong, so check the linked sources before acting. <a href="../../methodology/">Read the methodology</a></p>
+  </section>
+</div>
+
+<div class="layout">
+<main class="main">
+  <div class="section-head" id="stories">
+    <h2>Top stories</h2>
+    <span>Ranked by exploitation, reach and platform</span>
+  </div>
+
+  <article class="story lead-story" id="story-1" aria-labelledby="story-1-h">
+    <div class="story-top">
+      <div class="story-flags">
+        <div class="tags">
+<span class="tag crit">Exploitation reported</span><span class="tag info">Mobile</span><span class="tag">malware</span>        </div>
+        <div class="priority high" title="Priority score (0-100) computed by code from exploitation, KEV, EPSS, CVSS, product reach and platform">
+          <span class="rank">No. 01</span> · Priority <b>56</b>
+        </div>
+      </div>
+      <h3 id="story-1-h">New &#39;d0wnp0ur&#39; iOS exploit kit on hacked websites targets iPhones to steal session cookies</h3>
+      <p class="meta"> iOS · 1 source · first reported 1 January 2027</p>
+    </div>
+
+
+    <div class="story-body">
+      <div class="cols2">
+        <section><h4 class="label">What happened</h4><p>BleepingComputer reports that a new iOS exploit kit called d0wnp0ur is being served from compromised websites to target vulnerable iPhones. According to the report, the goal is to steal session cookies and take over victims&#39; online accounts. The available reporting gives no CVE identifiers, vulnerable build numbers, patch details or indicators of compromise, and no vendor advisory from Apple is included.</p></section>
+        <section><h4 class="label">Why it matters</h4><p>Stolen session cookies can bypass passwords and MFA, so an iPhone compromised by a drive-by visit could lead to hijacked Microsoft 365 or other SaaS sessions that defenders see only as unusual cloud activity. Exploitation is reported as active, but without CVE or version details the main defensive levers are keeping managed iPhones current and watching for session replay in identity and cloud telemetry.</p></section>
+      </div>
+      <div class="actions">
+        <h4 class="label">What to do</h4>
+        <ol class="steps"><li>Enforce the latest available iOS update on managed iPhones through MDM and block or restrict noncompliant devices with Entra ID Conditional Access.</li><li>Watch for an Apple security advisory tied to this kit and fast-track the update once the fixed version is known.</li><li>Hunt for session reuse: the same account active from multiple countries, IPs or user agents within a short window, especially for users who sign in from iOS.</li><li>Revoke sessions and refresh tokens for any account with signs of cookie replay, and require reauthentication.</li><li>Consider token protection and shorter sign-in frequency policies for high-value users on mobile devices.</li></ol>
+      <div class="cols2 versions">
+        <div><div class="k">Affected</div><ul><li>iOS 27 (per BleepingComputer; specific vulnerable builds not stated)</li></ul></div>
+        <div><div class="k">Fixed</div><span class="muted">Not stated in the sources</span></div>
+      </div>
+      </div>
+    </div>
+
+    <div class="sources">
+      <h4 class="label">Sources</h4>
+      <ul>
+        <li><span class="pub">BleepingComputer</span><a href="https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/" rel="noopener noreferrer nofollow">New iOS exploit kit &#34;d0wnp0ur&#34; targets iPhones to steal session cookies</a><span class="where">bleepingcomputer.com · 1 Jan</span></li>
+      </ul>
+<p class="ai-line">AI-generated summary by Claude Opus 5.5 · source support: low</p>    </div>
+
+
+    <section class="detect" aria-label="Detection">
+      <div class="detect-head">
+        <div class="t">Detection
+<span class="tag ai">AI-generated · untested</span>        </div>
+        <span class="why">Hunting only: no endpoint behavior to write a rule against</span>
+      </div>
+      <div class="tabs">
+        <input class="tab-input" type="radio" name="fmt-story-1" id="story-1-hunt" checked>
+        <label for="story-1-hunt">Hunting</label>
+        <div class="tab-panels">
+          <div class="tab-panel">
+<ol class="steps-plain"><li>Inventory iOS devices reporting to Defender or your MDM and identify those not on the latest iOS release.</li><li>Review Microsoft 365 cloud activity for accounts showing activity from more than one country or many IPs within the same hour.</li><li>Compare user agents in suspicious sessions: a session started on an iPhone and then continued from a desktop or unknown client is a cookie replay signal.</li><li>Check Entra ID sign-in logs for the affected users for token-based activity without a matching interactive sign-in from the new location.</li><li>For confirmed cases, revoke sessions, reset credentials and check mailboxes for new inbox rules or forwarding.</li></ol><div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Accounts with M365 activity from multiple countries within one hour</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>CloudAppEvents | where Timestamp &gt; ago(7d) | where isnotempty(CountryCode) | summarize Countries = make_set(CountryCode), IPCount = dcount(IPAddress), UserAgents = make_set(UserAgent, 10) by AccountObjectId, AccountDisplayName, bin(Timestamp, 1h) | where array_length(Countries) &gt; 1 | order by IPCount desc</code></pre>
+</div>
+<p class="conv-note receipt">On 30 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
+<div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Accounts with iOS activity that also show non-iOS clients from new IPs</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>let iosUsers = CloudAppEvents | where Timestamp &gt; ago(7d) | where OSPlatform =~ &#34;iOS&#34; or UserAgent has_any (&#34;iPhone&#34;, &#34;iOS&#34;) | distinct AccountObjectId; CloudAppEvents | where Timestamp &gt; ago(7d) | where AccountObjectId in (iosUsers) | summarize IPs = make_set(IPAddress, 20), Countries = make_set(CountryCode), Platforms = make_set(OSPlatform) by AccountObjectId, AccountDisplayName | where array_length(Countries) &gt; 1</code></pre>
+</div>
+<p class="conv-note receipt">On 30 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
+<div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · iOS devices and OS versions reporting to Defender</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>DeviceInfo | where Timestamp &gt; ago(14d) | where OSPlatform =~ &#34;iOS&#34; | summarize arg_max(Timestamp, OSVersion, DeviceName) by DeviceId | order by OSVersion asc</code></pre>
+</div>
+<p class="conv-note receipt">On 60 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+  <article class="story" id="story-2" aria-labelledby="story-2-h">
+    <div class="story-top">
+      <div class="story-flags">
+        <div class="tags">
+<span class="tag crit-solid">Exploited</span>
+<span class="tag">malware</span>        </div>
+        <div class="priority crit" title="Priority score (0-100) computed by code from exploitation, KEV, EPSS, CVSS, product reach and platform">
+          <span class="rank">No. 02</span> · Priority <b>51</b>
+        </div>
+      </div>
+      <h3 id="story-2-h">Fake NVIDIA Broadcast download site delivers Windows malware in oversized zip archive</h3>
+      <p class="meta">1 source · first reported 1 January 2027</p>
+    </div>
+
+
+    <div class="story-body">
+      <div class="cols2">
+        <section><h4 class="label">What happened</h4><p>SANS ISC handler Bradley Duncan reports a continuing campaign of websites impersonating legitimate software companies that serve malicious zip archives, with the same archive hash found on several lookalike sites. In a lab run on 31 December 2026, a zip posing as NVIDIA Broadcast (nvidia_broadcast_4.05.12.zip, about 100 MB) held a Windows installer named versio_standart_4.12.04.exe. The installer set up persistence on the host, reached an initial C2 over HTTPS on port 443, and then started a second executable that sent encoded, non-TLS traffic to 31.7.63.250 on TCP ports 3333 and 3334. SANS does not name the malware family, and the sources do not say how victims are steered to the fake sites.</p></section>
+        <section><h4 class="label">Why it matters</h4><p>Users who search for and install software themselves can pull this onto managed Windows endpoints, and the roughly 100 MB installer may exceed file-size limits in some sandboxes and scanners. The campaign was live and at least one site was still serving the payload at the time of writing. The outbound non-TLS traffic on TCP 3333 and 3334 from a user-installed binary gives defenders a clear network behavior to hunt for.</p></section>
+      </div>
+      <div class="actions">
+        <h4 class="label">What to do</h4>
+        <ol class="steps"><li>Block the published C2 IP 31.7.63.250 and the fake site and C2 domains listed by SANS ISC at the proxy, DNS and firewall layers.</li><li>Hunt for the published zip and installer SHA-256 hashes, and isolate any host that has them or has connected to the C2 IP.</li><li>Alert on outbound TCP 3333 and 3334 connections from executables in user-writable paths, and remove the persistence from any host that matches.</li><li>Limit software installs to approved sources or a company portal, and use application control to block unsigned installers run from user download folders.</li><li>Remind users to get drivers and utilities such as NVIDIA Broadcast only from the vendor&#39;s official site.</li></ol>
+      </div>
+    </div>
+
+    <div class="sources">
+      <h4 class="label">Sources</h4>
+      <ul>
+        <li><span class="pub">SANS ISC</span><a href="https://isc.sans.edu/diary/rss/33666" rel="noopener noreferrer nofollow">Another site impersonating a legitimate software company to distribute malware, (Fri, Jan 1st)</a><span class="where">isc.sans.edu · 1 Jan</span></li>
+      </ul>
+<p class="ai-line">AI-generated summary by Claude Opus 5.5 · source support: medium</p>    </div>
+
+
+    <section class="detect" aria-label="Detection">
+      <div class="detect-head">
+        <div class="t">Detection
+<span class="tag ai">AI-generated · untested</span>        </div>
+        <span class="why">Hunting guidance</span>
+      </div>
+      <div class="tabs">
+        <input class="tab-input" type="radio" name="fmt-story-2" id="story-2-hunt" checked>
+        <label for="story-2-hunt">Hunting</label>
+        <div class="tab-panels">
+          <div class="tab-panel">
+<ol class="steps-plain"><li>Search file events and process events for the published zip and installer SHA-256 hashes.</li><li>Search network events for connections to 31.7.63.250, and for any outbound TCP 3333 or 3334 from processes outside Program Files and Windows.</li><li>On matching hosts, review process trees that start from archives opened in Downloads and record which executables the installer dropped.</li><li>Check Run keys, scheduled tasks and startup folders on those hosts for persistence created around the time of the install.</li><li>Check proxy and DNS logs for the fake software site and C2 domains listed by SANS ISC, to find users who visited them.</li></ol><div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Files matching published zip and installer hashes</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>DeviceFileEvents | where Timestamp &gt; ago(30d) | where SHA256 in (&#34;aa48bbdf71e194322d220bc6631964c2278a9c345785d9687a2ae59bdbe31642&#34;, &#34;134c5c2a557ca9a59377b9a64fe2e74a41d9a60ae6168c75a92c64a2e5b5d6e9&#34;) | project Timestamp, DeviceName, ActionType, FolderPath, FileName, SHA256, InitiatingProcessFileName, InitiatingProcessAccountName</code></pre>
+</div>
+<p class="conv-note receipt">On 150 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
+<div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Outbound TCP 3333/3334 from user-writable paths</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>DeviceNetworkEvents | where Timestamp &gt; ago(14d) | where RemotePort in (3333, 3334) and RemoteIPType == &#34;Public&#34; | where InitiatingProcessFolderPath has_any (&#34;\\AppData\\&#34;, &#34;\\Temp\\&#34;, &#34;\\ProgramData\\&#34;, &#34;\\Users\\Public\\&#34;, &#34;\\Downloads\\&#34;) | summarize Connections=count(), FirstSeen=min(Timestamp), LastSeen=max(Timestamp), Ports=make_set(RemotePort) by DeviceName, InitiatingProcessFolderPath, InitiatingProcessSHA256, RemoteIP</code></pre>
+</div>
+<p class="conv-note receipt">On 300 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
+          </div>
+        </div>
+      </div>
+<p class="notes">An AI-drafted Sigma rule failed validation and was dropped. Dropped a hunting query with indicators not found in any source: 31.7.63.250 </p>    </section>
+  </article>
+  <article class="story" id="story-3" aria-labelledby="story-3-h">
+    <div class="story-top">
+      <div class="story-flags">
+        <div class="tags">
+<span class="tag high">Public PoC</span><span class="tag info">Edge device</span>        </div>
+        <div class="priority high" title="Priority score (0-100) computed by code from exploitation, KEV, EPSS, CVSS, product reach and platform">
+          <span class="rank">No. 03</span> · Priority <b>42</b>
+        </div>
+      </div>
+      <h3 id="story-3-h">End-of-life D-Link DAP-1360 access points hit by two remote CGI flaws, no fix expected</h3>
+      <p class="meta">D-Link DAP-1360 · 2 sources · first reported 1 January 2027</p>
+    </div>
+
+    <dl class="facts">
+      <div><dt>CVE</dt><dd><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-163799">CVE-2026-163799</a></dd></div>
+      <div><dt>CVSS</dt><dd><strong>8.6</strong> <span class="high">High</span></dd></div>
+      <div><dt>EPSS</dt><dd><strong>1.8%</strong> <span class="muted">30-day</span></dd></div>
+      <div><dt>CISA KEV</dt><dd><span class="muted">Not listed</span></dd></div>
+      <div><dt>Public PoC</dt><dd>None known</dd></div>
+    </dl>
+    <p class="related">Also: <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-163801">CVE-2026-163801</a></p>
+
+    <div class="story-body">
+      <div class="cols2">
+        <section><h4 class="label">What happened</h4><p>NVD published two high-severity flaws in the D-Link DAP-1360 wireless access point on 1 January 2027. CVE-2026-163799 (CVSS 8.6) is an OS command injection in the UPGCGI_WebShell function of the webupg CGI endpoint, reachable remotely through the cmd argument. CVE-2026-163801 (CVSS 7.7) is a remotely triggerable stack-based buffer overflow in the webproc CGI component. NVD says exploit details for both are public and that the affected products are no longer supported by D-Link, although the sources do not confirm working proof-of-concept code is in circulation.</p></section>
+        <section><h4 class="label">Why it matters</h4><p>Any DAP-1360 left on a corporate or branch network is an unpatchable, remotely exploitable device that could give an attacker a foothold inside the network perimeter. Neither flaw is in CISA KEV and EPSS is low (1.8% and 0.8%), but with exploit details public and no vendor fix coming, the only real remediation is removing or isolating the hardware.</p></section>
+      </div>
+      <div class="actions">
+        <h4 class="label">What to do</h4>
+        <ol class="steps"><li>Inventory the network for D-Link DAP-1360 devices and plan their replacement, since NVD states the product is no longer supported and no fix is listed.</li><li>Until replaced, block access to the device web management interface from untrusted networks and the internet, and restrict it to a dedicated management VLAN.</li><li>Isolate any remaining units on a segment with no route to servers or sensitive internal systems.</li><li>Review firewall and proxy logs for requests to the webupg or webproc CGI paths on these devices, and for unexpected outbound connections originating from them.</li><li>Treat any device showing unexplained configuration changes or outbound traffic as compromised: factory-reset it, take it offline, and rotate the Wi-Fi and admin credentials it held.</li></ol>
+      <div class="cols2 versions">
+        <div><div class="k">Affected</div><ul><li>D-Link DAP-1360 6.08b01 (CVE-2026-163799)</li><li>D-Link DAP-1360 6.15E.UB01 (CVE-2026-163799, CVE-2026-163801)</li></ul></div>
+        <div><div class="k">Fixed</div><span class="muted">Not stated in the sources</span></div>
+      </div>
+      </div>
+    </div>
+
+    <div class="sources">
+      <h4 class="label">Sources</h4>
+      <ul>
+        <li><span class="pub">NVD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-163799" rel="noopener noreferrer nofollow">CVE-2026-163799 (HIGH 8.6)</a><span class="where">nvd.nist.gov · 1 Jan</span></li>
+        <li><span class="pub">NVD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-163801" rel="noopener noreferrer nofollow">CVE-2026-163801 (HIGH 7.7)</a><span class="where">nvd.nist.gov · 1 Jan</span></li>
+      </ul>
+<p class="ai-line">AI-generated summary by Claude Opus 5.5 · source support: medium</p>    </div>
+
+
+    <section class="detect" aria-label="Detection">
+      <div class="detect-head">
+        <div class="t">Detection
+<span class="tag ai">AI-generated · untested</span>        </div>
+        <span class="why">Hunting only: no endpoint behavior to write a rule against</span>
+      </div>
+      <div class="tabs">
+        <input class="tab-input" type="radio" name="fmt-story-3" id="story-3-hunt" checked>
+        <label for="story-3-hunt">Hunting</label>
+        <div class="tab-panels">
+          <div class="tab-panel">
+<ol class="steps-plain"><li>Use Defender for Endpoint device discovery to find D-Link network devices, specifically DAP-1360 models.</li><li>Resolve the IP addresses of discovered devices and confirm firmware versions through their management interface.</li><li>Check perimeter firewall rules and external attack-surface scans to confirm the management interface is not reachable from the internet.</li><li>Identify which managed endpoints talk to the device web interface, and confirm each of them is a legitimate administrator workstation.</li><li>Review firewall or proxy logs for HTTP requests to the webupg and webproc CGI paths and for outbound connections originating from device IPs.</li></ol><div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Discovered D-Link DAP devices in device inventory</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>DeviceInfo | where Timestamp &gt; ago(30d) | where Vendor has &#34;D-Link&#34; or Model has &#34;DAP-1360&#34; | summarize arg_max(Timestamp, *) by DeviceId | project Timestamp, DeviceId, DeviceName, Vendor, Model, DeviceType, OSVersion, OnboardingStatus</code></pre>
+</div>
+<p class="conv-note receipt">On 60 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
+<div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Managed endpoints connecting to D-Link device web interfaces</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>let dlinkDevices = DeviceInfo | where Timestamp &gt; ago(30d) | where Vendor has &#34;D-Link&#34; or Model has &#34;DAP-1360&#34; | distinct DeviceId; let dlinkIPs = DeviceNetworkInfo | where Timestamp &gt; ago(30d) | where DeviceId in (dlinkDevices) | mv-expand ipEntry = todynamic(IPAddresses) | extend IP = tostring(ipEntry.IPAddress) | where isnotempty(IP) | distinct IP; DeviceNetworkEvents | where Timestamp &gt; ago(30d) | where RemoteIP in (dlinkIPs) and RemotePort in (80, 443, 8080) | summarize Connections = count(), FirstSeen = min(Timestamp), LastSeen = max(Timestamp) by DeviceName, InitiatingProcessFileName, RemoteIP, RemotePort | order by Connections desc</code></pre>
+</div>
+<p class="conv-note receipt">On 370 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+  <article class="story" id="story-4" aria-labelledby="story-4-h">
+    <div class="story-top">
+      <div class="story-flags">
+        <div class="tags">
+<span class="tag high">Public PoC</span>        </div>
+        <div class="priority high" title="Priority score (0-100) computed by code from exploitation, KEV, EPSS, CVSS, product reach and platform">
+          <span class="rank">No. 04</span> · Priority <b>27</b>
+        </div>
+      </div>
+      <h3 id="story-4-h">Critical OS command injection in D-Link DCS-932L camera firmware 1.14.04</h3>
+      <p class="meta">D-Link DCS-932L · 1 source · first reported 1 January 2027</p>
+    </div>
+
+    <dl class="facts">
+      <div><dt>CVE</dt><dd><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-163802">CVE-2026-163802</a></dd></div>
+      <div><dt>CVSS</dt><dd><strong>9.3</strong> <span class="crit">Critical</span></dd></div>
+      <div><dt>EPSS</dt><dd><strong>3.5%</strong> <span class="muted">30-day</span></dd></div>
+      <div><dt>CISA KEV</dt><dd><span class="muted">Not listed</span></dd></div>
+      <div><dt>Public PoC</dt><dd>None known</dd></div>
+    </dl>
+
+    <div class="story-body">
+      <div class="cols2">
+        <section><h4 class="label">What happened</h4><p>NVD published CVE-2026-163802 (CVSS 9.3) on 1 January 2027. It describes an OS command injection in the D-Link DCS-932L IP camera, firmware 1.14.04. The flaw sits in the websKernalParameter function of the alphapd web server binary and is triggered through the Currenttime argument, and it can be exploited remotely. NVD says an exploit has been publicly disclosed, although other vulnerability tracking does not yet record public proof-of-concept code. The sources name no patch and include no statement from D-Link.</p></section>
+        <section><h4 class="label">Why it matters</h4><p>These cameras often sit on flat internal networks or are exposed to the internet through port forwarding. A compromised camera gives an attacker a persistent foothold that endpoint tooling cannot see, and it can be pulled into a botnet. The flaw is not in CISA KEV and EPSS is 3.5%, but a disclosed exploit against consumer camera firmware is the kind of bug IoT botnets usually adopt quickly.</p></section>
+      </div>
+      <div class="actions">
+        <h4 class="label">What to do</h4>
+        <ol class="steps"><li>Find every DCS-932L camera and remove any internet exposure, including port forwards and UPnP mappings to its web interface.</li><li>Put the cameras on an isolated IoT VLAN and block their outbound internet access except to destinations you require.</li><li>Check D-Link&#39;s support channels for a firmware update or an end-of-life notice. If no fix exists, replace the devices.</li><li>Review firewall and proxy logs for unexpected outbound connections from camera IP addresses, especially downloads or connections to unfamiliar hosts.</li></ol>
+      <div class="cols2 versions">
+        <div><div class="k">Affected</div><ul><li>D-Link DCS-932L firmware 1.14.04</li></ul></div>
+        <div><div class="k">Fixed</div><span class="muted">Not stated in the sources</span></div>
+      </div>
+      </div>
+    </div>
+
+    <div class="sources">
+      <h4 class="label">Sources</h4>
+      <ul>
+        <li><span class="pub">NVD</span><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-163802" rel="noopener noreferrer nofollow">CVE-2026-163802 (CRITICAL 9.3)</a><span class="where">nvd.nist.gov · 1 Jan</span></li>
+      </ul>
+<p class="ai-line">AI-generated summary by Claude Opus 5.5 · source support: medium</p>    </div>
+
+
+    <section class="detect" aria-label="Detection">
+      <div class="detect-head">
+        <div class="t">Detection
+<span class="tag ai">AI-generated · untested</span>        </div>
+        <span class="why">Hunting only: no endpoint behavior to write a rule against</span>
+      </div>
+      <div class="tabs">
+        <input class="tab-input" type="radio" name="fmt-story-4" id="story-4-hunt" checked>
+        <label for="story-4-hunt">Hunting</label>
+        <div class="tab-panels">
+          <div class="tab-panel">
+<ol class="steps-plain"><li>Use Defender for Endpoint device discovery to list D-Link devices with a DCS-932 model, and record their IP addresses.</li><li>Confirm the firmware version on each camera&#39;s management page and flag any running 1.14.04.</li><li>Check perimeter firewall NAT rules and external attack surface scans to see whether any camera web interface is reachable from the internet.</li><li>Query managed endpoint network telemetry for connections to or from the camera IPs and look for unusual ports or peers.</li><li>In firewall logs, review outbound traffic from camera IPs for connections to unknown external hosts, which can indicate botnet enrollment.</li></ol><div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Discovered D-Link DCS-932 cameras and their IP addresses</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>let cams = DeviceInfo | where Timestamp &gt; ago(30d) | where Vendor has &#34;D-Link&#34; and Model has &#34;DCS-932&#34; | distinct DeviceId; DeviceNetworkInfo | where Timestamp &gt; ago(30d) | where DeviceId in (cams) | mv-expand ip = todynamic(IPAddresses) | extend IPAddress = tostring(ip.IPAddress) | where isnotempty(IPAddress) | distinct DeviceId, DeviceName, IPAddress</code></pre>
+</div>
+<p class="conv-note receipt">On 70 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
+<div class="code">
+  <div class="code-bar">
+    <span class="name">Defender XDR KQL · Managed endpoint connections involving DCS-932 camera IPs</span>
+<span class="pass" title="Parsed with Microsoft Kusto.Language against the Defender XDR / Sentinel schema"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Kusto parser: pass</span>
+  </div>
+  <pre><code>let camIds = DeviceInfo | where Timestamp &gt; ago(30d) | where Vendor has &#34;D-Link&#34; and Model has &#34;DCS-932&#34; | distinct DeviceId; let camIps = DeviceNetworkInfo | where Timestamp &gt; ago(30d) | where DeviceId in (camIds) | mv-expand ip = todynamic(IPAddresses) | extend IPAddress = tostring(ip.IPAddress) | where isnotempty(IPAddress) | distinct IPAddress; DeviceNetworkEvents | where Timestamp &gt; ago(14d) | where RemoteIP in (camIps) or LocalIP in (camIps) | summarize Connections = count(), Ports = make_set(RemotePort), FirstSeen = min(Timestamp), LastSeen = max(Timestamp) by DeviceName, RemoteIP, InitiatingProcessFileName</code></pre>
+</div>
+<p class="conv-note receipt">On 370 synthetic benign events it returned 0 rows. Not tested on real attack data.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+
+  <section class="block" id="kev" aria-labelledby="h-kev">
+    <div class="section-head"><h2 id="h-kev">New CISA KEV entries</h2></div>
+    <p class="muted">CISA added no KEV entries in this window.</p>
+  </section>
+
+  <section class="block" id="signals" aria-labelledby="h-signals">
+    <div class="section-head"><h2 id="h-signals">Early signals</h2><span>Counted by code, not AI</span></div>
+    <p class="lead">CVEs that several independent accounts posted about in the window but that are not in KEV or the news feeds yet. Counted from Bluesky, Mastodon (infosec.exchange), r/netsec and Hacker News after dropping CVE-feed bots and digest posts. Chatter is a lead, not confirmation.</p>
+    <p class="muted">No CVE crossed the threshold in this window.</p>
+  </section>
+
+  <section class="block explainer" id="explainer" aria-labelledby="h-explainer">
+    <div class="section-head"><h2 id="h-explainer">Explainer</h2><span>Background, not news</span></div>
+    <h3>Watering-hole attacks and exploit kits: how a hacked website becomes a delivery system</h3>
+    <p class="dek">An exploit kit is server-side tooling, often planted on legitimate but compromised websites, that fingerprints each visitor and silently serves a browser exploit chain only to devices it can compromise.</p>
+<p class="why-today"><strong>Why today.</strong> The d0wnp0ur kit is being served from hacked websites to vulnerable iPhones to steal session cookies, a reminder that simply visiting a normal-looking page can be the whole attack. The fake NVIDIA Broadcast sites show the other route through a malicious web page, where the user is tricked into downloading and running the payload themselves. See <a href="#story-1">story 1</a>, <a href="#story-2">story 2</a>.</p>    <div class="ex-body">
+<h4>How an exploit kit works</h4><p>The attacker first compromises websites that their targets already visit, or buys traffic to them, and injects a small script or redirect. That code sends visitors through one or more intermediate servers, often called a traffic distribution system, which decide who is worth attacking. This is why the technique is called a watering hole: the attacker waits where the victims already go.</p><p>The kit fingerprints each visitor using the user agent, OS and browser version, language, IP geolocation and sometimes JavaScript feature checks. Only devices that match a vulnerable build receive the exploit. Everyone else, including many security scanners and researchers, sees a clean page. This cloaking, along with one-time or short-lived URLs, makes kits hard to reproduce and explains why public reporting often lacks full indicators.</p><h4>What the attacker gains on a phone</h4><p>A modern mobile browser exploit is usually a chain. A bug in the web rendering engine gets code execution inside the browser sandbox, and further bugs may be needed to escape the sandbox or raise privileges. Each link in the chain depends on specific OS versions, which is why these kits target unpatched devices.</p><p>Stealing session cookies is attractive because a session cookie or token represents an already completed sign-in, MFA included. If the attacker replays it from their own infrastructure, the service may treat them as the victim until the session expires or is revoked. For a reader defending Microsoft 365, that means a compromised personal or corporate iPhone can lead straight to a mailbox or SharePoint session with no password prompt and no MFA challenge.</p><h4>What it looks like in telemetry</h4><p>On the device itself, visibility is thin. iOS does not give EDR tools the kind of process and memory telemetry that Windows sensors collect, so the exploitation step rarely produces an alert. Mobile web protection, such as Defender for Endpoint on iOS, can block known malicious domains, but it will not catch a freshly compromised legitimate site.</p><p>The stronger signal is on the identity side. In Entra ID sign-in logs and Defender XDR, look for the same session suddenly being used from a new IP address, ASN, country or device profile. Look for sign-ins that meet MFA by token claim rather than by an interactive challenge, followed by unusual mailbox rules, file downloads or OAuth consent. Entra ID Protection risk detections for anomalous tokens and unfamiliar sign-in properties, where licensed, are designed for this pattern.</p><h4>How to prevent and contain it</h4><p>Patch speed is the main control, because kits exist to exploit the gap between a fix shipping and devices installing it. Enforce a minimum OS version through MDM compliance and require a compliant device in Conditional Access, so an outdated phone cannot reach corporate resources at all.</p><p>Limit what a stolen session is worth. Continuous Access Evaluation lets supported Microsoft 365 services react quickly to revocation and network changes, shorter sign-in frequency for sensitive apps shrinks the replay window, and token binding features such as Entra token protection help where your platforms and apps support them. For people at high risk of targeting, Apple&#39;s Lockdown Mode disables several web features often used in exploit chains, including just-in-time JavaScript compilation, at some cost to usability.</p>    </div>
+    <div class="actions">
+      <h4 class="label">For defenders</h4>
+      <ol class="steps"><li>Set an Intune or other MDM compliance policy with a current minimum iOS version and require a compliant device in Conditional Access for Microsoft 365 and other sensitive apps.</li><li>Hunt Entra ID sign-in logs for sessions reused from a new IP, ASN or country shortly after a mobile sign-in, and review users with anomalous token or unfamiliar sign-in risk detections.</li><li>Make session revocation (revoking refresh tokens and sign-in sessions) a standard step when a mobile device is suspected compromised, since a password reset alone may not end an active stolen session.</li><li>Confirm Continuous Access Evaluation is not disabled, and set shorter sign-in frequency for high-value apps and privileged users.</li><li>Offer Lockdown Mode to executives, administrators and other likely targets, and deploy mobile web protection to block known malicious domains on managed phones.</li></ol>
+    </div>
+    <p class="ai-line">AI-generated explainer by Claude Opus 5.5 · from the model's background knowledge, not today's sources · check vendor documentation before acting on it</p>
+  </section>
+
+
+
+  <details class="status">
+    <summary>Collection status: 21 of 22 sources returned data</summary>
+    <ul><li><span class="">BleepingComputer</span> <span class="muted">ok 1</span></li><li><span class="">Bluesky</span> <span class="muted">ok 0</span></li><li><span class="">CISA Advisories</span> <span class="muted">ok 0</span></li><li><span class="">CISA KEV</span> <span class="muted">ok 0</span></li><li><span class="">Cisco Talos</span> <span class="muted">ok 0</span></li><li><span class="">EPSS</span> <span class="muted">ok 65</span></li><li><span class="">Hacker News</span> <span class="muted">ok 3</span></li><li><span class="">Huntress</span> <span class="muted">ok 0</span></li><li><span class="">Krebs on Security</span> <span class="muted">ok 0</span></li><li><span class="">Mastodon</span> <span class="muted">ok 7</span></li><li><span class="">Microsoft Security Blog</span> <span class="muted">ok 0</span></li><li><span class="">MSRC Security Update Guide</span> <span class="muted">ok 0</span></li><li><span class="">NVD</span> <span class="muted">ok 59</span></li><li><span class="bad">r/netsec</span> <span class="muted">error FetchError: 404 https://www.reddit.com/r/netsec/new/.rss</span></li><li><span class="">Rapid7</span> <span class="muted">ok 0</span></li><li><span class="">SANS ISC</span> <span class="muted">ok 1</span></li><li><span class="">SecurityWeek</span> <span class="muted">ok 0</span></li><li><span class="">SigmaHQ new rules</span> <span class="muted">ok 0</span></li><li><span class="">The DFIR Report</span> <span class="muted">ok 0</span></li><li><span class="">The Record</span> <span class="muted">ok 0</span></li><li><span class="">Unit 42</span> <span class="muted">ok 0</span></li><li><span class="">watchTowr Labs</span> <span class="muted">ok 0</span></li></ul>
+    <p>Data for this edition: <a href="../../editions/2027-01-02/edition.json">edition.json</a>. KQL parser: available.</p>
+  </details>
+</main>
+
+<aside class="rail" aria-label="Edition summary">
+  <section class="panel also">
+    <h2>Also today</h2>
+    <ol class="toc">
+      <li><b class="num crit">2</b><span><span class="tier crit">Exploited</span><a href="#story-2">Fake NVIDIA Broadcast download site delivers Windows malware in oversized zip archive</a></span></li>
+      <li><b class="num high">3</b><span><span class="tier high">High risk · PoC</span><a href="#story-3">End-of-life D-Link DAP-1360 access points hit by two remote CGI flaws, no fix expected</a></span></li>
+      <li><b class="num high">4</b><span><span class="tier high">High risk · PoC</span><a href="#story-4">Critical OS command injection in D-Link DCS-932L camera firmware 1.14.04</a></span></li>
+    </ol>
+  </section>
+  <section class="panel learn">
+    <h2>Also in this edition</h2>
+<p><span class="k">Explainer</span><a href="#explainer">Watering-hole attacks and exploit kits: how a hacked website becomes a delivery system</a></p>  </section>
+  <section class="panel">
+    <h2>Collection</h2>
+    <div class="meter"><svg class="bar" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><rect class="track" width="100" height="6" rx="3"/><rect class="fill" width="95" height="6" rx="3"/></svg><span class="mono">21/22</span></div>
+    <p>No data from r/netsec. 71 items collected.</p>
+  </section>
+  <section class="panel follow">
+    <h2>Follow the brief</h2>
+    <p>A new edition every morning, 07:15 US Eastern.</p>
+    <div class="btns"><a class="btn primary" href="https://intel.brycemaxheimer.com/feed.xml">RSS feed</a><a class="btn ghost" href="https://intel.brycemaxheimer.com/feed.json">JSON Feed</a></div>
+  </section>
+  <nav class="panel" aria-label="Other editions">
+    <h2>Other editions</h2>
+<div class="kv"><span>Older</span><a href="../../editions/2027-01-01/">1 January 2027</a></div>  </nav>
+</aside>
+</div>
+</div>
+<footer class="foot">
+  <div class="wrap">
+    <p>Summaries and detections are AI-generated and can be wrong. This site publishes summaries and links only, never copies of articles. Detections are labelled with their origin and are untested in your environment.</p>
+    <p>Maintained by Bryce Maxheimer · <a href="../../methodology/">Methodology</a> · <a href="../../archive/">Archive</a></p>
+  </div>
+</footer>
+</body>
+</html>
